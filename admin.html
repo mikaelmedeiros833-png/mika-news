@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mika News — Painel Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7012849514369843"
+       crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --navy-dark: #0B192C;
+      --navy: #0F2647;
+      --blue-primary: #1D63ED;
+      --blue-hover: #154EC2;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-color: #E2E8F0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      padding: 14px 0;
+      box-shadow: 0 4px 12px rgba(11, 25, 44, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 800;
+    }
+
+    .logo span { color: #38BDF8; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-badge {
+      font-size: 0.8rem;
+      color: #CBD5E1;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      max-width: 180px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-back {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-back:hover { background-color: rgba(255, 255, 255, 0.2); }
+
+    main { padding: 24px 0 64px; }
+
+    .login-wrapper {
+      max-width: 430px;
+      margin: 24px auto;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h1, .card h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .card h1 { font-size: 1.35rem; }
+    .card h2 { font-size: 1.15rem; }
+
+    .subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .featured-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      margin-bottom: 16px;
+    }
+
+    .featured-box input[type="checkbox"],
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .featured-box label,
+    .checkbox-row label {
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
+    .featured-box label {
+      color: #92400E;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .btn-tool {
+      background-color: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid #CBD5E1;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-tool:hover {
+      background-color: #E2E8F0;
+      border-color: #94A3B8;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background-color: #FFFFFF;
+    }
+
+    input[type="file"] {
+      padding: 9px;
+      background-color: #F8FAFC;
+      font-size: 0.85rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue-primary);
+    }
+
+    textarea { min-height: 170px; resize: vertical; }
+    textarea.short-area { min-height: 82px; }
+
+    .preview-box {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .thumb-card {
+      position: relative;
+      display: inline-flex;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .preview-thumb {
+      width: 92px;
+      height: 66px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .btn-thumb-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background-color: rgba(220, 38, 38, 0.92);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-thumb-remove:hover { background-color: #B91C1C; }
+
+    .btn-clear-cover {
+      background-color: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .btn-clear-cover:hover { background-color: #FEE2E2; }
+
+    .video-admin-preview {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E3A8A;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .btn-submit {
+      flex: 1;
+      min-width: 180px;
+      background-color: var(--blue-primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 46px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:hover { background-color: var(--blue-hover); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn-cancel {
+      background-color: #F1F5F9;
+      color: var(--text-main);
+      border: 1px solid #CBD5E1;
+      padding: 13px 16px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 46px;
+    }
+
+    .error-text {
+      color: #DC2626;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .carousel-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .carousel-counter-badge {
+      background-color: #EFF6FF;
+      color: var(--blue-primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .carousel-picker {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 270px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 14px;
+    }
+
+    .carousel-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      background-color: #FAFBFD;
+      cursor: pointer;
+      margin-bottom: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .carousel-option.selected {
+      background-color: #EFF6FF;
+      border-color: #93C5FD;
+    }
+
+    .carousel-option input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .carousel-option-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--blue-primary);
+      background-color: #DBEAFE;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .carousel-option-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .carousel-status-msg {
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 10px;
+      min-height: 18px;
+      word-break: break-word;
+    }
+
+    .post-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .post-item {
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+      background-color: #FAFBFD;
+    }
+
+    .post-item.is-featured-item {
+      border-color: #F59E0B;
+      background-color: #FFFBEB;
+    }
+
+    .post-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      color: var(--blue-primary);
+      font-weight: 700;
+    }
+
+    .featured-pill {
+      background-color: #F59E0B;
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .post-item h3 {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .post-item-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-view { background-color: #EFF6FF; color: var(--blue-primary); }
+    .btn-edit { background-color: #FEF3C7; color: #92400E; }
+    .btn-delete { background-color: #FEF2F2; color: #DC2626; }
+    .btn-feature { background-color: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+    .btn-feature.active { background-color: #F59E0B; color: #FFFFFF; border-color: #D97706; }
+
+    .empty-msg {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding: 16px 0;
+    }
+
+    @media (max-width: 860px) {
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      main { padding: 16px 0 56px; }
+      .card { padding: 16px; border-radius: 12px; }
+      .logo { font-size: 1.2rem; }
+      .user-badge { max-width: 130px; font-size: 0.75rem; }
+      input, select, textarea { font-size: 16px; }
+      .editor-toolbar { gap: 6px; }
+      .btn-tool { flex: 1 1 auto; justify-content: center; font-size: 0.78rem; padding: 8px 9px; }
+      .form-actions { flex-direction: column; }
+      .btn-submit, .btn-cancel { width: 100%; }
+      .post-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .btn-sm { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-flex">
+      <a href="index.html" class="logo"><span>Mika</span> News — Admin</a>
+      <div class="header-actions">
+        <span class="user-badge" id="user-badge" style="display: none;"></span>
+        <button type="button" class="btn-back" id="logout-btn" style="display: none;">Sair</button>
+        <a href="index.html" class="btn-back">Ver Site (Home)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card login-wrapper" id="login-section">
+      <h1>Acesso Restrito</h1>
+      <p class="subtitle">Entre com seu e-mail e senha autorizados para publicar ou editar notícias.</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" placeholder="seu-email@exemplo.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <input type="password" id="login-password" placeholder="Digite sua senha" required>
+        </div>
+
+        <button type="submit" class="btn-submit" id="login-btn">Entrar no Painel</button>
+        <p class="error-text" id="login-error"></p>
+      </form>
+    </section>
+
+    <div class="admin-grid" id="admin-panel" style="display: none;">
+      <section class="card">
+        <h2 id="form-heading">Publicar Nova Notícia</h2>
+        <p class="subtitle" id="form-subtitle">Envie fotos direto do dispositivo ou cole links, e salve no Supabase.</p>
+
+        <form id="news-form">
+          <input type="hidden" id="editing-id">
+
+          <div class="featured-box">
+            <input type="checkbox" id="is_featured">
+            <label for="is_featured">⭐ Definir como Maior Destaque da Capa (manchete principal do portal)</label>
+          </div>
+
+          <div class="form-group">
+            <label for="title">Título da Notícia</label>
+            <input type="text" id="title" placeholder="Ex: Ocorrência registrada no centro / Nova campanha de saúde" required>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Categoria</label>
+            <select id="category" required>
+              <option value="Notícias">Notícias</option>
+              <option value="Política">Política</option>
+              <option value="Economia">Economia</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Tecnologia">Tecnologia</option>
+              <option value="Esportes">Esportes</option>
+              <option value="Entretenimento">Entretenimento</option>
+              <option value="Ao Vivo">Ao Vivo</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="author">Autor</label>
+            <input type="text" id="author" value="Redação Mika News" required>
+          </div>
+
+          <div class="form-group">
+            <label for="cover-file">Foto de Capa (do seu dispositivo)</label>
+            <input type="file" id="cover-file" accept="image/*">
+            <span class="hint">Ou cole uma URL de imagem abaixo (obrigatório ter foto de capa):</span>
+            <input type="url" id="image" placeholder="https://..." style="margin-top: 8px;">
+            <input type="text" id="image_caption" placeholder="Legenda / crédito da foto (ex: Equipe trabalhando no local | Crédito: Fulano)" style="margin-top: 8px;">
+            <div class="preview-box" id="cover-preview"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="extra-files">Fotos Extras da Matéria (opcional — várias fotos)</label>
+            <input type="file" id="extra-files" accept="image/*" multiple>
+            <span class="hint">Selecione quantas fotos quiser do seu dispositivo e remova qualquer uma no <strong>×</strong> antes de publicar.</span>
+            <div class="preview-box" id="extra-preview"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="video_url">Link de Vídeo (YouTube, Instagram, Twitter/X ou TikTok — opcional)</label>
+            <input type="url" id="video_url" placeholder="https://www.youtube.com/watch?v=... , instagram.com/reel/... , x.com/.../status/... ou tiktok.com/@.../video/...">
+            <span class="hint">Aceita links do YouTube, Instagram, Twitter (X) e TikTok para exibir na página da notícia.</span>
+            <div class="video-admin-preview" id="video-admin-preview"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="summary">Resumo Curto (para o card)</label>
+            <textarea id="summary" class="short-area" placeholder="Escreva um resumo rápido em 1 ou 2 frases..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="content">Texto Completo da Notícia</label>
+            <div class="editor-toolbar">
+              <button type="button" class="btn-tool" id="insert-bold-btn"><strong>B</strong> Negrito</button>
+              <button type="button" class="btn-tool" id="insert-italic-btn"><em>I</em> Itálico</button>
+              <button type="button" class="btn-tool" id="insert-list-btn">• Lista</button>
+              <button type="button" class="btn-tool" id="insert-quote-btn">“ ” Fala em destaque</button>
+              <button type="button" class="btn-tool" id="insert-subtitle-btn">H2 Subtítulo</button>
+            </div>
+            <textarea id="content" placeholder="Escreva o conteúdo completo ou atualize com mais contexto. Separe parágrafos com linha em branco..." required></textarea>
+            <span class="hint">Use os botões acima para aplicar negrito, itálico, listas com marcadores (- item), falas em destaque ou subtítulos.</span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit" id="submit-btn">Publicar Notícia na Nuvem</button>
+            <button type="button" class="btn-cancel" id="cancel-edit-btn" style="display: none;">Cancelar Edição</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="right-column">
+        <section class="card">
+          <div class="carousel-header-row">
+            <h2>Carrossel da Home (até 5)</h2>
+            <span class="carousel-counter-badge" id="carousel-counter-badge">0/5 selecionadas</span>
+          </div>
+          <p class="subtitle">Escolha até 5 notícias para alternarem com as setas na página inicial.</p>
+
+          <div class="carousel-picker" id="carousel-picker">
+            <p class="empty-msg">Carregando notícias...</p>
+          </div>
+
+          <button type="button" class="btn-submit" id="save-carousel-btn">Salvar Carrossel</button>
+          <p class="carousel-status-msg" id="carousel-status-msg"></p>
+        </section>
+
+        <section class="card">
+          <h2>Transmissão Ao Vivo (Mika News / Mika TV)</h2>
+          <p class="subtitle">Ative quando um canal entrar ao vivo no YouTube para abrir o player direto no site.</p>
+
+          <form id="live-form">
+            <div class="form-group">
+              <label for="live-channel">Canal</label>
+              <select id="live-channel">
+                <option value="Mika News">Mika News</option>
+                <option value="Mika TV">Mika TV</option>
+              </select>
+            </div>
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="live-active">
+              <label for="live-active">Canal está AO VIVO agora</label>
+            </div>
+
+            <div class="form-group">
+              <label for="live-title">Título da Transmissão</label>
+              <input type="text" id="live-title" placeholder="Ex: Jornal Mika News ao vivo">
+            </div>
+
+            <div class="form-group">
+              <label for="live-url">Link da Live no YouTube</label>
+              <input type="url" id="live-url" placeholder="https://www.youtube.com/watch?v=... ou https://www.youtube.com/live/...">
+            </div>
+
+            <button type="submit" class="btn-submit" id="live-save-btn">Salvar Status Ao Vivo</button>
+            <p class="carousel-status-msg" id="live-status-msg"></p>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Notícias Publicadas</h2>
+          <p class="subtitle">Use <strong>Destaque</strong> para fixar a manchete principal ou <strong>Editar</strong> para atualizar.</p>
+          <div class="post-list" id="admin-post-list">
+            <p class="empty-msg">Carregando notícias...</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://ggsskswbkssfgtkgpwjo.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_JBEwH6xcUJsb-4_QzpgzZA_g8fZB53I';
+    const BUCKET_NAME = 'imagens-noticias';
+    const CAROUSEL_STORAGE_KEY = 'mika_news_carousel_ids_v1';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const loginSection = document.getElementById('login-section');
+    const adminPanel = document.getElementById('admin-panel');
+    const loginForm = document.getElementById('login-form');
+    const loginBtn = document.getElementById('login-btn');
+    const loginError = document.getElementById('login-error');
+    const userBadge = document.getElementById('user-badge');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    const form = document.getElementById('news-form');
+    const formHeading = document.getElementById('form-heading');
+    const formSubtitle = document.getElementById('form-subtitle');
+    const editingIdInput = document.getElementById('editing-id');
+    const isFeaturedInput = document.getElementById('is_featured');
+    const imageCaptionInput = document.getElementById('image_caption');
+    const contentTextarea = document.getElementById('content');
+    const insertBoldBtn = document.getElementById('insert-bold-btn');
+    const insertItalicBtn = document.getElementById('insert-italic-btn');
+    const insertListBtn = document.getElementById('insert-list-btn');
+    const insertQuoteBtn = document.getElementById('insert-quote-btn');
+    const insertSubtitleBtn = document.getElementById('insert-subtitle-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const cancelEditBtn = document.getElementById('cancel-edit-btn');
+    const listEl = document.getElementById('admin-post-list');
+
+    const carouselPicker = document.getElementById('carousel-picker');
+    const carouselCounterBadge = document.getElementById('carousel-counter-badge');
+    const saveCarouselBtn = document.getElementById('save-carousel-btn');
+    const carouselStatusMsg = document.getElementById('carousel-status-msg');
+
+    const coverFileInput = document.getElementById('cover-file');
+    const imageUrlInput = document.getElementById('image');
+    const extraFilesInput = document.getElementById('extra-files');
+    const videoUrlInput = document.getElementById('video_url');
+    const videoAdminPreview = document.getElementById('video-admin-preview');
+    const coverPreview = document.getElementById('cover-preview');
+    const extraPreview = document.getElementById('extra-preview');
+
+    const liveForm = document.getElementById('live-form');
+    const liveChannelSelect = document.getElementById('live-channel');
+    const liveActiveCheckbox = document.getElementById('live-active');
+    const liveTitleInput = document.getElementById('live-title');
+    const liveUrlInput = document.getElementById('live-url');
+    const liveSaveBtn = document.getElementById('live-save-btn');
+    const liveStatusMsg = document.getElementById('live-status-msg');
+
+    let coverDraft = null;
+    let extraDrafts = [];
+    let cachedPosts = [];
+    let cachedLiveRows = [];
+    let selectedCarouselIds = [];
+    let carouselLoadedOnce = false;
+
+    const escapeHtml = (str) => String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    function isValidHttpUrl(raw) {
+      if (!raw) return false;
+      const trimmed = String(raw).trim();
+      if (!/^https?:\/\//i.test(trimmed)) return false;
+      try {
+        const u = new URL(trimmed);
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function detectVideoPlatform(rawUrl) {
+      if (!isValidHttpUrl(rawUrl)) return null;
+      const trimmed = String(rawUrl).trim();
+      let host = '';
+      try {
+        host = new URL(trimmed).hostname.replace(/^www\./, '').toLowerCase();
+      } catch (e) {
+        return null;
+      }
+      if (host.includes('youtube.com') || host === 'youtu.be') return 'YouTube';
+      if (host.includes('instagram.com')) return 'Instagram';
+      if (host === 'twitter.com' || host.endsWith('.twitter.com') || host === 'x.com' || host.endsWith('.x.com')) return 'X (Twitter)';
+      if (host.includes('tiktok.com')) return 'TikTok';
+      return 'Link externo';
+    }
+
+    function updateVideoPreviewBadge() {
+      if (!videoAdminPreview || !videoUrlInput) return;
+      const val = videoUrlInput.value.trim();
+      if (!val) {
+        videoAdminPreview.style.display = 'none';
+        videoAdminPreview.textContent = '';
+        return;
+      }
+      if (!isValidHttpUrl(val)) {
+        videoAdminPreview.style.display = 'block';
+        videoAdminPreview.style.backgroundColor = '#FEF2F2';
+        videoAdminPreview.style.borderColor = '#FECACA';
+        videoAdminPreview.style.color = '#DC2626';
+        videoAdminPreview.textContent = '⚠ Informe um link válido começando com https:// ou http://.';
+        return;
+      }
+      const platform = detectVideoPlatform(val);
+      videoAdminPreview.style.display = 'block';
+      videoAdminPreview.style.backgroundColor = '#EFF6FF';
+      videoAdminPreview.style.borderColor = '#BFDBFE';
+      videoAdminPreview.style.color = '#1E3A8A';
+      videoAdminPreview.textContent = `✓ Link reconhecido (${platform}) — será exibido na página da notícia.`;
+    }
+
+    videoUrlInput?.addEventListener('input', updateVideoPreviewBadge);
+
+    function revokeDraftUrl(draft) {
+      if (draft && draft.file && typeof draft.previewUrl === 'string' && draft.previewUrl.startsWith('blob:')) {
+        try {
+          URL.revokeObjectURL(draft.previewUrl);
+        } catch (e) {}
+      }
+    }
+
+    function updateCarouselCounter() {
+      if (carouselCounterBadge) {
+        carouselCounterBadge.textContent = `${selectedCarouselIds.length}/5 selecionadas`;
+      }
+    }
+
+    function renderCarouselPicker() {
+      if (!carouselPicker) return;
+      const validIds = new Set(cachedPosts.map(p => String(p.id)));
+      selectedCarouselIds = selectedCarouselIds.filter(id => validIds.has(String(id))).slice(0, 5);
+      updateCarouselCounter();
+
+      if (!cachedPosts.length) {
+        carouselPicker.innerHTML = '<p class="empty-msg">Nenhuma notícia disponível para escolher.</p>';
+        return;
+      }
+
+      carouselPicker.innerHTML = cachedPosts.map(post => {
+        const idStr = String(post.id);
+        const isChecked = selectedCarouselIds.includes(idStr);
+        return `
+          <label class="carousel-option ${isChecked ? 'selected' : ''}">
+            <input type="checkbox" class="carousel-cb" value="${escapeHtml(idStr)}" ${isChecked ? 'checked' : ''}>
+            <span class="carousel-option-cat">${escapeHtml(post.category || 'Notícias')}</span>
+            <span class="carousel-option-title">${escapeHtml(post.title || '')}</span>
+          </label>
+        `;
+      }).join('');
+
+      carouselPicker.querySelectorAll('.carousel-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const val = String(cb.value);
+          if (cb.checked) {
+            if (selectedCarouselIds.length >= 5) {
+              cb.checked = false;
+              carouselStatusMsg.style.color = '#DC2626';
+              carouselStatusMsg.textContent = 'Podes escolher no máximo 5 notícias para o carrossel.';
+              return;
+            }
+            if (!selectedCarouselIds.includes(val)) {
+              selectedCarouselIds.push(val);
+            }
+          } else {
+            selectedCarouselIds = selectedCarouselIds.filter(id => id !== val);
+          }
+          carouselStatusMsg.textContent = '';
+          renderCarouselPicker();
+        });
+      });
+    }
+
+    async function loadCarouselSelection() {
+      let loaded = [];
+      try {
+        const { data, error } = await db
+          .from('config_carrossel')
+          .select('post_ids')
+          .eq('id', 'home')
+          .maybeSingle();
+        if (!error && data && Array.isArray(data.post_ids)) {
+          loaded = data.post_ids.map(String).slice(0, 5);
+        }
+      } catch (e) {}
+
+      if (!loaded.length) {
+        try {
+          const localRaw = localStorage.getItem(CAROUSEL_STORAGE_KEY);
+          if (localRaw) {
+            const parsed = JSON.parse(localRaw);
+            if (Array.isArray(parsed)) loaded = parsed.map(String).slice(0, 5);
+          }
+        } catch (e) {}
+      }
+
+      selectedCarouselIds = loaded;
+      carouselLoadedOnce = true;
+      renderCarouselPicker();
+    }
+
+    saveCarouselBtn?.addEventListener('click', async () => {
+      saveCarouselBtn.disabled = true;
+      saveCarouselBtn.textContent = 'Salvando...';
+      carouselStatusMsg.textContent = '';
+
+      const idsToSave = selectedCarouselIds.slice(0, 5);
+      try {
+        localStorage.setItem(CAROUSEL_STORAGE_KEY, JSON.stringify(idsToSave));
+      } catch (e) {}
+
+      const { error } = await db
+        .from('config_carrossel')
+        .upsert({
+          id: 'home',
+          post_ids: idsToSave
+        }, { onConflict: 'id' });
+
+      carouselStatusMsg.style.color = '#059669';
+      carouselStatusMsg.textContent = error
+        ? '✔ Carrossel salvo neste navegador!'
+        : '✔ Carrossel salvo com sucesso!';
+
+      saveCarouselBtn.disabled = false;
+      saveCarouselBtn.textContent = 'Salvar Carrossel';
+    });
+
+    function insertIntoTextarea(snippetBefore, snippetAfter = '', placeholderText = '') {
+      const start = contentTextarea.selectionStart ?? contentTextarea.value.length;
+      const end = contentTextarea.selectionEnd ?? contentTextarea.value.length;
+      const currentVal = contentTextarea.value;
+      const selected = currentVal.slice(start, end) || placeholderText;
+      const inserted = `${snippetBefore}${selected}${snippetAfter}`;
+
+      contentTextarea.value = currentVal.slice(0, start) + inserted + currentVal.slice(end);
+      contentTextarea.focus();
+      const cursorPos = start + inserted.length;
+      contentTextarea.setSelectionRange(cursorPos, cursorPos);
+    }
+
+    function insertBulletListIntoTextarea() {
+      const start = contentTextarea.selectionStart ?? contentTextarea.value.length;
+      const end = contentTextarea.selectionEnd ?? contentTextarea.value.length;
+      const currentVal = contentTextarea.value;
+      const selected = currentVal.slice(start, end).trim();
+
+      let listBlock = '';
+      if (selected) {
+        const lines = selected.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        listBlock = lines
+          .map(line => line.replace(/^[•\-]\s+/, ''))
+          .map(line => `- ${line}`)
+          .join('\n');
+      } else {
+        listBlock = '- **Ponto principal:** *detalhe em itálico*\n- **Segundo ponto:** *outro detalhe importante*';
+      }
+
+      const prefix = start > 0 && !currentVal.slice(0, start).endsWith('\n\n')
+        ? (currentVal.slice(0, start).endsWith('\n') ? '\n' : '\n\n')
+        : '';
+      const suffix = '\n\n';
+      const inserted = `${prefix}${listBlock}${suffix}`;
+
+      contentTextarea.value = currentVal.slice(0, start) + inserted + currentVal.slice(end);
+      contentTextarea.focus();
+      const cursorPos = start + inserted.length;
+      contentTextarea.setSelectionRange(cursorPos, cursorPos);
+    }
+
+    insertBoldBtn.addEventListener('click', () => {
+      insertIntoTextarea('**', '**', 'texto em negrito');
+    });
+
+    insertItalicBtn.addEventListener('click', () => {
+      insertIntoTextarea('*', '*', 'texto em itálico');
+    });
+
+    insertListBtn.addEventListener('click', insertBulletListIntoTextarea);
+
+    insertQuoteBtn.addEventListener('click', () => {
+      insertIntoTextarea('\n\n[fala]\n', '\n[/fala]\n\n', 'Digite aqui a fala completa da pessoa...');
+    });
+
+    insertSubtitleBtn.addEventListener('click', () => {
+      insertIntoTextarea('\n\n## ', '\n\n', 'Subtítulo da seção');
+    });
+
+    function extractCaptionAndBody(rawContent) {
+      const text = String(rawContent || '');
+      const match = text.match(/^\[legenda:\s*([^\]]+)\]\s*\n\n?/i);
+      if (match) {
+        return {
+          caption: match[1].trim(),
+          body: text.slice(match[0].length)
+        };
+      }
+      return { caption: '', body: text };
+    }
+
+    function composeContentWithCaption(captionText, bodyText) {
+      const cleanCaption = String(captionText || '').replace(/\]/g, '').trim();
+      const cleanBody = String(bodyText || '').trim();
+      if (cleanCaption) {
+        return `[legenda: ${cleanCaption}]\n\n${cleanBody}`;
+      }
+      return cleanBody;
+    }
+
+    function renderCoverPreview() {
+      if (!coverDraft || !coverDraft.previewUrl) {
+        coverPreview.innerHTML = '';
+        return;
+      }
+
+      coverPreview.innerHTML = `
+        <div class="thumb-card">
+          <img src="${escapeHtml(coverDraft.previewUrl)}" class="preview-thumb" alt="Prévia da capa">
+          <button type="button" class="btn-thumb-remove" id="remove-cover-thumb-btn" title="Remover foto de capa">×</button>
+        </div>
+        <button type="button" class="btn-clear-cover" id="clear-cover-btn">Remover capa</button>
+      `;
+
+      const removeHandler = () => {
+        revokeDraftUrl(coverDraft);
+        coverDraft = null;
+        coverFileInput.value = '';
+        imageUrlInput.value = '';
+        renderCoverPreview();
+      };
+
+      document.getElementById('remove-cover-thumb-btn')?.addEventListener('click', removeHandler);
+      document.getElementById('clear-cover-btn')?.addEventListener('click', removeHandler);
+    }
+
+    function renderExtraPreview() {
+      if (!extraDrafts.length) {
+        extraPreview.innerHTML = '';
+        return;
+      }
+
+      extraPreview.innerHTML = extraDrafts.map(item => `
+        <div class="thumb-card" data-extra-id="${escapeHtml(item.id)}">
+          <img src="${escapeHtml(item.previewUrl)}" class="preview-thumb" alt="Foto extra">
+          <button type="button" class="btn-thumb-remove" data-remove-extra="${escapeHtml(item.id)}" title="Remover foto extra">×</button>
+        </div>
+      `).join('');
+
+      extraPreview.querySelectorAll('[data-remove-extra]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-remove-extra');
+          const removed = extraDrafts.find(item => item.id === targetId);
+          revokeDraftUrl(removed);
+          extraDrafts = extraDrafts.filter(item => item.id !== targetId);
+          renderExtraPreview();
+        });
+      });
+    }
+
+    coverFileInput.addEventListener('change', () => {
+      const file = coverFileInput.files?.[0];
+      if (file) {
+        revokeDraftUrl(coverDraft);
+        coverDraft = {
+          previewUrl: URL.createObjectURL(file),
+          file,
+          url: ''
+        };
+        imageUrlInput.value = '';
+        renderCoverPreview();
+      }
+    });
+
+    imageUrlInput.addEventListener('input', () => {
+      const val = imageUrlInput.value.trim();
+      if (val) {
+        coverFileInput.value = '';
+        revokeDraftUrl(coverDraft);
+        coverDraft = {
+          previewUrl: val,
+          file: null,
+          url: val
+        };
+      } else if (coverDraft && !coverDraft.file) {
+        coverDraft = null;
+      }
+      renderCoverPreview();
+    });
+
+    extraFilesInput.addEventListener('change', () => {
+      const files = Array.from(extraFilesInput.files || []);
+      if (!files.length) return;
+
+      files.forEach((file, idx) => {
+        extraDrafts.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${idx}`,
+          previewUrl: URL.createObjectURL(file),
+          file,
+          url: ''
+        });
+      });
+
+      extraFilesInput.value = '';
+      renderExtraPreview();
+    });
+
+    async function uploadFileToStorage(file) {
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+      const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await db.storage.from(BUCKET_NAME).upload(fileName, file, {
+        cacheControl: '3600',
+        upsert: false
+      });
+      if (error) throw new Error('Falha no upload da imagem: ' + error.message);
+      const { data } = db.storage.from(BUCKET_NAME).getPublicUrl(fileName);
+      return data.publicUrl;
+    }
+
+    async function clearOtherFeaturedPosts(exceptId) {
+      let query = db.from('noticias').update({ is_featured: false }).eq('is_featured', true);
+      if (exceptId) {
+        query = query.neq('id', exceptId);
+      }
+      await query;
+    }
+
+    function fillLiveFormForChannel(canalName) {
+      const row = cachedLiveRows.find(r => r.canal === canalName);
+      liveActiveCheckbox.checked = Boolean(row?.is_live);
+      liveTitleInput.value = row?.titulo || '';
+      liveUrlInput.value = row?.video_url || '';
+    }
+
+    async function loadLiveConfigs() {
+      const { data, error } = await db.from('config_live').select('*');
+      if (!error && Array.isArray(data)) {
+        cachedLiveRows = data;
+        fillLiveFormForChannel(liveChannelSelect.value);
+      }
+    }
+
+    liveChannelSelect.addEventListener('change', () => {
+      if (liveStatusMsg) liveStatusMsg.textContent = '';
+      fillLiveFormForChannel(liveChannelSelect.value);
+    });
+
+    liveForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      liveSaveBtn.disabled = true;
+      liveSaveBtn.textContent = 'Salvando...';
+      if (liveStatusMsg) liveStatusMsg.textContent = '';
+
+      const rawLiveUrl = liveUrlInput.value.trim();
+      if (rawLiveUrl && !isValidHttpUrl(rawLiveUrl)) {
+        liveSaveBtn.disabled = false;
+        liveSaveBtn.textContent = 'Salvar Status Ao Vivo';
+        if (liveStatusMsg) {
+          liveStatusMsg.style.color = '#DC2626';
+          liveStatusMsg.textContent = 'Informe um link válido (https://...) para a transmissão.';
+        }
+        return;
+      }
+
+      const canal = liveChannelSelect.value;
+      const payload = {
+        canal,
+        is_live: liveActiveCheckbox.checked,
+        titulo: liveTitleInput.value.trim() || `Transmissão ${canal}`,
+        video_url: rawLiveUrl || null,
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await db.from('config_live').upsert(payload, { onConflict: 'canal' });
+
+      liveSaveBtn.disabled = false;
+      liveSaveBtn.textContent = 'Salvar Status Ao Vivo';
+
+      if (error) {
+        if (liveStatusMsg) {
+          liveStatusMsg.style.color = '#DC2626';
+          liveStatusMsg.textContent = 'Erro ao salvar status ao vivo: ' + error.message;
+        }
+        return;
+      }
+
+      if (liveStatusMsg) {
+        liveStatusMsg.style.color = '#059669';
+        liveStatusMsg.textContent = `✔ Status de ${canal} atualizado!`;
+      }
+      loadLiveConfigs();
+    });
+
+    function resetFormMode() {
+      revokeDraftUrl(coverDraft);
+      extraDrafts.forEach(revokeDraftUrl);
+      editingIdInput.value = '';
+      coverDraft = null;
+      extraDrafts = [];
+      form.reset();
+      isFeaturedInput.checked = false;
+      imageCaptionInput.value = '';
+      document.getElementById('author').value = 'Redação Mika News';
+      renderCoverPreview();
+      renderExtraPreview();
+      updateVideoPreviewBadge();
+      formHeading.textContent = 'Publicar Nova Notícia';
+      formSubtitle.textContent = 'Envie fotos direto do dispositivo ou cole links, e salve no Supabase.';
+      submitBtn.textContent = 'Publicar Notícia na Nuvem';
+      cancelEditBtn.style.display = 'none';
+    }
+
+    cancelEditBtn.addEventListener('click', resetFormMode);
+
+    function setAuthenticatedUI(user) {
+      if (user) {
+        loginSection.style.display = 'none';
+        adminPanel.style.display = 'grid';
+        userBadge.style.display = 'inline-block';
+        userBadge.textContent = user.email || 'Autorizado';
+        logoutBtn.style.display = 'inline-block';
+        renderPosts();
+        loadLiveConfigs();
+      } else {
+        loginSection.style.display = 'block';
+        adminPanel.style.display = 'none';
+        userBadge.style.display = 'none';
+        userBadge.textContent = '';
+        logoutBtn.style.display = 'none';
+      }
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.textContent = '';
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Entrando...';
+
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'Entrar no Painel';
+
+      if (error) {
+        loginError.textContent = 'E-mail ou senha inválidos.';
+        return;
+      }
+
+      loginForm.reset();
+      setAuthenticatedUI(data.user);
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      await db.auth.signOut();
+      resetFormMode();
+      setAuthenticatedUI(null);
+    });
+
+    async function fetchPosts() {
+      const { data, error } = await db
+        .from('noticias')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        listEl.innerHTML = `<p class="empty-msg" style="color:#DC2626;">Erro: ${escapeHtml(error.message)}</p>`;
+        return [];
+      }
+      cachedPosts = data || [];
+      if (!carouselLoadedOnce) {
+        await loadCarouselSelection();
+      } else {
+        renderCarouselPicker();
+      }
+      return cachedPosts;
+    }
+
+    window.toggleFeaturedPost = async function(id) {
+      const post = cachedPosts.find(p => String(p.id) === String(id));
+      if (!post) return;
+
+      const newState = !Boolean(post.is_featured);
+      if (newState) {
+        await clearOtherFeaturedPosts(id);
+      }
+
+      const { error } = await db
+        .from('noticias')
+        .update({ is_featured: newState })
+        .eq('id', id);
+
+      if (error) {
+        alert('Erro ao atualizar destaque: ' + error.message);
+        return;
+      }
+
+      if (String(editingIdInput.value) === String(id)) {
+        isFeaturedInput.checked = newState;
+      }
+
+      renderPosts();
+    };
+
+    window.startEditPost = function(id) {
+      const post = cachedPosts.find(p => String(p.id) === String(id));
+      if (!post) return;
+
+      revokeDraftUrl(coverDraft);
+      extraDrafts.forEach(revokeDraftUrl);
+
+      const parsed = extractCaptionAndBody(post.content || '');
+
+      editingIdInput.value = post.id;
+      isFeaturedInput.checked = Boolean(post.is_featured);
+      document.getElementById('title').value = post.title || '';
+      document.getElementById('category').value = post.category || 'Notícias';
+      document.getElementById('author').value = post.author || 'Redação Mika News';
+      document.getElementById('image').value = post.image || '';
+      imageCaptionInput.value = parsed.caption;
+      document.getElementById('video_url').value = post.video_url || '';
+      document.getElementById('summary').value = post.summary || '';
+      contentTextarea.value = parsed.body;
+
+      coverFileInput.value = '';
+      extraFilesInput.value = '';
+
+      coverDraft = post.image
+        ? { previewUrl: post.image, file: null, url: post.image }
+        : null;
+
+      const existingExtras = Array.isArray(post.extra_images) ? post.extra_images.filter(Boolean) : [];
+      extraDrafts = existingExtras.map((url, idx) => ({
+        id: `existing-${idx}-${Date.now()}`,
+        previewUrl: url,
+        file: null,
+        url
+      }));
+
+      renderCoverPreview();
+      renderExtraPreview();
+      updateVideoPreviewBadge();
+
+      formHeading.textContent = 'Editar Notícia';
+      formSubtitle.textContent = 'Atualize textos, destaque, fotos ou vídeo; a mudança aparece na hora no site.';
+      submitBtn.textContent = 'Salvar Atualizações da Notícia';
+      cancelEditBtn.style.display = 'inline-block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    async function renderPosts() {
+      const posts = await fetchPosts();
+      if (!posts.length) {
+        listEl.innerHTML = '<p class="empty-msg">Nenhuma notícia publicada ainda.</p>';
+        return;
+      }
+
+      listEl.innerHTML = posts.map(post => {
+        const dateStr = post.created_at ? new Date(post.created_at).toLocaleDateString('pt-BR') : 'Hoje';
+        const extrasCount = Array.isArray(post.extra_images) ? post.extra_images.length : 0;
+        const isFeat = Boolean(post.is_featured);
+        const tags = [
+          extrasCount > 0 ? `+${extrasCount} foto(s)` : '',
+          post.video_url ? 'Vídeo' : ''
+        ].filter(Boolean).join(' • ');
+
+        return `
+          <div class="post-item ${isFeat ? 'is-featured-item' : ''}">
+            <div class="post-item-top">
+              <span>${escapeHtml(post.category)} ${isFeat ? '<span class="featured-pill">★ Maior Destaque</span>' : ''}</span>
+              <span>${escapeHtml(dateStr)}</span>
+            </div>
+            <h3>${escapeHtml(post.title)}</h3>
+            <div class="post-item-meta">Por ${escapeHtml(post.author)}${tags ? ' • ' + escapeHtml(tags) : ''}</div>
+            <div class="post-actions">
+              <button type="button" class="btn-sm btn-feature ${isFeat ? 'active' : ''}" onclick="toggleFeaturedPost('${escapeHtml(post.id)}')">
+                ${isFeat ? '★ Em Destaque' : '☆ Destaque'}
+              </button>
+              <a href="noticia.html?id=${encodeURIComponent(post.id)}" class="btn-sm btn-view">Abrir</a>
+              <button type="button" class="btn-sm btn-edit" onclick="startEditPost('${escapeHtml(post.id)}')">Editar</button>
+              <button type="button" class="btn-sm btn-delete" onclick="deletePost('${escapeHtml(post.id)}')">Excluir</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.deletePost = async function(id) {
+      if (!confirm('Deseja realmente excluir esta notícia?')) return;
+      const { error } = await db.from('noticias').delete().eq('id', id);
+      if (error) {
+        alert('Erro ao excluir: ' + error.message);
+        return;
+      }
+      if (String(editingIdInput.value) === String(id)) {
+        resetFormMode();
+      }
+      renderPosts();
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      const isEditing = Boolean(editingIdInput.value);
+      submitBtn.textContent = isEditing ? 'Salvando alterações...' : 'Enviando e publicando...';
+
+      try {
+        let finalCoverUrl = '';
+        if (coverDraft) {
+          if (coverDraft.file) {
+            finalCoverUrl = await uploadFileToStorage(coverDraft.file);
+          } else if (coverDraft.url) {
+            finalCoverUrl = coverDraft.url;
+          }
+        } else if (imageUrlInput.value.trim()) {
+          finalCoverUrl = imageUrlInput.value.trim();
+        }
+
+        if (!finalCoverUrl) {
+          throw new Error('Escolha uma foto de capa do dispositivo ou informe uma URL de imagem.');
+        }
+
+        const rawVideo = videoUrlInput.value.trim();
+        if (rawVideo && !isValidHttpUrl(rawVideo)) {
+          throw new Error('O link de vídeo deve começar com https:// ou http://.');
+        }
+
+        const finalExtraUrls = [];
+        for (const item of extraDrafts) {
+          if (item.file) {
+            const uploadedUrl = await uploadFileToStorage(item.file);
+            finalExtraUrls.push(uploadedUrl);
+          } else if (item.url) {
+            finalExtraUrls.push(item.url);
+          }
+        }
+
+        const makeFeatured = Boolean(isFeaturedInput.checked);
+        if (makeFeatured) {
+          await clearOtherFeaturedPosts(isEditing ? editingIdInput.value : null);
+        }
+
+        const finalContent = composeContentWithCaption(
+          imageCaptionInput.value,
+          contentTextarea.value
+        );
+
+        const payload = {
+          title: document.getElementById('title').value.trim(),
+          category: document.getElementById('category').value,
+          author: document.getElementById('author').value.trim(),
+          image: finalCoverUrl,
+          extra_images: finalExtraUrls,
+          video_url: rawVideo || null,
+          summary: document.getElementById('summary').value.trim(),
+          content: finalContent,
+          is_featured: makeFeatured
+        };
+
+        let dbError = null;
+        if (isEditing) {
+          const { error } = await db
+            .from('noticias')
+            .update(payload)
+            .eq('id', editingIdInput.value);
+          dbError = error;
+        } else {
+          const { error } = await db
+            .from('noticias')
+            .insert([payload]);
+          dbError = error;
+        }
+
+        if (dbError) {
+          throw new Error(dbError.message);
+        }
+
+        alert(isEditing ? 'Notícia atualizada com sucesso!' : 'Notícia publicada com sucesso!');
+        resetFormMode();
+        renderPosts();
+      } catch (err) {
+        alert(err.message || 'Erro ao salvar notícia.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = Boolean(editingIdInput.value)
+          ? 'Salvar Atualizações da Notícia'
+          : 'Publicar Notícia na Nuvem';
+      }
+    });
+
+    (async function initSession() {
+      const { data } = await db.auth.getSession();
+      setAuthenticatedUI(data?.session?.user || null);
+    })();
+  </script>
+</body>
+</html>

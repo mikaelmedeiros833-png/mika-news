@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mika News — Leitura</title>
+  <meta id="meta-desc" name="description" content="Leia a matéria completa no portal Mika News.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link id="meta-canonical" rel="canonical" href="https://mikanews.netlify.app/noticia.html">
+
+  <meta id="og-type" property="og:type" content="article">
+  <meta property="og:site_name" content="Mika News">
+  <meta id="og-title" property="og:title" content="Mika News — Leitura">
+  <meta id="og-desc" property="og:description" content="Leia a matéria completa no portal Mika News.">
+  <meta id="og-image" property="og:image" content="">
+  <meta id="og-url" property="og:url" content="">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7012849514369843"
+       crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --navy-dark: #0B192C;
+      --navy: #0F2647;
+      --blue-primary: #1D63ED;
+      --blue-hover: #154EC2;
+      --blue-light: #EFF6FF;
+      --bg-page: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-color: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.15);
+      --shadow-card: 0 3px 16px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 14px 28px rgba(15, 23, 42, 0.10);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      background-color: rgba(15, 38, 71, 0.97);
+      backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      padding: 16px 0;
+      box-shadow: 0 4px 20px rgba(11, 25, 44, 0.18);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .reading-progress-track {
+      position: fixed;
+      top: 70px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(15, 38, 71, 0.08);
+      z-index: 99;
+      pointer-events: none;
+    }
+
+    .reading-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1D63ED 0%, #38BDF8 100%);
+      transition: width 0.08s linear;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .footer-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.62rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .logo span { color: #38BDF8; }
+
+    .btn-back {
+      background-color: rgba(255, 255, 255, 0.11);
+      color: #FFFFFF;
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-back:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    main { padding: 38px 0 74px; }
+
+    .article-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 40px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--blue-light);
+      color: #1D4ED8;
+      border: 1px solid rgba(29, 99, 237, 0.2);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.12rem;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      margin-bottom: 14px;
+      max-width: 28ch;
+    }
+
+    .lead {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-weight: 500;
+      line-height: 1.58;
+      max-width: 68ch;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .meta {
+      font-size: 0.86rem;
+      color: #64748B;
+    }
+
+    .share-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .share-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background-color: #F8FAFC;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .share-btn:hover {
+      transform: translateY(-1px);
+      background-color: #F1F5F9;
+    }
+
+    .share-btn.whatsapp {
+      background-color: #ECFDF5;
+      border-color: #A7F3D0;
+      color: #065F46;
+    }
+
+    .share-btn.whatsapp:hover { background-color: #D1FAE5; }
+
+    .share-btn.x-share {
+      background-color: #F1F5F9;
+      border-color: #CBD5E1;
+      color: #0F172A;
+    }
+
+    .share-btn.facebook {
+      background-color: #EFF6FF;
+      border-color: #BFDBFE;
+      color: #1D4ED8;
+    }
+
+    .share-btn.facebook:hover { background-color: #DBEAFE; }
+
+    .share-btn.copy.copied {
+      background-color: #DCFCE7;
+      border-color: #86EFAC;
+      color: #166534;
+    }
+
+    .cover-figure {
+      margin-bottom: 30px;
+    }
+
+    .cover-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 500px;
+      object-fit: cover;
+      border-radius: 14px;
+      background-color: #E2E8F0;
+      display: block;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .cover-caption {
+      margin-top: 10px;
+      padding: 8px 14px;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      background-color: #F8FAFC;
+      border-left: 3px solid var(--blue-primary);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .article-body {
+      font-size: 1.06rem;
+      line-height: 1.78;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 19px;
+      max-width: 72ch;
+    }
+
+    .article-body strong {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .article-body em {
+      font-style: italic;
+      color: #334155;
+    }
+
+    .article-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 6px;
+      margin: 4px 0;
+    }
+
+    .article-bullets li {
+      position: relative;
+      padding-left: 22px;
+      line-height: 1.68;
+    }
+
+    .article-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      top: -1px;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.2rem;
+      line-height: 1.55;
+    }
+
+    .article-subheading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin-top: 12px;
+      margin-bottom: 2px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--blue-light);
+    }
+
+    .quote-highlight {
+      position: relative;
+      margin: 10px 0;
+      padding: 20px 44px;
+      background: linear-gradient(145deg, #F8FAFC 0%, #EFF6FF 100%);
+      border-left: 4px solid var(--blue-primary);
+      border-radius: 0 14px 14px 0;
+      font-style: italic;
+      font-size: 1.09rem;
+      line-height: 1.68;
+      color: #1E293B;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .quote-highlight::before {
+      content: "“";
+      position: absolute;
+      left: 12px;
+      top: 4px;
+      font-family: Georgia, serif;
+      font-style: normal;
+      font-size: 2.35rem;
+      line-height: 1;
+      color: #DC2626;
+      font-weight: 700;
+    }
+
+    .quote-highlight::after {
+      content: "”";
+      position: absolute;
+      right: 14px;
+      bottom: -8px;
+      font-family: Georgia, serif;
+      font-style: normal;
+      font-size: 2.35rem;
+      line-height: 1;
+      color: #DC2626;
+      font-weight: 700;
+    }
+
+    .video-section {
+      margin-top: 34px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      max-width: 72ch;
+    }
+
+    .video-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .video-watch-more {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .video-watch-more span {
+      color: var(--blue-primary);
+    }
+
+    .video-watch-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1D4ED8;
+      background-color: var(--blue-light);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .video-watch-link:hover {
+      background-color: #DBEAFE;
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      background-color: #0B192C;
+      box-shadow: 0 8px 22px rgba(11, 25, 44, 0.12);
+    }
+
+    .video-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .social-embed-frame {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background-color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+    }
+
+    .social-embed-frame.tiktok-frame {
+      max-width: 360px;
+      background-color: #000000;
+    }
+
+    .social-embed-frame iframe {
+      width: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .social-fallback-card {
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .social-fallback-card strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--navy);
+      font-size: 0.98rem;
+      margin-bottom: 3px;
+    }
+
+    .social-fallback-card span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-section {
+      margin: 12px 0;
+      padding: 18px;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+    }
+
+    .gallery-section h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.08rem;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gallery-section h2::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background-color: var(--blue-primary);
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      height: auto;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gallery-grid img:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
+    }
+
+    .recommended-section { margin-top: 44px; }
+
+    .recommended-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .recommended-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .recommended-title::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      background-color: var(--blue-primary);
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .recommended-sub {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .rec-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .rec-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(29, 99, 237, 0.24);
+    }
+
+    .rec-card-img {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: #E2E8F0;
+    }
+
+    .rec-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .rec-card:hover .rec-card-img img { transform: scale(1.04); }
+
+    .rec-card-body {
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .rec-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      margin-bottom: 8px;
+    }
+
+    .rec-cat {
+      background-color: var(--blue-light);
+      color: #1D4ED8;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .rec-date { color: #64748B; }
+
+    .rec-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color 0.2s ease;
+    }
+
+    .rec-card:hover h3 { color: var(--blue-primary); }
+
+    .rec-card p {
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .not-found {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .scroll-top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: var(--navy);
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(11, 25, 44, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+      z-index: 150;
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn:hover {
+      background-color: var(--blue-primary);
+    }
+
+    footer {
+      background-color: var(--navy-dark);
+      color: #94A3B8;
+      padding: 52px 0 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr 1fr;
+      gap: 36px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .footer-brand .logo {
+      font-size: 1.72rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .footer-brand p {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    .footer-col h5 {
+      color: #F8FAFC;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.85rem;
+    }
+
+    .footer-col a {
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+
+    .footer-col a:hover { color: #38BDF8; }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 22px;
+      font-size: 0.79rem;
+      color: #64748B;
+    }
+
+    .info-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 44, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 300;
+    }
+
+    .info-modal-backdrop.open { display: flex; }
+
+    .info-modal-card {
+      background: #FFFFFF;
+      color: var(--text-main);
+      max-width: 520px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 24px 50px rgba(11, 25, 44, 0.25);
+      border: 1px solid var(--border-color);
+    }
+
+    .info-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .info-modal-top h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .info-modal-close {
+      background: #F1F5F9;
+      border: none;
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .info-modal-body {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 768px) {
+      .reading-progress-track { top: 68px; }
+      .article-card { padding: 24px 20px; border-radius: 14px; }
+      h1 { font-size: 1.6rem; max-width: none; }
+      .article-subheading { font-size: 1.22rem; }
+      .quote-highlight { padding: 16px 34px; font-size: 1.02rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .rec-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .scroll-top-btn { right: 16px; bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-flex">
+      <a href="index.html" class="logo"><span>Mika</span> News</a>
+      <a href="index.html" class="btn-back">← Voltar para a Home</a>
+    </div>
+  </header>
+
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-fill" id="reading-progress-fill"></div>
+  </div>
+
+  <main class="container">
+    <article class="article-card" id="article-container">
+      <p class="not-found">Carregando notícia...</p>
+    </article>
+
+    <section class="recommended-section" id="recommended-section" style="display: none;">
+      <div class="recommended-header">
+        <h2 class="recommended-title">Recomendadas para você</h2>
+        <span class="recommended-sub" id="recommended-reason">Baseado no que você lê por aqui</span>
+      </div>
+      <div class="rec-grid" id="rec-grid"></div>
+    </section>
+  </main>
+
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Voltar ao topo">↑</button>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color: #FFFFFF;"><span>Mika</span> News</a>
+          <p>Informação rápida, confiável e direta ao ponto. Cobertura completa de notícias, política, economia, saúde, tecnologia, esportes, entretenimento e transmissões ao vivo.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Editorias</h5>
+          <ul>
+            <li><a href="index.html?categoria=todas">Últimas Notícias</a></li>
+            <li><a href="index.html?categoria=Not%C3%ADcias">Notícias</a></li>
+            <li><a href="index.html?categoria=Pol%C3%ADtica">Política</a></li>
+            <li><a href="index.html?categoria=Economia">Economia</a></li>
+            <li><a href="index.html?categoria=Sa%C3%BAde">Saúde</a></li>
+            <li><a href="index.html?categoria=Tecnologia">Tecnologia</a></li>
+            <li><a href="index.html?categoria=Esportes">Esportes</a></li>
+            <li><a href="index.html?categoria=Entretenimento">Entretenimento</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Institucional</h5>
+          <ul>
+            <li><a href="admin.html">Painel Admin</a></li>
+            <li><a href="#" data-info-modal="equipe">Equipe Editorial</a></li>
+            <li><a href="#" data-info-modal="anuncie">Anuncie Conosco</a></li>
+            <li><a href="#" data-info-modal="privacidade">Política de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 Mika News. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <div class="info-modal-backdrop" id="info-modal" aria-hidden="true">
+    <div class="info-modal-card">
+      <div class="info-modal-top">
+        <h3 id="info-modal-title">Mika News</h3>
+        <button type="button" class="info-modal-close" id="info-modal-close" aria-label="Fechar">×</button>
+      </div>
+      <div class="info-modal-body" id="info-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const FALLBACK_ARTICLE_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><rect width="800" height="450" fill="#0F2647"/><text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#38BDF8" font-family="sans-serif" font-size="36" font-weight="800">Mika News</text><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="18">Portal de Notícias</text></svg>'
+    );
+
+    function applyArticleImageFallback(imgEl) {
+      if (!imgEl) return;
+      imgEl.addEventListener('error', () => {
+        if (imgEl.dataset.fallbackApplied) return;
+        imgEl.dataset.fallbackApplied = '1';
+        imgEl.src = FALLBACK_ARTICLE_SVG;
+      });
+      if (!imgEl.getAttribute('src')) {
+        imgEl.dataset.fallbackApplied = '1';
+        imgEl.src = FALLBACK_ARTICLE_SVG;
+      }
+    }
+
+    (function setupReadingProgress() {
+      const fill = document.getElementById('reading-progress-fill');
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+      if (!fill) return;
+
+      function updateProgress() {
+        const doc = document.documentElement;
+        const scrollTop = window.scrollY || doc.scrollTop || 0;
+        const scrollHeight = doc.scrollHeight - window.innerHeight;
+        const pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+        fill.style.width = `${pct}%`;
+
+        if (scrollTopBtn) {
+          scrollTopBtn.classList.toggle('visible', scrollTop > 420);
+        }
+      }
+
+      scrollTopBtn?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+      updateProgress();
+    })();
+
+    (function setupInstitutionalModal() {
+      const modal = document.getElementById('info-modal');
+      const titleEl = document.getElementById('info-modal-title');
+      const bodyEl = document.getElementById('info-modal-body');
+      const closeBtn = document.getElementById('info-modal-close');
+
+      const contents = {
+        equipe: {
+          title: 'Equipe Editorial — Mika News',
+          html: '<p>O <strong>Mika News</strong> reúne cobertura jornalística ágil e direta sobre notícias do dia a dia, política, economia, saúde, tecnologia, esportes, entretenimento e transmissões ao vivo.</p>'
+        },
+        anuncie: {
+          title: 'Anuncie Conosco — Mika News',
+          html: '<p>Divulgue sua marca, negócio ou campanha em destaque no portal <strong>Mika News</strong> e nas transmissões ao vivo.</p><p style="margin-top:10px;">Entre em contato com a nossa equipe comercial para planos e formatos disponíveis.</p>'
+        },
+        privacidade: {
+          title: 'Política de Privacidade — Mika News',
+          html: '<p>Respeitamos a privacidade dos nossos leitores. As preferências de categorias e recomendações personalizadas ficam salvas localmente no seu navegador (<code>localStorage</code>) para melhorar sua experiência de leitura.</p>'
+        }
+      };
+
+      document.querySelectorAll('[data-info-modal]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const key = link.getAttribute('data-info-modal');
+          const item = contents[key];
+          if (!item) return;
+          titleEl.textContent = item.title;
+          bodyEl.innerHTML = item.html;
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+        });
+      });
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    })();
+
+    (async function loadArticle() {
+      const SUPABASE_URL = 'https://ggsskswbkssfgtkgpwjo.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable_JBEwH6xcUJsb-4_QzpgzZA_g8fZB53I';
+      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      const container = document.getElementById('article-container');
+      const recSection = document.getElementById('recommended-section');
+      const recGrid = document.getElementById('rec-grid');
+      const recReason = document.getElementById('recommended-reason');
+
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+
+      const escapeHtml = (str) => String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+      function formatInlineEmphasis(plainStr) {
+        let html = escapeHtml(plainStr);
+        html = html.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<em>$1</em>');
+        return html.replace(/\n/g, '<br>');
+      }
+
+      function estimateReadingTime(text) {
+        const clean = String(text || '')
+          .replace(/\[[^\]]+\]/g, ' ')
+          .replace(/^##\s+/gm, ' ')
+          .replace(/\*\*|\*/g, ' ')
+          .trim();
+        const words = clean ? clean.split(/\s+/).length : 0;
+        const minutes = Math.max(1, Math.ceil(words / 200));
+        return `${minutes} min de leitura`;
+      }
+
+      function createSlug(text) {
+        return String(text || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 80);
+      }
+
+      function syncFriendlyUrl(postId, title) {
+        const slug = createSlug(title);
+        if (!slug || !window.history || typeof window.history.replaceState !== 'function') return;
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('id', String(postId));
+        nextUrl.searchParams.set('slug', slug);
+        if (nextUrl.toString() !== window.location.href) {
+          window.history.replaceState({ id: String(postId), slug }, '', nextUrl.toString());
+        }
+      }
+
+      function getYouTubeId(url) {
+        if (!url) return null;
+        const match = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+        return match ? match[1] : null;
+      }
+
+      function buildMediaEmbedData(rawUrl) {
+        if (!rawUrl || !/^https?:\/\//i.test(String(rawUrl).trim())) return null;
+        const trimmed = String(rawUrl).trim();
+
+        let parsed;
+        try {
+          parsed = new URL(trimmed);
+        } catch (e) {
+          return null;
+        }
+
+        const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+
+        const ytId = getYouTubeId(trimmed);
+        if (ytId) {
+          return {
+            platformLabel: 'YouTube',
+            openLabel: 'Abrir no YouTube ↗',
+            openUrl: trimmed,
+            html: `
+              <div class="video-box">
+                <iframe
+                  src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}"
+                  title="Vídeo do YouTube"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+            `
+          };
+        }
+
+        if (host.includes('instagram.com')) {
+          const igMatch = parsed.pathname.match(/\/(p|reel|reels|tv)\/([A-Za-z0-9_-]+)/i);
+          if (igMatch) {
+            const type = igMatch[1].toLowerCase() === 'reels' ? 'reel' : igMatch[1].toLowerCase();
+            const code = igMatch[2];
+            return {
+              platformLabel: 'Instagram',
+              openLabel: 'Abrir no Instagram ↗',
+              openUrl: trimmed,
+              html: `
+                <div class="social-embed-frame">
+                  <iframe
+                    src="https://www.instagram.com/${encodeURIComponent(type)}/${encodeURIComponent(code)}/embed"
+                    style="min-height: 520px;"
+                    loading="lazy"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+              `
+            };
+          }
+          return {
+            platformLabel: 'Instagram',
+            openLabel: 'Abrir no Instagram ↗',
+            openUrl: trimmed,
+            html: `
+              <div class="social-fallback-card">
+                <div>
+                  <strong>Publicação no Instagram</strong>
+                  <span>Veja o vídeo completo diretamente na página do Instagram.</span>
+                </div>
+                <a href="${escapeHtml(trimmed)}" target="_blank" rel="noopener noreferrer" class="video-watch-link">Abrir no Instagram ↗</a>
+              </div>
+            `
+          };
+        }
+
+        if (host === 'twitter.com' || host.endsWith('.twitter.com') || host === 'x.com' || host.endsWith('.x.com')) {
+          const statusMatch = parsed.pathname.match(/\/(?:[^/]+\/)?status\/(\d+)/i);
+          if (statusMatch) {
+            return {
+              platformLabel: 'X (Twitter)',
+              openLabel: 'Abrir no X ↗',
+              openUrl: trimmed,
+              html: `
+                <div class="social-embed-frame">
+                  <iframe
+                    src="https://platform.twitter.com/embed/Tweet.html?id=${encodeURIComponent(statusMatch[1])}&theme=light"
+                    style="min-height: 430px;"
+                    loading="lazy"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+              `
+            };
+          }
+          return {
+            platformLabel: 'X (Twitter)',
+            openLabel: 'Abrir no X ↗',
+            openUrl: trimmed,
+            html: `
+              <div class="social-fallback-card">
+                <div>
+                  <strong>Postagem no X (Twitter)</strong>
+                  <span>Confira o vídeo original diretamente no X.</span>
+                </div>
+                <a href="${escapeHtml(trimmed)}" target="_blank" rel="noopener noreferrer" class="video-watch-link">Abrir no X ↗</a>
+              </div>
+            `
+          };
+        }
+
+        if (host.includes('tiktok.com')) {
+          const ttMatch = parsed.pathname.match(/\/video\/(\d+)/i);
+          if (ttMatch) {
+            return {
+              platformLabel: 'TikTok',
+              openLabel: 'Abrir no TikTok ↗',
+              openUrl: trimmed,
+              html: `
+                <div class="social-embed-frame tiktok-frame">
+                  <iframe
+                    src="https://www.tiktok.com/embed/v2/${encodeURIComponent(ttMatch[1])}"
+                    style="height: 580px;"
+                    loading="lazy"
+                    allow="encrypted-media;"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+              `
+            };
+          }
+          return {
+            platformLabel: 'TikTok',
+            openLabel: 'Abrir no TikTok ↗',
+            openUrl: trimmed,
+            html: `
+              <div class="social-fallback-card">
+                <div>
+                  <strong>Vídeo no TikTok</strong>
+                  <span>Assista ao vídeo diretamente no TikTok.</span>
+                </div>
+                <a href="${escapeHtml(trimmed)}" target="_blank" rel="noopener noreferrer" class="video-watch-link">Abrir no TikTok ↗</a>
+              </div>
+            `
+          };
+        }
+
+        return null;
+      }
+
+      function extractCaptionAndBody(rawContent) {
+        const text = String(rawContent || '');
+        const match = text.match(/^\[legenda:\s*([^\]]+)\]\s*\n\n?/i);
+        if (match) {
+          return {
+            caption: match[1].trim(),
+            body: text.slice(match[0].length)
+          };
+        }
+        return { caption: '', body: text };
+      }
+
+      function renderParagraphOrBulletBlock(blockText) {
+        const lines = String(blockText || '').split('\n').map(l => l.trim()).filter(Boolean);
+        if (!lines.length) return '';
+
+        const isBulletList = lines.every(l => /^[•\-]\s+/.test(l));
+        if (isBulletList) {
+          const itemsHtml = lines
+            .map(l => `<li>${formatInlineEmphasis(l.replace(/^[•\-]\s+/, ''))}</li>`)
+            .join('');
+          return `<ul class="article-bullets">${itemsHtml}</ul>`;
+        }
+
+        const chunks = [];
+        let bulletAcc = [];
+        let paraAcc = [];
+
+        function flushPara() {
+          if (paraAcc.length) {
+            chunks.push(`<p>${formatInlineEmphasis(paraAcc.join('\n'))}</p>`);
+            paraAcc = [];
+          }
+        }
+
+        function flushBullets() {
+          if (bulletAcc.length) {
+            chunks.push(`<ul class="article-bullets">${bulletAcc.map(b => `<li>${formatInlineEmphasis(b)}</li>`).join('')}</ul>`);
+            bulletAcc = [];
+          }
+        }
+
+        for (const line of lines) {
+          if (/^[•\-]\s+/.test(line)) {
+            flushPara();
+            bulletAcc.push(line.replace(/^[•\-]\s+/, ''));
+          } else {
+            flushBullets();
+            paraAcc.push(line);
+          }
+        }
+        flushPara();
+        flushBullets();
+        return chunks.join('');
+      }
+
+      function buildArticleBodyHtml(bodyText, galleryHtml) {
+        const normalized = String(bodyText || '').replace(/\r\n/g, '\n');
+        const tokenRegex = /(\[fala\][\s\S]*?\[\/fala\]|^##\s+[^\n]+$)/gm;
+        const parts = normalized.split(tokenRegex).map(s => s.trim()).filter(Boolean);
+
+        const blocks = [];
+        for (const part of parts) {
+          const quoteMatch = part.match(/^\[fala\]\s*([\s\S]*?)\s*\[\/fala\]$/i);
+          if (quoteMatch) {
+            blocks.push(`<blockquote class="quote-highlight">${formatInlineEmphasis(quoteMatch[1].trim())}</blockquote>`);
+            continue;
+          }
+
+          const subMatch = part.match(/^##\s+(.+)$/);
+          if (subMatch) {
+            blocks.push(`<h2 class="article-subheading">${formatInlineEmphasis(subMatch[1].trim())}</h2>`);
+            continue;
+          }
+
+          const subBlocks = part.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+          for (const sb of subBlocks) {
+            const rendered = renderParagraphOrBulletBlock(sb);
+            if (rendered) blocks.push(rendered);
+          }
+        }
+
+        if (galleryHtml && blocks.length > 0) {
+          const midIndex = Math.max(1, Math.floor(blocks.length / 2));
+          blocks.splice(midIndex, 0, galleryHtml);
+        } else if (galleryHtml) {
+          blocks.push(galleryHtml);
+        }
+
+        return blocks.join('');
+      }
+
+      function applyArticleSeo(item, cleanBodyForSeo) {
+        const currentUrl = window.location.href;
+        const rawDesc = (item.summary || cleanBodyForSeo || '').replace(/\s+/g, ' ').trim();
+        const metaDescText = rawDesc.slice(0, 155);
+        const authorName = item.author || 'Redação Mika News';
+
+        document.title = `${item.title} — Mika News`;
+        document.getElementById('meta-desc')?.setAttribute('content', metaDescText);
+        document.getElementById('meta-canonical')?.setAttribute('href', currentUrl);
+
+        document.getElementById('og-title')?.setAttribute('content', item.title || 'Mika News');
+        document.getElementById('og-desc')?.setAttribute('content', metaDescText);
+        document.getElementById('og-image')?.setAttribute('content', item.image || '');
+        document.getElementById('og-url')?.setAttribute('content', currentUrl);
+
+        const schemaPayload = {
+          '@context': 'https://schema.org',
+          '@type': 'NewsArticle',
+          headline: item.title || '',
+          description: metaDescText,
+          image: item.image ? [item.image] : [],
+          datePublished: item.created_at || undefined,
+          dateModified: item.updated_at || item.created_at || undefined,
+          author: [{
+            '@type': 'Person',
+            name: authorName
+          }],
+          publisher: {
+            '@type': 'Organization',
+            name: 'Mika News'
+          },
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': currentUrl
+          }
+        };
+
+        let schemaEl = document.getElementById('news-article-schema');
+        if (!schemaEl) {
+          schemaEl = document.createElement('script');
+          schemaEl.id = 'news-article-schema';
+          schemaEl.type = 'application/ld+json';
+          document.head.appendChild(schemaEl);
+        }
+        schemaEl.textContent = JSON.stringify(schemaPayload);
+      }
+
+      function copyTextFallback(text) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(area);
+      }
+
+      const STORAGE_PREFS_KEY = 'mika_news_category_prefs_v1';
+      const STORAGE_READ_KEY = 'mika_news_read_ids_v1';
+
+      function getCategoryPrefs() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_PREFS_KEY) || '{}');
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function recordReaderTaste(postId, category) {
+        if (!category) return;
+        const prefs = getCategoryPrefs();
+        prefs[category] = (Number(prefs[category]) || 0) + 1;
+        try {
+          localStorage.setItem(STORAGE_PREFS_KEY, JSON.stringify(prefs));
+        } catch (e) {}
+
+        if (postId) {
+          try {
+            const readIds = JSON.parse(localStorage.getItem(STORAGE_READ_KEY) || '[]');
+            const updated = [String(postId), ...readIds.filter(x => String(x) !== String(postId))].slice(0, 25);
+            localStorage.setItem(STORAGE_READ_KEY, JSON.stringify(updated));
+          } catch (e) {}
+        }
+      }
+
+      let allPosts = [];
+      try {
+        const { data, error } = await db
+          .from('noticias')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (!error && Array.isArray(data)) allPosts = data;
+      } catch (e) {}
+
+      if (!allPosts.length) {
+        try {
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/noticias?select=*&order=created_at.desc`, {
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            }
+          });
+          if (res.ok) allPosts = await res.json();
+        } catch (e) {}
+      }
+
+      const post = allPosts.find(item => String(item.id) === String(id));
+
+      if (!post) {
+        container.innerHTML = '<p class="not-found">Notícia não encontrada. <a href="index.html" style="color:#1D63ED;font-weight:700;">Voltar para a home</a>.</p>';
+        return;
+      }
+
+      syncFriendlyUrl(post.id, post.title);
+
+      const parsedContent = extractCaptionAndBody(post.content || '');
+      const readingTimeText = estimateReadingTime(`${post.summary || ''} ${parsedContent.body}`);
+      applyArticleSeo(post, parsedContent.body);
+      recordReaderTaste(post.id, post.category);
+
+      const lastViewedKey = `mika_news_last_viewed_${post.id}`;
+      const nowTs = Date.now();
+      const lastTs = Number(sessionStorage.getItem(lastViewedKey) || 0);
+      if (nowTs - lastTs > 30 * 60 * 1000) {
+        sessionStorage.setItem(lastViewedKey, String(nowTs));
+        try {
+          await db.rpc('increment_noticia_views', { noticia_id: Number(post.id) });
+          post.views = (Number(post.views) || 0) + 1;
+        } catch (e) {}
+      }
+
+      const dateStr = post.created_at
+        ? new Date(post.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
+        : '';
+
+      const shareUrl = window.location.href;
+      const shareTitle = String(post.title || 'Mika News');
+      const shareText = `${shareTitle} — Mika News`;
+      const waHref = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+      const xHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+      const fbHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+
+      const extras = Array.isArray(post.extra_images) ? post.extra_images.filter(Boolean) : [];
+      const galleryHtml = extras.length > 0 ? `
+        <div class="gallery-section">
+          <h2>Mais fotos da matéria</h2>
+          <div class="gallery-grid">
+            ${extras.map((imgUrl, i) => `<img src="${escapeHtml(imgUrl || FALLBACK_ARTICLE_SVG)}" alt="${escapeHtml(post.title)} — foto ${i + 1}" loading="lazy">`).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const formattedBodyHtml = buildArticleBodyHtml(parsedContent.body, galleryHtml);
+
+      const coverHtml = post.image ? `
+        <figure class="cover-figure">
+          <img src="${escapeHtml(post.image || FALLBACK_ARTICLE_SVG)}" alt="${escapeHtml(post.title)}" class="cover-img">
+          ${parsedContent.caption ? `<figcaption class="cover-caption">${escapeHtml(parsedContent.caption)}</figcaption>` : ''}
+        </figure>
+      ` : '';
+
+      const mediaEmbed = buildMediaEmbedData(post.video_url);
+
+      const videoHtml = mediaEmbed ? `
+        <section class="video-section">
+          <div class="video-header">
+            <div class="video-watch-more">Assista em <span>Mika News</span> • ${escapeHtml(mediaEmbed.platformLabel)}</div>
+            <a href="${escapeHtml(mediaEmbed.openUrl)}" target="_blank" rel="noopener noreferrer" class="video-watch-link">${escapeHtml(mediaEmbed.openLabel)}</a>
+          </div>
+          ${mediaEmbed.html}
+        </section>
+      ` : '';
+
+      const metaParts = [
+        `Por <strong>${escapeHtml(post.author || 'Redação Mika News')}</strong>`,
+        dateStr ? escapeHtml(dateStr) : '',
+        escapeHtml(readingTimeText)
+      ].filter(Boolean);
+
+      container.innerHTML = `
+        <span class="badge">${escapeHtml(post.category)}</span>
+        <h1>${escapeHtml(post.title)}</h1>
+        ${post.summary ? `<p class="lead">${escapeHtml(post.summary)}</p>` : ''}
+        <div class="meta-row">
+          <div class="meta">${metaParts.join(' • ')}</div>
+          <div class="share-bar">
+            <span class="share-label">Compartilhar:</span>
+            <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="share-btn whatsapp">WhatsApp</a>
+            <a href="${escapeHtml(xHref)}" target="_blank" rel="noopener noreferrer" class="share-btn x-share">X</a>
+            <a href="${escapeHtml(fbHref)}" target="_blank" rel="noopener noreferrer" class="share-btn facebook">Facebook</a>
+            <button type="button" class="share-btn copy" id="copy-link-btn">Copiar link</button>
+          </div>
+        </div>
+        ${coverHtml}
+        <div class="article-body">${formattedBodyHtml}</div>
+        ${videoHtml}
+      `;
+
+      container.querySelectorAll('img').forEach(applyArticleImageFallback);
+
+      const copyBtn = document.getElementById('copy-link-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(shareUrl);
+            } else {
+              copyTextFallback(shareUrl);
+            }
+          } catch (e) {
+            copyTextFallback(shareUrl);
+          }
+
+          const prevText = copyBtn.textContent;
+          copyBtn.textContent = '✓ Link copiado';
+          copyBtn.classList.add('copied');
+          setTimeout(() => {
+            copyBtn.textContent = prevText;
+            copyBtn.classList.remove('copied');
+          }, 2200);
+        });
+      }
+
+      const prefs = getCategoryPrefs();
+      const candidates = allPosts.filter(item => String(item.id) !== String(post.id));
+
+      if (candidates.length > 0) {
+        const sortedPrefs = Object.entries(prefs).sort((a, b) => b[1] - a[1]);
+        const topCategory = sortedPrefs[0]?.[0];
+
+        const scored = candidates.map((item, idx) => {
+          let score = 0;
+          if (item.category === post.category) score += 100;
+          const prefWeight = Number(prefs[item.category]) || 0;
+          score += prefWeight * 20;
+          score += Math.max(0, 15 - idx);
+          return { item, score };
+        });
+
+        scored.sort((a, b) => b.score - a.score);
+        const recommendations = scored.slice(0, 3).map(entry => entry.item);
+
+        if (post.category) {
+          recReason.textContent = topCategory && topCategory !== post.category
+            ? `Priorizando ${post.category} e o que você mais lê em ${topCategory}`
+            : `Mais de ${post.category} e outras matérias do seu interesse`;
+        }
+
+        recGrid.innerHTML = recommendations.map(rec => {
+          const recDate = rec.created_at ? new Date(rec.created_at).toLocaleDateString('pt-BR') : '';
+          return `
+            <a href="noticia.html?id=${encodeURIComponent(rec.id)}" class="rec-card">
+              <div class="rec-card-img">
+                <img src="${escapeHtml(rec.image || FALLBACK_ARTICLE_SVG)}" alt="${escapeHtml(rec.title)}" loading="lazy">
+              </div>
+              <div class="rec-card-body">
+                <div class="rec-card-top">
+                  <span class="rec-cat">${escapeHtml(rec.category)}</span>
+                  <span class="rec-date">${escapeHtml(recDate)}</span>
+                </div>
+                <h3>${escapeHtml(rec.title)}</h3>
+                <p>${escapeHtml(rec.summary)}</p>
+              </div>
+            </a>
+          `;
+        }).join('');
+
+        recGrid.querySelectorAll('img').forEach(applyArticleImageFallback);
+        recSection.style.display = 'block';
+      }
+    })();
+  </script>
+</body>
+</html>
