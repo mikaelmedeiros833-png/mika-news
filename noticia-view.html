@@ -1040,6 +1040,17 @@
           .slice(0, 80);
       }
 
+      function buildShareArticleUrl(postId, title) {
+        const baseUrl = `${window.location.origin}/noticia.html`;
+        const urlObj = new URL(baseUrl);
+        urlObj.searchParams.set('id', String(postId));
+        const slug = createSlug(title);
+        if (slug) {
+          urlObj.searchParams.set('slug', slug);
+        }
+        return urlObj.toString();
+      }
+
       function syncFriendlyUrl(postId, title) {
         const slug = createSlug(title);
         if (!slug || !window.history || typeof window.history.replaceState !== 'function') return;
@@ -1430,7 +1441,7 @@
         ? new Date(post.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
         : '';
 
-      const shareUrl = window.location.href;
+      const shareUrl = buildShareArticleUrl(post.id, post.title);
       const shareTitle = String(post.title || 'Mika News');
       const shareText = `${shareTitle} — Mika News`;
       const waHref = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
