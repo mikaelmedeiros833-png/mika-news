@@ -1705,38 +1705,86 @@
 
     (async function updateTicker() {
       const tickerEl = document.getElementById('ticker-info');
-      let dolarText = 'Dólar: --';
-      let euroText = 'Euro: --';
-      let tempText = 'Garrafão do Norte: --°C';
+      let dolarHtml = 'Dólar: --';
+      let euroHtml = 'Euro: --';
+      let tempHtml = '🌡️ Garrafão do Norte: --°C';
+
+      function formatFxBadge(label, fxItem) {
+        if (!fxItem) return `${label}: --`;
+        const bid = Number(fxItem.bid).toFixed(2).replace('.', ',');
+        const pct = Number(fxItem.pctChange);
+        const isUp = pct >= 0;
+        const arrow = isUp ? '▲' : '▼';
+        const color = isUp ? '#22C55E' : '#EF4444';
+        return `${label}: R$ ${bid} <span style="color:${color};font-weight:700;">${arrow}</span>`;
+      }
+
+      function getWeatherIcon(code) {
+        const c = Number(code);
+        if (c === 0) return '☀️';
+        if (c === 1 || c === 2) return '⛅';
+        if (c === 3 || c === 45 || c === 48) return '☁️';
+        if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return '🌧️';
+        if (c >= 95) return '⛈️';
+        return '🌡️';
+      }
+
+      async function resolveLocation() {
+        const fallback = {
+          city: 'Garrafão do Norte',
+          latitude: -1.92,
+          longitude: -47.18
+        };
+
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 3500);
+          const locRes = await fetch('https://ipapi.co/json/', { signal: controller.signal });
+          clearTimeout(timeoutId);
+
+          if (locRes.ok) {
+            const loc = await locRes.json();
+            const lat = Number(loc.latitude);
+            const lon = Number(loc.longitude);
+            const city = String(loc.city || '').trim();
+            if (!Number.isNaN(lat) && !Number.isNaN(lon) && city) {
+              return {
+                city,
+                latitude: lat,
+                longitude: lon
+              };
+            }
+          }
+        } catch (e) {}
+
+        return fallback;
+      }
 
       try {
         const fxRes = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL');
         if (fxRes.ok) {
           const fx = await fxRes.json();
-          if (fx.USDBRL) {
-            const bid = Number(fx.USDBRL.bid).toFixed(2).replace('.', ',');
-            const pct = Number(fx.USDBRL.pctChange);
-            dolarText = `Dólar: R$ ${bid} ${pct >= 0 ? '▲' : '▼'}`;
-          }
-          if (fx.EURBRL) {
-            const bid = Number(fx.EURBRL.bid).toFixed(2).replace('.', ',');
-            const pct = Number(fx.EURBRL.pctChange);
-            euroText = `Euro: R$ ${bid} ${pct >= 0 ? '▲' : '▼'}`;
-          }
+          dolarHtml = formatFxBadge('Dólar', fx.USDBRL);
+          euroHtml = formatFxBadge('Euro', fx.EURBRL);
         }
       } catch (e) {}
 
       try {
-        const weatherRes = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-1.92&longitude=-47.18&current=temperature_2m');
+        const location = await resolveLocation();
+        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(location.latitude)}&longitude=${encodeURIComponent(location.longitude)}&current=temperature_2m,weather_code`;
+        const weatherRes = await fetch(weatherUrl);
         if (weatherRes.ok) {
           const w = await weatherRes.json();
           if (w.current && typeof w.current.temperature_2m === 'number') {
-            tempText = `Garrafão do Norte: ${Math.round(w.current.temperature_2m)}°C`;
+            const icon = getWeatherIcon(w.current.weather_code);
+            tempHtml = `${icon} ${location.city}: ${Math.round(w.current.temperature_2m)}°C`;
+          } else {
+            tempHtml = `🌡️ ${location.city}: --°C`;
           }
         }
       } catch (e) {}
 
-      tickerEl.textContent = `${dolarText} | ${euroText} | ${tempText}`;
+      tickerEl.innerHTML = `${dolarHtml} | ${euroHtml} | ${tempHtml}`;
     })();
   </script>
 
