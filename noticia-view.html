@@ -27,13 +27,13 @@
       --blue-primary: #1D63ED;
       --blue-hover: #154EC2;
       --blue-light: #EFF6FF;
-      --bg-page: #F1F5F9;
+      --bg-page: #EEF3F8;
       --bg-card: #FFFFFF;
       --text-main: #0F172A;
       --text-muted: #475569;
       --border-color: rgba(15, 23, 42, 0.08);
       --border-strong: rgba(15, 23, 42, 0.15);
-      --shadow-card: 0 3px 16px rgba(15, 23, 42, 0.05);
+      --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
       --shadow-hover: 0 14px 28px rgba(15, 23, 42, 0.10);
     }
 
@@ -53,7 +53,7 @@
       background-color: rgba(15, 38, 71, 0.97);
       backdrop-filter: blur(10px);
       color: #FFFFFF;
-      padding: 16px 0;
+      padding: 15px 0;
       box-shadow: 0 4px 20px rgba(11, 25, 44, 0.18);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       position: sticky;
@@ -63,7 +63,7 @@
 
     .reading-progress-track {
       position: fixed;
-      top: 70px;
+      top: 68px;
       left: 0;
       width: 100%;
       height: 3px;
@@ -124,14 +124,69 @@
       transform: translateY(-1px);
     }
 
-    main { padding: 38px 0 74px; }
+    main { padding: 34px 0 74px; }
 
     .article-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 18px;
-      padding: 40px;
+      padding: 38px 40px;
       box-shadow: var(--shadow-card);
+    }
+
+    .breadcrumb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb-trail {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .breadcrumb-trail a:hover {
+      color: var(--blue-primary);
+      text-decoration: underline;
+    }
+
+    .font-size-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .font-step-btn {
+      background: #F1F5F9;
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .font-step-btn:hover {
+      background: var(--blue-light);
+      color: var(--blue-primary);
+      border-color: var(--blue-primary);
+    }
+
+    .top-badges-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
     .badge {
@@ -145,12 +200,27 @@
       padding: 4px 12px;
       border-radius: 999px;
       letter-spacing: 0.05em;
-      margin-bottom: 14px;
+    }
+
+    .badge-exclusive {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(90deg, #DC2626 0%, #B91C1C 100%);
+      color: #FFFFFF;
+      border: 1px solid #FCA5A5;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.28);
     }
 
     h1 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 2.12rem;
+      font-size: 2.15rem;
       line-height: 1.18;
       letter-spacing: -0.025em;
       color: var(--navy);
@@ -257,7 +327,13 @@
       border-radius: 14px;
       background-color: #E2E8F0;
       display: block;
+      cursor: zoom-in;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      transition: transform 0.25s ease;
+    }
+
+    .cover-img:hover {
+      transform: scale(1.008);
     }
 
     .cover-caption {
@@ -272,13 +348,14 @@
     }
 
     .article-body {
-      font-size: 1.06rem;
+      font-size: var(--article-font-size, 1.06rem);
       line-height: 1.78;
       color: var(--text-main);
       display: flex;
       flex-direction: column;
       gap: 19px;
       max-width: 72ch;
+      transition: font-size 0.16s ease;
     }
 
     .article-body strong {
@@ -522,6 +599,7 @@
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid var(--border-color);
+      cursor: zoom-in;
       box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
@@ -531,7 +609,7 @@
       box-shadow: 0 10px 22px rgba(15, 23, 42, 0.09);
     }
 
-    .recommended-section { margin-top: 44px; }
+    .recommended-section { margin-top: 40px; }
 
     .recommended-header {
       display: flex;
@@ -546,7 +624,7 @@
 
     .recommended-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       letter-spacing: -0.015em;
       color: var(--navy);
@@ -623,11 +701,28 @@
       margin-bottom: 8px;
     }
 
+    .rec-badges-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
     .rec-cat {
       background-color: var(--blue-light);
       color: #1D4ED8;
       font-weight: 700;
       padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .rec-excl {
+      background-color: #DC2626;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      padding: 2px 7px;
       border-radius: 999px;
     }
 
@@ -694,6 +789,63 @@
 
     .scroll-top-btn:hover {
       background-color: var(--blue-primary);
+    }
+
+    /* Lightbox de imagem */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 400;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 1040px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: #E2E8F0;
+      font-size: 0.88rem;
+      text-align: center;
+      max-width: 720px;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(15, 23, 42, 0.8);
+      color: #FFFFFF;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     footer {
@@ -813,8 +965,8 @@
     }
 
     @media (max-width: 768px) {
-      .reading-progress-track { top: 68px; }
-      .article-card { padding: 24px 20px; border-radius: 14px; }
+      .reading-progress-track { top: 66px; }
+      .article-card { padding: 22px 18px; border-radius: 14px; }
       h1 { font-size: 1.6rem; max-width: none; }
       .article-subheading { font-size: 1.22rem; }
       .quote-highlight { padding: 16px 34px; font-size: 1.02rem; }
@@ -843,6 +995,14 @@
       <p class="not-found">Carregando notícia...</p>
     </article>
 
+    <section class="recommended-section" id="same-category-section" style="display: none;">
+      <div class="recommended-header">
+        <h2 class="recommended-title" id="same-category-title">Mais da editoria</h2>
+        <a href="index.html" class="video-watch-link" id="same-category-link">Ver todas →</a>
+      </div>
+      <div class="rec-grid" id="same-category-grid"></div>
+    </section>
+
     <section class="recommended-section" id="recommended-section" style="display: none;">
       <div class="recommended-header">
         <h2 class="recommended-title">Recomendadas para você</h2>
@@ -854,12 +1014,20 @@
 
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Voltar ao topo">↑</button>
 
+  <div class="lightbox-backdrop" id="lightbox-backdrop" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar imagem">×</button>
+    <div class="lightbox-inner">
+      <img src="" alt="" id="lightbox-img">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
   <footer>
     <div class="footer-container">
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="logo" style="color: #FFFFFF;"><span>Mika</span> News</a>
-          <p>Informação rápida, confiável e direta ao ponto. Cobertura completa de notícias, política, economia, saúde, tecnologia, esportes, entretenimento e transmissões ao vivo.</p>
+          <p>Informação rápida, confiável e direta ao ponto. Cobertura completa de notícias, política, economia, saúde, tecnologia, clima, esportes, entretenimento e transmissões ao vivo.</p>
         </div>
 
         <div class="footer-col">
@@ -871,6 +1039,7 @@
             <li><a href="index.html?categoria=Economia">Economia</a></li>
             <li><a href="index.html?categoria=Sa%C3%BAde">Saúde</a></li>
             <li><a href="index.html?categoria=Tecnologia">Tecnologia</a></li>
+            <li><a href="index.html?categoria=Clima">Clima</a></li>
             <li><a href="index.html?categoria=Esportes">Esportes</a></li>
             <li><a href="index.html?categoria=Entretenimento">Entretenimento</a></li>
           </ul>
@@ -922,6 +1091,36 @@
       }
     }
 
+    /* Lightbox de imagem */
+    (function setupLightbox() {
+      const backdrop = document.getElementById('lightbox-backdrop');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCaption = document.getElementById('lightbox-caption');
+      const closeBtn = document.getElementById('lightbox-close');
+
+      window.openArticleLightbox = function(src, caption = '') {
+        if (!src || !backdrop || !lbImg) return;
+        lbImg.src = src;
+        lbImg.alt = caption || 'Imagem ampliada';
+        lbCaption.textContent = caption || '';
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+      };
+
+      function closeLightbox() {
+        backdrop?.classList.remove('open');
+        backdrop?.setAttribute('aria-hidden', 'true');
+      }
+
+      closeBtn?.addEventListener('click', closeLightbox);
+      backdrop?.addEventListener('click', (e) => {
+        if (e.target === backdrop) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    })();
+
     (function setupReadingProgress() {
       const fill = document.getElementById('reading-progress-fill');
       const scrollTopBtn = document.getElementById('scroll-top-btn');
@@ -957,7 +1156,7 @@
       const contents = {
         equipe: {
           title: 'Equipe Editorial — Mika News',
-          html: '<p>O <strong>Mika News</strong> reúne cobertura jornalística ágil e direta sobre notícias do dia a dia, política, economia, saúde, tecnologia, esportes, entretenimento e transmissões ao vivo.</p>'
+          html: '<p>O <strong>Mika News</strong> reúne cobertura jornalística ágil e direta sobre notícias do dia a dia, política, economia, saúde, tecnologia, clima, esportes, entretenimento e transmissões ao vivo.</p>'
         },
         anuncie: {
           title: 'Anuncie Conosco — Mika News',
@@ -999,6 +1198,10 @@
       const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
       const container = document.getElementById('article-container');
+      const sameCategorySection = document.getElementById('same-category-section');
+      const sameCategoryTitle = document.getElementById('same-category-title');
+      const sameCategoryLink = document.getElementById('same-category-link');
+      const sameCategoryGrid = document.getElementById('same-category-grid');
       const recSection = document.getElementById('recommended-section');
       const recGrid = document.getElementById('rec-grid');
       const recReason = document.getElementById('recommended-reason');
@@ -1391,6 +1594,28 @@
         }
       }
 
+      function renderMiniCard(item) {
+        const d = item.created_at ? new Date(item.created_at).toLocaleDateString('pt-BR') : '';
+        return `
+          <a href="noticia.html?id=${encodeURIComponent(item.id)}" class="rec-card">
+            <div class="rec-card-img">
+              <img src="${escapeHtml(item.image || FALLBACK_ARTICLE_SVG)}" alt="${escapeHtml(item.title)}" loading="lazy">
+            </div>
+            <div class="rec-card-body">
+              <div class="rec-card-top">
+                <div class="rec-badges-left">
+                  ${item.is_exclusive ? '<span class="rec-excl">★ Exclusivo</span>' : ''}
+                  <span class="rec-cat">${escapeHtml(item.category)}</span>
+                </div>
+                <span class="rec-date">${escapeHtml(d)}</span>
+              </div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.summary)}</p>
+            </div>
+          </a>
+        `;
+      }
+
       let allPosts = [];
       try {
         const { data, error } = await db
@@ -1453,7 +1678,7 @@
         <div class="gallery-section">
           <h2>Mais fotos da matéria</h2>
           <div class="gallery-grid">
-            ${extras.map((imgUrl, i) => `<img src="${escapeHtml(imgUrl || FALLBACK_ARTICLE_SVG)}" alt="${escapeHtml(post.title)} — foto ${i + 1}" loading="lazy">`).join('')}
+            ${extras.map((imgUrl, i) => `<img src="${escapeHtml(imgUrl || FALLBACK_ARTICLE_SVG)}" alt="${escapeHtml(post.title)} — foto ${i + 1}" loading="lazy" data-zoom-src="${escapeHtml(imgUrl || FALLBACK_ARTICLE_SVG)}" data-zoom-caption="${escapeHtml(post.title)} — Foto ${i + 1}">`).join('')}
           </div>
         </div>
       ` : '';
@@ -1462,7 +1687,7 @@
 
       const coverHtml = post.image ? `
         <figure class="cover-figure">
-          <img src="${escapeHtml(post.image || FALLBACK_ARTICLE_SVG)}" alt="${escapeHtml(post.title)}" class="cover-img">
+          <img src="${escapeHtml(post.image || FALLBACK_ARTICLE_SVG)}" alt="${escapeHtml(post.title)}" class="cover-img" data-zoom-src="${escapeHtml(post.image || FALLBACK_ARTICLE_SVG)}" data-zoom-caption="${escapeHtml(parsedContent.caption || post.title)}">
           ${parsedContent.caption ? `<figcaption class="cover-caption">${escapeHtml(parsedContent.caption)}</figcaption>` : ''}
         </figure>
       ` : '';
@@ -1479,14 +1704,35 @@
         </section>
       ` : '';
 
+      const viewsCount = Number(post.views) || 0;
       const metaParts = [
         `Por <strong>${escapeHtml(post.author || 'Redação Mika News')}</strong>`,
         dateStr ? escapeHtml(dateStr) : '',
-        escapeHtml(readingTimeText)
+        escapeHtml(readingTimeText),
+        viewsCount > 0 ? `${viewsCount} ${viewsCount === 1 ? 'leitura' : 'leituras'}` : ''
       ].filter(Boolean);
 
+      const catEncoded = encodeURIComponent(post.category || 'todas');
+
       container.innerHTML = `
-        <span class="badge">${escapeHtml(post.category)}</span>
+        <div class="breadcrumb-row">
+          <nav class="breadcrumb-trail" aria-label="Caminho da notícia">
+            <a href="index.html">Início</a>
+            <span>›</span>
+            <a href="index.html?categoria=${catEncoded}">${escapeHtml(post.category || 'Notícias')}</a>
+          </nav>
+          <div class="font-size-controls" aria-label="Tamanho da fonte">
+            <button type="button" class="font-step-btn" id="font-dec-btn" title="Diminuir letra">A-</button>
+            <button type="button" class="font-step-btn" id="font-reset-btn" title="Tamanho padrão">A</button>
+            <button type="button" class="font-step-btn" id="font-inc-btn" title="Aumentar letra">A+</button>
+          </div>
+        </div>
+
+        <div class="top-badges-row">
+          ${post.is_exclusive ? '<span class="badge-exclusive">★ Exclusivo</span>' : ''}
+          <span class="badge">${escapeHtml(post.category)}</span>
+        </div>
+
         <h1>${escapeHtml(post.title)}</h1>
         ${post.summary ? `<p class="lead">${escapeHtml(post.summary)}</p>` : ''}
         <div class="meta-row">
@@ -1500,11 +1746,35 @@
           </div>
         </div>
         ${coverHtml}
-        <div class="article-body">${formattedBodyHtml}</div>
+        <div class="article-body" id="article-body-content">${formattedBodyHtml}</div>
         ${videoHtml}
       `;
 
       container.querySelectorAll('img').forEach(applyArticleImageFallback);
+
+      container.querySelectorAll('[data-zoom-src]').forEach(zoomEl => {
+        zoomEl.addEventListener('click', () => {
+          window.openArticleLightbox?.(
+            zoomEl.getAttribute('data-zoom-src'),
+            zoomEl.getAttribute('data-zoom-caption') || ''
+          );
+        });
+      });
+
+      /* Controle de tamanho da fonte */
+      const articleBodyEl = document.getElementById('article-body-content');
+      let currentFontPx = 17;
+      function applyArticleFontSize(px) {
+        currentFontPx = Math.min(22, Math.max(15, px));
+        if (articleBodyEl) {
+          articleBodyEl.style.setProperty('--article-font-size', `${currentFontPx}px`);
+        }
+      }
+      applyArticleFontSize(currentFontPx);
+
+      document.getElementById('font-dec-btn')?.addEventListener('click', () => applyArticleFontSize(currentFontPx - 1));
+      document.getElementById('font-reset-btn')?.addEventListener('click', () => applyArticleFontSize(17));
+      document.getElementById('font-inc-btn')?.addEventListener('click', () => applyArticleFontSize(currentFontPx + 1));
 
       const copyBtn = document.getElementById('copy-link-btn');
       if (copyBtn) {
@@ -1529,8 +1799,29 @@
         });
       }
 
+      /* Mais da mesma categoria */
+      const sameCategoryPosts = allPosts
+        .filter(item => String(item.id) !== String(post.id) && item.category === post.category)
+        .slice(0, 3);
+
+      const shownInSameCat = new Set(sameCategoryPosts.map(x => String(x.id)));
+
+      if (sameCategoryPosts.length > 0 && sameCategorySection && sameCategoryGrid) {
+        sameCategoryTitle.textContent = `Mais em ${post.category || 'Notícias'}`;
+        if (sameCategoryLink) {
+          sameCategoryLink.href = `index.html?categoria=${catEncoded}`;
+          sameCategoryLink.textContent = `Tudo em ${post.category} →`;
+        }
+        sameCategoryGrid.innerHTML = sameCategoryPosts.map(renderMiniCard).join('');
+        sameCategoryGrid.querySelectorAll('img').forEach(applyArticleImageFallback);
+        sameCategorySection.style.display = 'block';
+      }
+
+      /* Recomendadas gerais */
       const prefs = getCategoryPrefs();
-      const candidates = allPosts.filter(item => String(item.id) !== String(post.id));
+      const candidates = allPosts.filter(item =>
+        String(item.id) !== String(post.id) && !shownInSameCat.has(String(item.id))
+      );
 
       if (candidates.length > 0) {
         const sortedPrefs = Object.entries(prefs).sort((a, b) => b[1] - a[1]);
@@ -1551,28 +1842,10 @@
         if (post.category) {
           recReason.textContent = topCategory && topCategory !== post.category
             ? `Priorizando ${post.category} e o que você mais lê em ${topCategory}`
-            : `Mais de ${post.category} e outras matérias do seu interesse`;
+            : `Outras matérias do seu interesse`;
         }
 
-        recGrid.innerHTML = recommendations.map(rec => {
-          const recDate = rec.created_at ? new Date(rec.created_at).toLocaleDateString('pt-BR') : '';
-          return `
-            <a href="noticia.html?id=${encodeURIComponent(rec.id)}" class="rec-card">
-              <div class="rec-card-img">
-                <img src="${escapeHtml(rec.image || FALLBACK_ARTICLE_SVG)}" alt="${escapeHtml(rec.title)}" loading="lazy">
-              </div>
-              <div class="rec-card-body">
-                <div class="rec-card-top">
-                  <span class="rec-cat">${escapeHtml(rec.category)}</span>
-                  <span class="rec-date">${escapeHtml(recDate)}</span>
-                </div>
-                <h3>${escapeHtml(rec.title)}</h3>
-                <p>${escapeHtml(rec.summary)}</p>
-              </div>
-            </a>
-          `;
-        }).join('');
-
+        recGrid.innerHTML = recommendations.map(renderMiniCard).join('');
         recGrid.querySelectorAll('img').forEach(applyArticleImageFallback);
         recSection.style.display = 'block';
       }
