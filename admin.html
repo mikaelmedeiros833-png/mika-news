@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Mika News — Painel Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,14 +15,17 @@
       --navy: #0F2647;
       --blue-primary: #1D63ED;
       --blue-hover: #154EC2;
-      --bg-page: #F8FAFC;
+      --blue-light: #EFF6FF;
+      --bg-page: #F1F5F9;
       --bg-card: #FFFFFF;
       --text-main: #0F172A;
       --text-muted: #475569;
       --border-color: #E2E8F0;
+      --exclusive-red: #DC2626;
+      --exclusive-dark: #991B1B;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -37,15 +40,15 @@
     header {
       background-color: var(--navy);
       color: #FFFFFF;
-      padding: 14px 0;
-      box-shadow: 0 4px 12px rgba(11, 25, 44, 0.15);
+      padding: 12px 0;
+      box-shadow: 0 4px 12px rgba(11, 25, 44, 0.16);
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
     }
 
     .container {
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 18px;
     }
@@ -54,14 +57,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .logo {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.38rem;
+      font-size: 1.35rem;
       font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .logo span { color: #38BDF8; }
@@ -74,7 +78,7 @@
     }
 
     .user-badge {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #CBD5E1;
       padding: 6px 10px;
       background: rgba(255, 255, 255, 0.08);
@@ -89,8 +93,8 @@
       background-color: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
       padding: 8px 13px;
-      border-radius: 8px;
-      font-size: 0.86rem;
+      border-radius: 9px;
+      font-size: 0.84rem;
       font-weight: 600;
       border: 1px solid rgba(255, 255, 255, 0.2);
       cursor: pointer;
@@ -98,11 +102,62 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: background-color 0.2s ease;
     }
 
-    .btn-back:hover { background-color: rgba(255, 255, 255, 0.2); }
+    .btn-back:hover { background-color: rgba(255, 255, 255, 0.22); }
 
-    main { padding: 24px 0 64px; }
+    /* Abas de navegação rápida no celular */
+    .mobile-tabs-bar {
+      display: none;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 62px;
+      z-index: 55;
+      padding: 8px 12px;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .mobile-tab-btn {
+      flex: 1;
+      background: #F1F5F9;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .mobile-tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 38, 71, 0.2);
+    }
+
+    .mobile-tab-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: inherit;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .mobile-tab-btn:not(.active) .mobile-tab-count {
+      background: #E2E8F0;
+      color: var(--navy);
+    }
+
+    main { padding: 24px 0 70px; }
 
     .login-wrapper {
       max-width: 430px;
@@ -111,7 +166,7 @@
 
     .admin-grid {
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
+      grid-template-columns: 1.32fr 1fr;
       gap: 24px;
       align-items: start;
     }
@@ -125,27 +180,47 @@
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 22px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
     }
 
     .card h1, .card h2 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--navy);
       margin-bottom: 6px;
+      letter-spacing: -0.015em;
     }
 
     .card h1 { font-size: 1.35rem; }
     .card h2 { font-size: 1.15rem; }
 
     .subtitle {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--text-muted);
       margin-bottom: 18px;
     }
 
-    .form-group { margin-bottom: 16px; }
+    .editing-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #92400E;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .editing-banner.visible {
+      display: flex;
+    }
+
+    .form-group { margin-bottom: 18px; }
 
     label {
       display: block;
@@ -155,6 +230,34 @@
       color: var(--text-main);
     }
 
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .label-row label {
+      margin-bottom: 0;
+    }
+
+    .word-counter-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #F1F5F9;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .toggles-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
     .checkbox-row {
       display: flex;
       align-items: center;
@@ -162,96 +265,257 @@
       margin-bottom: 14px;
     }
 
-    .featured-box {
+    .toggle-card {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       padding: 12px 14px;
-      border-radius: 10px;
-      background-color: #FFFBEB;
-      border: 1px solid #FDE68A;
-      margin-bottom: 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .featured-box input[type="checkbox"],
+    .toggle-card input[type="checkbox"],
     .checkbox-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       flex-shrink: 0;
       cursor: pointer;
     }
 
-    .featured-box label,
+    .toggle-card-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toggle-card-title {
+      font-size: 0.89rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .toggle-card-desc {
+      font-size: 0.76rem;
+      opacity: 0.85;
+      line-height: 1.35;
+    }
+
+    .featured-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+    }
+
+    .featured-box input[type="checkbox"] {
+      accent-color: #D97706;
+    }
+
+    .exclusive-box {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+    }
+
+    .exclusive-box input[type="checkbox"] {
+      accent-color: #DC2626;
+    }
+
     .checkbox-row label {
       margin-bottom: 0;
       cursor: pointer;
-    }
-
-    .featured-box label {
-      color: #92400E;
-      font-weight: 700;
-      font-size: 0.88rem;
     }
 
     .hint {
       display: block;
       font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 5px;
+      margin-top: 6px;
+    }
+
+    .editor-shell {
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      background: #FFFFFF;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .editor-shell:focus-within {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(29, 99, 237, 0.12);
     }
 
     .editor-toolbar {
       display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background-color: #F8FAFC;
+      border-bottom: 1px solid #E2E8F0;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
 
+    .editor-toolbar::-webkit-scrollbar { display: none; }
+
     .btn-tool {
-      background-color: #F1F5F9;
+      background-color: #FFFFFF;
       color: var(--navy);
       border: 1px solid #CBD5E1;
-      padding: 8px 11px;
+      padding: 7px 11px;
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       min-height: 36px;
+      white-space: nowrap;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn-tool:hover {
-      background-color: #E2E8F0;
-      border-color: #94A3B8;
+    .btn-tool:hover, .btn-tool:active {
+      background-color: #EFF6FF;
+      border-color: var(--blue-primary);
+      color: var(--blue-primary);
+    }
+
+    .btn-expand-editor {
+      margin-left: auto;
+      background-color: #EFF6FF;
+      color: var(--blue-primary);
+      border-color: #BFDBFE;
+    }
+
+    .editor-shell textarea {
+      border: none;
+      border-radius: 0;
+      min-height: 220px;
+      padding: 14px;
+      line-height: 1.65;
+    }
+
+    .editor-shell textarea:focus {
+      box-shadow: none;
+    }
+
+    /* Modo foco em tela cheia no celular/desktop para escrever textos longos */
+    .editor-shell.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      border-radius: 0;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+    }
+
+    .editor-shell.is-fullscreen .editor-toolbar {
+      padding: 12px;
+      padding-top: max(12px, env(safe-area-inset-top));
+      background: var(--navy);
+      border-bottom: none;
+    }
+
+    .editor-shell.is-fullscreen .btn-tool {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .editor-shell.is-fullscreen .btn-expand-editor {
+      background: #38BDF8;
+      border-color: #38BDF8;
+      color: var(--navy-dark);
+    }
+
+    .editor-shell.is-fullscreen textarea {
+      flex: 1;
+      height: 100%;
+      min-height: 0;
+      font-size: 16px;
+      padding: 16px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 11px 13px;
+      padding: 12px 13px;
       border: 1px solid #CBD5E1;
-      border-radius: 9px;
+      border-radius: 10px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: var(--text-main);
       background-color: #FFFFFF;
-    }
-
-    input[type="file"] {
-      padding: 9px;
-      background-color: #F8FAFC;
-      font-size: 0.85rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(29, 99, 237, 0.10);
     }
 
-    textarea { min-height: 170px; resize: vertical; }
-    textarea.short-area { min-height: 82px; }
+    textarea { min-height: 180px; resize: vertical; }
+    textarea.short-area { min-height: 88px; }
+
+    /* Área de upload convidativa */
+    .file-drop-zone {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px dashed #93C5FD;
+      border-radius: 11px;
+      background-color: #F8FAFC;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .file-drop-zone:hover {
+      background-color: #EFF6FF;
+      border-color: var(--blue-primary);
+    }
+
+    .file-drop-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #DBEAFE;
+      color: var(--blue-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .file-drop-text {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.84rem;
+    }
+
+    .file-drop-text strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .file-drop-text span {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    .sr-file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
 
     .preview-box {
       display: flex;
@@ -264,14 +528,14 @@
     .thumb-card {
       position: relative;
       display: inline-flex;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border-color);
     }
 
     .preview-thumb {
-      width: 92px;
-      height: 66px;
+      width: 96px;
+      height: 68px;
       object-fit: cover;
       display: block;
     }
@@ -280,13 +544,13 @@
       position: absolute;
       top: 4px;
       right: 4px;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 999px;
       border: none;
-      background-color: rgba(220, 38, 38, 0.92);
+      background-color: rgba(220, 38, 38, 0.94);
       color: #FFFFFF;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 700;
       line-height: 1;
       cursor: pointer;
@@ -314,7 +578,7 @@
     .video-admin-preview {
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       background-color: #EFF6FF;
       border: 1px solid #BFDBFE;
       color: #1E3A8A;
@@ -327,7 +591,7 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .btn-submit {
@@ -336,16 +600,18 @@
       background-color: var(--blue-primary);
       color: #FFFFFF;
       border: none;
-      padding: 13px 18px;
-      border-radius: 9px;
-      font-size: 0.95rem;
+      padding: 14px 18px;
+      border-radius: 11px;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
-      min-height: 46px;
-      transition: background-color 0.2s;
+      min-height: 48px;
+      box-shadow: 0 4px 12px rgba(29, 99, 237, 0.22);
+      transition: background-color 0.2s, transform 0.15s ease;
     }
 
     .btn-submit:hover { background-color: var(--blue-hover); }
+    .btn-submit:active { transform: scale(0.99); }
     .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-cancel {
@@ -353,11 +619,11 @@
       color: var(--text-main);
       border: 1px solid #CBD5E1;
       padding: 13px 16px;
-      border-radius: 9px;
+      border-radius: 11px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      min-height: 46px;
+      min-height: 48px;
     }
 
     .error-text {
@@ -403,7 +669,7 @@
       gap: 10px;
       padding: 10px 12px;
       border: 1px solid var(--border-color);
-      border-radius: 9px;
+      border-radius: 10px;
       background-color: #FAFBFD;
       cursor: pointer;
       margin-bottom: 0;
@@ -416,8 +682,8 @@
     }
 
     .carousel-option input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       margin-top: 1px;
       flex-shrink: 0;
       cursor: pointer;
@@ -448,16 +714,26 @@
       word-break: break-word;
     }
 
+    .posts-filter-bar {
+      margin-bottom: 12px;
+    }
+
+    .posts-filter-bar input {
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      background-color: #F8FAFC;
+    }
+
     .post-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-top: 14px;
+      margin-top: 10px;
     }
 
     .post-item {
       border: 1px solid var(--border-color);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 14px;
       background-color: #FAFBFD;
     }
@@ -467,11 +743,16 @@
       background-color: #FFFBEB;
     }
 
+    .post-item.is-exclusive-item {
+      border-color: #F87171;
+      background-color: #FEF2F2;
+    }
+
     .post-item-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 6px;
       font-size: 0.78rem;
@@ -479,13 +760,31 @@
       font-weight: 700;
     }
 
+    .post-item-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .featured-pill {
       background-color: #F59E0B;
       color: #FFFFFF;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .exclusive-pill {
+      background-color: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
@@ -494,6 +793,7 @@
       font-size: 0.98rem;
       color: var(--text-main);
       margin-bottom: 6px;
+      line-height: 1.35;
     }
 
     .post-item-meta {
@@ -504,15 +804,15 @@
 
     .post-actions {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .btn-sm {
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       border: none;
       cursor: pointer;
       min-height: 36px;
@@ -526,6 +826,8 @@
     .btn-delete { background-color: #FEF2F2; color: #DC2626; }
     .btn-feature { background-color: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
     .btn-feature.active { background-color: #F59E0B; color: #FFFFFF; border-color: #D97706; }
+    .btn-exclusive { background-color: #F1F5F9; color: #991B1B; border: 1px solid #FECACA; }
+    .btn-exclusive.active { background-color: #DC2626; color: #FFFFFF; border-color: #B91C1C; }
 
     .empty-msg {
       font-size: 0.88rem;
@@ -537,19 +839,56 @@
       .admin-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 640px) {
-      .container { padding: 0 14px; }
-      main { padding: 16px 0 56px; }
-      .card { padding: 16px; border-radius: 12px; }
-      .logo { font-size: 1.2rem; }
-      .user-badge { max-width: 130px; font-size: 0.75rem; }
+    @media (max-width: 720px) {
+      .mobile-tabs-bar.is-authenticated {
+        display: flex;
+      }
+
+      .container { padding: 0 12px; }
+      main { padding: 14px 0 84px; }
+      .card { padding: 16px 14px; border-radius: 14px; }
+      .logo { font-size: 1.18rem; }
+      .user-badge { display: none !important; }
+      .btn-back { padding: 7px 11px; font-size: 0.8rem; min-height: 36px; }
+
+      /* Evita zoom automático no iOS/Android ao tocar em campos */
       input, select, textarea { font-size: 16px; }
-      .editor-toolbar { gap: 6px; }
-      .btn-tool { flex: 1 1 auto; justify-content: center; font-size: 0.78rem; padding: 8px 9px; }
+
+      .editor-shell textarea { min-height: 240px; }
+
+      /* Controle de visibilidade pelas abas no celular */
+      .admin-grid[data-mobile-tab="editor"] .right-column {
+        display: none;
+      }
+
+      .admin-grid[data-mobile-tab="posts"] #editor-card,
+      .admin-grid[data-mobile-tab="posts"] #carousel-card,
+      .admin-grid[data-mobile-tab="posts"] #live-card {
+        display: none;
+      }
+
+      .admin-grid[data-mobile-tab="tools"] #editor-card,
+      .admin-grid[data-mobile-tab="tools"] #posts-card {
+        display: none;
+      }
+
       .form-actions { flex-direction: column; }
       .btn-submit, .btn-cancel { width: 100%; }
-      .post-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .btn-sm { width: 100%; }
+
+      .post-actions {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .btn-sm {
+        width: 100%;
+        min-height: 40px;
+      }
+
+      .btn-delete {
+        grid-column: 1 / -1;
+      }
     }
   </style>
 </head>
@@ -561,10 +900,16 @@
       <div class="header-actions">
         <span class="user-badge" id="user-badge" style="display: none;"></span>
         <button type="button" class="btn-back" id="logout-btn" style="display: none;">Sair</button>
-        <a href="index.html" class="btn-back">Ver Site (Home)</a>
+        <a href="index.html" class="btn-back">Ver Site</a>
       </div>
     </div>
   </header>
+
+  <nav class="mobile-tabs-bar" id="mobile-tabs-bar" aria-label="Navegação rápida do painel">
+    <button type="button" class="mobile-tab-btn active" data-tab="editor">✍️ Escrever</button>
+    <button type="button" class="mobile-tab-btn" data-tab="posts">📰 Publicadas <span class="mobile-tab-count" id="mobile-posts-count">0</span></button>
+    <button type="button" class="mobile-tab-btn" data-tab="tools">⚙️ Carrossel & Live</button>
+  </nav>
 
   <main class="container">
     <section class="card login-wrapper" id="login-section">
@@ -587,22 +932,40 @@
       </form>
     </section>
 
-    <div class="admin-grid" id="admin-panel" style="display: none;">
-      <section class="card">
+    <div class="admin-grid" id="admin-panel" data-mobile-tab="editor" style="display: none;">
+      <section class="card" id="editor-card">
+        <div class="editing-banner" id="editing-banner">
+          <span>✏️ Editando matéria existente</span>
+          <button type="button" class="btn-sm btn-edit" id="banner-cancel-btn">Nova notícia</button>
+        </div>
+
         <h2 id="form-heading">Publicar Nova Notícia</h2>
         <p class="subtitle" id="form-subtitle">Envie fotos direto do dispositivo ou cole links, e salve no Supabase.</p>
 
         <form id="news-form">
           <input type="hidden" id="editing-id">
 
-          <div class="featured-box">
-            <input type="checkbox" id="is_featured">
-            <label for="is_featured">⭐ Definir como Maior Destaque da Capa (manchete principal do portal)</label>
+          <div class="toggles-stack">
+            <label class="toggle-card exclusive-box" for="is_exclusive">
+              <input type="checkbox" id="is_exclusive">
+              <div class="toggle-card-text">
+                <span class="toggle-card-title">★ Marcar como Notícia Exclusiva</span>
+                <span class="toggle-card-desc">Exibe selo EXCLUSIVO e destaca a matéria no bloco especial no topo do portal.</span>
+              </div>
+            </label>
+
+            <label class="toggle-card featured-box" for="is_featured">
+              <input type="checkbox" id="is_featured">
+              <div class="toggle-card-text">
+                <span class="toggle-card-title">⭐ Definir como Maior Destaque da Capa</span>
+                <span class="toggle-card-desc">Fixa esta notícia como a manchete principal da grade de capa.</span>
+              </div>
+            </label>
           </div>
 
           <div class="form-group">
             <label for="title">Título da Notícia</label>
-            <input type="text" id="title" placeholder="Ex: Ocorrência registrada no centro / Nova campanha de saúde" required>
+            <input type="text" id="title" placeholder="Ex: Frente fria provoca chuva forte / Nova campanha de saúde" required>
           </div>
 
           <div class="form-group">
@@ -613,6 +976,7 @@
               <option value="Economia">Economia</option>
               <option value="Saúde">Saúde</option>
               <option value="Tecnologia">Tecnologia</option>
+              <option value="Clima">Clima</option>
               <option value="Esportes">Esportes</option>
               <option value="Entretenimento">Entretenimento</option>
               <option value="Ao Vivo">Ao Vivo</option>
@@ -625,25 +989,37 @@
           </div>
 
           <div class="form-group">
-            <label for="cover-file">Foto de Capa (do seu dispositivo)</label>
-            <input type="file" id="cover-file" accept="image/*">
+            <label for="cover-file">Foto de Capa</label>
+            <label class="file-drop-zone" for="cover-file">
+              <span class="file-drop-icon">📷</span>
+              <div class="file-drop-text">
+                <strong>Escolher foto da galeria ou câmera</strong>
+                <span>Toque para selecionar a imagem principal</span>
+              </div>
+            </label>
+            <input type="file" id="cover-file" class="sr-file-input" accept="image/*">
             <span class="hint">Ou cole uma URL de imagem abaixo (obrigatório ter foto de capa):</span>
             <input type="url" id="image" placeholder="https://..." style="margin-top: 8px;">
-            <input type="text" id="image_caption" placeholder="Legenda / crédito da foto (ex: Equipe trabalhando no local | Crédito: Fulano)" style="margin-top: 8px;">
+            <input type="text" id="image_caption" placeholder="Legenda / crédito da foto (ex: Chuva no centro | Foto: Redação)" style="margin-top: 8px;">
             <div class="preview-box" id="cover-preview"></div>
           </div>
 
           <div class="form-group">
-            <label for="extra-files">Fotos Extras da Matéria (opcional — várias fotos)</label>
-            <input type="file" id="extra-files" accept="image/*" multiple>
-            <span class="hint">Selecione quantas fotos quiser do seu dispositivo e remova qualquer uma no <strong>×</strong> antes de publicar.</span>
+            <label for="extra-files">Fotos Extras da Matéria (opcional)</label>
+            <label class="file-drop-zone" for="extra-files">
+              <span class="file-drop-icon">🖼️</span>
+              <div class="file-drop-text">
+                <strong>Adicionar várias fotos extras</strong>
+                <span>Você pode remover qualquer uma no × antes de publicar</span>
+              </div>
+            </label>
+            <input type="file" id="extra-files" class="sr-file-input" accept="image/*" multiple>
             <div class="preview-box" id="extra-preview"></div>
           </div>
 
           <div class="form-group">
-            <label for="video_url">Link de Vídeo (YouTube, Instagram, Twitter/X ou TikTok — opcional)</label>
-            <input type="url" id="video_url" placeholder="https://www.youtube.com/watch?v=... , instagram.com/reel/... , x.com/.../status/... ou tiktok.com/@.../video/...">
-            <span class="hint">Aceita links do YouTube, Instagram, Twitter (X) e TikTok para exibir na página da notícia.</span>
+            <label for="video_url">Link de Vídeo (YouTube, Instagram, X ou TikTok — opcional)</label>
+            <input type="url" id="video_url" placeholder="https://www.youtube.com/watch?v=... , instagram.com/reel/... ou tiktok.com/...">
             <div class="video-admin-preview" id="video-admin-preview"></div>
           </div>
 
@@ -653,16 +1029,23 @@
           </div>
 
           <div class="form-group">
-            <label for="content">Texto Completo da Notícia</label>
-            <div class="editor-toolbar">
-              <button type="button" class="btn-tool" id="insert-bold-btn"><strong>B</strong> Negrito</button>
-              <button type="button" class="btn-tool" id="insert-italic-btn"><em>I</em> Itálico</button>
-              <button type="button" class="btn-tool" id="insert-list-btn">• Lista</button>
-              <button type="button" class="btn-tool" id="insert-quote-btn">“ ” Fala em destaque</button>
-              <button type="button" class="btn-tool" id="insert-subtitle-btn">H2 Subtítulo</button>
+            <div class="label-row">
+              <label for="content">Texto Completo da Notícia</label>
+              <span class="word-counter-pill" id="word-counter-pill">0 palavras</span>
             </div>
-            <textarea id="content" placeholder="Escreva o conteúdo completo ou atualize com mais contexto. Separe parágrafos com linha em branco..." required></textarea>
-            <span class="hint">Use os botões acima para aplicar negrito, itálico, listas com marcadores (- item), falas em destaque ou subtítulos.</span>
+
+            <div class="editor-shell" id="editor-shell">
+              <div class="editor-toolbar">
+                <button type="button" class="btn-tool" id="insert-bold-btn"><strong>B</strong> Negrito</button>
+                <button type="button" class="btn-tool" id="insert-italic-btn"><em>I</em> Itálico</button>
+                <button type="button" class="btn-tool" id="insert-list-btn">• Lista</button>
+                <button type="button" class="btn-tool" id="insert-quote-btn">“ ” Fala</button>
+                <button type="button" class="btn-tool" id="insert-subtitle-btn">H2 Subtítulo</button>
+                <button type="button" class="btn-tool btn-expand-editor" id="toggle-fullscreen-editor-btn">⛶ Tela cheia</button>
+              </div>
+              <textarea id="content" placeholder="Escreva o conteúdo completo aqui. Separe os parágrafos com uma linha em branco..." required></textarea>
+            </div>
+            <span class="hint">Dica no celular: toque em <strong>⛶ Tela cheia</strong> para escrever com mais espaço e conforto.</span>
           </div>
 
           <div class="form-actions">
@@ -673,7 +1056,7 @@
       </section>
 
       <div class="right-column">
-        <section class="card">
+        <section class="card" id="carousel-card">
           <div class="carousel-header-row">
             <h2>Carrossel da Home (até 5)</h2>
             <span class="carousel-counter-badge" id="carousel-counter-badge">0/5 selecionadas</span>
@@ -688,7 +1071,7 @@
           <p class="carousel-status-msg" id="carousel-status-msg"></p>
         </section>
 
-        <section class="card">
+        <section class="card" id="live-card">
           <h2>Transmissão Ao Vivo (Mika News / Mika TV)</h2>
           <p class="subtitle">Ative quando um canal entrar ao vivo no YouTube para abrir o player direto no site.</p>
 
@@ -721,9 +1104,12 @@
           </form>
         </section>
 
-        <section class="card">
+        <section class="card" id="posts-card">
           <h2>Notícias Publicadas</h2>
-          <p class="subtitle">Use <strong>Destaque</strong> para fixar a manchete principal ou <strong>Editar</strong> para atualizar.</p>
+          <p class="subtitle">Gerencie <strong>Exclusivo</strong>, <strong>Destaque</strong> ou toque em <strong>Editar</strong> para atualizar.</p>
+          <div class="posts-filter-bar">
+            <input type="search" id="admin-posts-search" placeholder="Filtrar notícias publicadas...">
+          </div>
           <div class="post-list" id="admin-post-list">
             <p class="empty-msg">Carregando notícias...</p>
           </div>
@@ -742,6 +1128,8 @@
 
     const loginSection = document.getElementById('login-section');
     const adminPanel = document.getElementById('admin-panel');
+    const mobileTabsBar = document.getElementById('mobile-tabs-bar');
+    const mobilePostsCount = document.getElementById('mobile-posts-count');
     const loginForm = document.getElementById('login-form');
     const loginBtn = document.getElementById('login-btn');
     const loginError = document.getElementById('login-error');
@@ -749,12 +1137,18 @@
     const logoutBtn = document.getElementById('logout-btn');
 
     const form = document.getElementById('news-form');
+    const editingBanner = document.getElementById('editing-banner');
+    const bannerCancelBtn = document.getElementById('banner-cancel-btn');
     const formHeading = document.getElementById('form-heading');
     const formSubtitle = document.getElementById('form-subtitle');
     const editingIdInput = document.getElementById('editing-id');
+    const isExclusiveInput = document.getElementById('is_exclusive');
     const isFeaturedInput = document.getElementById('is_featured');
     const imageCaptionInput = document.getElementById('image_caption');
+    const editorShell = document.getElementById('editor-shell');
     const contentTextarea = document.getElementById('content');
+    const wordCounterPill = document.getElementById('word-counter-pill');
+    const toggleFullscreenEditorBtn = document.getElementById('toggle-fullscreen-editor-btn');
     const insertBoldBtn = document.getElementById('insert-bold-btn');
     const insertItalicBtn = document.getElementById('insert-italic-btn');
     const insertListBtn = document.getElementById('insert-list-btn');
@@ -763,6 +1157,7 @@
     const submitBtn = document.getElementById('submit-btn');
     const cancelEditBtn = document.getElementById('cancel-edit-btn');
     const listEl = document.getElementById('admin-post-list');
+    const adminPostsSearch = document.getElementById('admin-posts-search');
 
     const carouselPicker = document.getElementById('carousel-picker');
     const carouselCounterBadge = document.getElementById('carousel-counter-badge');
@@ -797,6 +1192,37 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+
+    /* Controle das abas rápidas no celular */
+    function switchMobileTab(tabName) {
+      adminPanel.setAttribute('data-mobile-tab', tabName);
+      mobileTabsBar.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+      });
+    }
+
+    mobileTabsBar.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchMobileTab(btn.getAttribute('data-tab'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    /* Contador de palavras e modo tela cheia do editor */
+    function updateWordCounter() {
+      const text = contentTextarea.value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      wordCounterPill.textContent = `${words} ${words === 1 ? 'palavra' : 'palavras'}`;
+    }
+
+    contentTextarea.addEventListener('input', updateWordCounter);
+
+    toggleFullscreenEditorBtn.addEventListener('click', () => {
+      const isFull = editorShell.classList.toggle('is-fullscreen');
+      toggleFullscreenEditorBtn.textContent = isFull ? '✓ Concluir' : '⛶ Tela cheia';
+      document.body.style.overflow = isFull ? 'hidden' : '';
+      contentTextarea.focus();
+    });
 
     function isValidHttpUrl(raw) {
       if (!raw) return false;
@@ -896,7 +1322,7 @@
             if (selectedCarouselIds.length >= 5) {
               cb.checked = false;
               carouselStatusMsg.style.color = '#DC2626';
-              carouselStatusMsg.textContent = 'Podes escolher no máximo 5 notícias para o carrossel.';
+              carouselStatusMsg.textContent = 'Você pode escolher no máximo 5 notícias para o carrossel.';
               return;
             }
             if (!selectedCarouselIds.includes(val)) {
@@ -976,6 +1402,7 @@
       contentTextarea.focus();
       const cursorPos = start + inserted.length;
       contentTextarea.setSelectionRange(cursorPos, cursorPos);
+      updateWordCounter();
     }
 
     function insertBulletListIntoTextarea() {
@@ -1005,6 +1432,7 @@
       contentTextarea.focus();
       const cursorPos = start + inserted.length;
       contentTextarea.setSelectionRange(cursorPos, cursorPos);
+      updateWordCounter();
     }
 
     insertBoldBtn.addEventListener('click', () => {
@@ -1163,6 +1591,14 @@
       await query;
     }
 
+    async function clearOtherExclusivePosts(exceptId) {
+      let query = db.from('noticias').update({ is_exclusive: false }).eq('is_exclusive', true);
+      if (exceptId) {
+        query = query.neq('id', exceptId);
+      }
+      await query;
+    }
+
     function fillLiveFormForChannel(canalName) {
       const row = cachedLiveRows.find(r => r.canal === canalName);
       liveActiveCheckbox.checked = Boolean(row?.is_live);
@@ -1236,12 +1672,15 @@
       coverDraft = null;
       extraDrafts = [];
       form.reset();
+      isExclusiveInput.checked = false;
       isFeaturedInput.checked = false;
       imageCaptionInput.value = '';
       document.getElementById('author').value = 'Redação Mika News';
       renderCoverPreview();
       renderExtraPreview();
       updateVideoPreviewBadge();
+      updateWordCounter();
+      editingBanner.classList.remove('visible');
       formHeading.textContent = 'Publicar Nova Notícia';
       formSubtitle.textContent = 'Envie fotos direto do dispositivo ou cole links, e salve no Supabase.';
       submitBtn.textContent = 'Publicar Notícia na Nuvem';
@@ -1249,11 +1688,13 @@
     }
 
     cancelEditBtn.addEventListener('click', resetFormMode);
+    bannerCancelBtn.addEventListener('click', resetFormMode);
 
     function setAuthenticatedUI(user) {
       if (user) {
         loginSection.style.display = 'none';
         adminPanel.style.display = 'grid';
+        mobileTabsBar.classList.add('is-authenticated');
         userBadge.style.display = 'inline-block';
         userBadge.textContent = user.email || 'Autorizado';
         logoutBtn.style.display = 'inline-block';
@@ -1262,6 +1703,7 @@
       } else {
         loginSection.style.display = 'block';
         adminPanel.style.display = 'none';
+        mobileTabsBar.classList.remove('is-authenticated');
         userBadge.style.display = 'none';
         userBadge.textContent = '';
         logoutBtn.style.display = 'none';
@@ -1308,6 +1750,9 @@
         return [];
       }
       cachedPosts = data || [];
+      if (mobilePostsCount) {
+        mobilePostsCount.textContent = String(cachedPosts.length);
+      }
       if (!carouselLoadedOnce) {
         await loadCarouselSelection();
       } else {
@@ -1315,6 +1760,32 @@
       }
       return cachedPosts;
     }
+
+    window.toggleExclusivePost = async function(id) {
+      const post = cachedPosts.find(p => String(p.id) === String(id));
+      if (!post) return;
+
+      const newState = !Boolean(post.is_exclusive);
+      if (newState) {
+        await clearOtherExclusivePosts(id);
+      }
+
+      const { error } = await db
+        .from('noticias')
+        .update({ is_exclusive: newState })
+        .eq('id', id);
+
+      if (error) {
+        alert('Erro ao atualizar exclusivo: ' + error.message);
+        return;
+      }
+
+      if (String(editingIdInput.value) === String(id)) {
+        isExclusiveInput.checked = newState;
+      }
+
+      renderPosts();
+    };
 
     window.toggleFeaturedPost = async function(id) {
       const post = cachedPosts.find(p => String(p.id) === String(id));
@@ -1352,6 +1823,7 @@
       const parsed = extractCaptionAndBody(post.content || '');
 
       editingIdInput.value = post.id;
+      isExclusiveInput.checked = Boolean(post.is_exclusive);
       isFeaturedInput.checked = Boolean(post.is_featured);
       document.getElementById('title').value = post.title || '';
       document.getElementById('category').value = post.category || 'Notícias';
@@ -1380,41 +1852,54 @@
       renderCoverPreview();
       renderExtraPreview();
       updateVideoPreviewBadge();
+      updateWordCounter();
 
+      editingBanner.classList.add('visible');
       formHeading.textContent = 'Editar Notícia';
-      formSubtitle.textContent = 'Atualize textos, destaque, fotos ou vídeo; a mudança aparece na hora no site.';
+      formSubtitle.textContent = 'Atualize textos, exclusivo, destaque, fotos ou vídeo; a mudança aparece na hora no site.';
       submitBtn.textContent = 'Salvar Atualizações da Notícia';
       cancelEditBtn.style.display = 'inline-block';
+
+      switchMobileTab('editor');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    async function renderPosts() {
-      const posts = await fetchPosts();
-      if (!posts.length) {
-        listEl.innerHTML = '<p class="empty-msg">Nenhuma notícia publicada ainda.</p>';
+    function renderPostsListDOM(postsToRender) {
+      if (!postsToRender.length) {
+        listEl.innerHTML = '<p class="empty-msg">Nenhuma notícia encontrada.</p>';
         return;
       }
 
-      listEl.innerHTML = posts.map(post => {
+      listEl.innerHTML = postsToRender.map(post => {
         const dateStr = post.created_at ? new Date(post.created_at).toLocaleDateString('pt-BR') : 'Hoje';
         const extrasCount = Array.isArray(post.extra_images) ? post.extra_images.length : 0;
         const isFeat = Boolean(post.is_featured);
+        const isExcl = Boolean(post.is_exclusive);
         const tags = [
           extrasCount > 0 ? `+${extrasCount} foto(s)` : '',
           post.video_url ? 'Vídeo' : ''
         ].filter(Boolean).join(' • ');
 
+        const cardStateClass = isExcl ? 'is-exclusive-item' : (isFeat ? 'is-featured-item' : '');
+
         return `
-          <div class="post-item ${isFeat ? 'is-featured-item' : ''}">
+          <div class="post-item ${cardStateClass}">
             <div class="post-item-top">
-              <span>${escapeHtml(post.category)} ${isFeat ? '<span class="featured-pill">★ Maior Destaque</span>' : ''}</span>
+              <div class="post-item-badges">
+                <span>${escapeHtml(post.category)}</span>
+                ${isExcl ? '<span class="exclusive-pill">★ Exclusivo</span>' : ''}
+                ${isFeat ? '<span class="featured-pill">⭐ Maior Destaque</span>' : ''}
+              </div>
               <span>${escapeHtml(dateStr)}</span>
             </div>
             <h3>${escapeHtml(post.title)}</h3>
             <div class="post-item-meta">Por ${escapeHtml(post.author)}${tags ? ' • ' + escapeHtml(tags) : ''}</div>
             <div class="post-actions">
+              <button type="button" class="btn-sm btn-exclusive ${isExcl ? 'active' : ''}" onclick="toggleExclusivePost('${escapeHtml(post.id)}')">
+                ${isExcl ? '★ Exclusivo' : '☆ Exclusivo'}
+              </button>
               <button type="button" class="btn-sm btn-feature ${isFeat ? 'active' : ''}" onclick="toggleFeaturedPost('${escapeHtml(post.id)}')">
-                ${isFeat ? '★ Em Destaque' : '☆ Destaque'}
+                ${isFeat ? '⭐ Em Destaque' : '☆ Destaque'}
               </button>
               <a href="noticia.html?id=${encodeURIComponent(post.id)}" class="btn-sm btn-view">Abrir</a>
               <button type="button" class="btn-sm btn-edit" onclick="startEditPost('${escapeHtml(post.id)}')">Editar</button>
@@ -1423,6 +1908,31 @@
           </div>
         `;
       }).join('');
+    }
+
+    adminPostsSearch?.addEventListener('input', () => {
+      const term = adminPostsSearch.value.toLowerCase().trim();
+      if (!term) {
+        renderPostsListDOM(cachedPosts);
+        return;
+      }
+      const filtered = cachedPosts.filter(p =>
+        `${p.title || ''} ${p.category || ''} ${p.author || ''}`.toLowerCase().includes(term)
+      );
+      renderPostsListDOM(filtered);
+    });
+
+    async function renderPosts() {
+      const posts = await fetchPosts();
+      if (!posts.length) {
+        listEl.innerHTML = '<p class="empty-msg">Nenhuma notícia publicada ainda.</p>';
+        return;
+      }
+      const term = adminPostsSearch?.value.toLowerCase().trim() || '';
+      const filtered = term
+        ? posts.filter(p => `${p.title || ''} ${p.category || ''} ${p.author || ''}`.toLowerCase().includes(term))
+        : posts;
+      renderPostsListDOM(filtered);
     }
 
     window.deletePost = async function(id) {
@@ -1475,6 +1985,11 @@
           }
         }
 
+        const makeExclusive = Boolean(isExclusiveInput.checked);
+        if (makeExclusive) {
+          await clearOtherExclusivePosts(isEditing ? editingIdInput.value : null);
+        }
+
         const makeFeatured = Boolean(isFeaturedInput.checked);
         if (makeFeatured) {
           await clearOtherFeaturedPosts(isEditing ? editingIdInput.value : null);
@@ -1494,6 +2009,7 @@
           video_url: rawVideo || null,
           summary: document.getElementById('summary').value.trim(),
           content: finalContent,
+          is_exclusive: makeExclusive,
           is_featured: makeFeatured
         };
 
@@ -1513,6 +2029,12 @@
 
         if (dbError) {
           throw new Error(dbError.message);
+        }
+
+        if (editorShell.classList.contains('is-fullscreen')) {
+          editorShell.classList.remove('is-fullscreen');
+          toggleFullscreenEditorBtn.textContent = '⛶ Tela cheia';
+          document.body.style.overflow = '';
         }
 
         alert(isEditing ? 'Notícia atualizada com sucesso!' : 'Notícia publicada com sucesso!');
