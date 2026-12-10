@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mika News — Portal de Notícias</title>
-  <meta name="description" content="Mika News — Informação rápida, confiável e direta ao ponto. Cobertura completa de notícias, política, economia, saúde, tecnologia, esportes, entretenimento e transmissões ao vivo.">
+  <meta name="description" content="Mika News — Informação rápida, confiável e direta ao ponto. Cobertura completa de notícias, política, economia, saúde, tecnologia, clima, esportes, entretenimento e transmissões ao vivo.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://mikanews.netlify.app/">
 
@@ -14,16 +14,16 @@
   <meta property="og:description" content="Informação rápida, confiável e direta ao ponto. Acompanhe as últimas notícias e transmissões ao vivo no Mika News.">
   <meta property="og:url" content="https://mikanews.netlify.app/">
 
-<meta property="og:locale" content="pt_BR">
-<meta property="og:image" content="https://mikanews.netlify.app/mikanews.png">
-<meta property="og:image:secure_url" content="https://mikanews.netlify.app/mikanews.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mika News — Portal de Notícias">
-<meta name="twitter:description" content="Informação rápida, confiável e direta ao ponto. Acompanhe as últimas notícias e transmissões ao vivo no Mika News.">
-<meta name="twitter:image" content="https://mikanews.netlify.app/mikanews.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://mikanews.netlify.app/mikanews.png">
+  <meta property="og:image:secure_url" content="https://mikanews.netlify.app/mikanews.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mika News — Portal de Notícias">
+  <meta name="twitter:description" content="Informação rápida, confiável e direta ao ponto. Acompanhe as últimas notícias e transmissões ao vivo no Mika News.">
+  <meta name="twitter:image" content="https://mikanews.netlify.app/mikanews.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +45,8 @@
       --border-strong: rgba(15, 23, 42, 0.15);
       --live-red: #DC2626;
       --featured-gold: #F59E0B;
+      --exclusive-red: #B91C1C;
+      --exclusive-accent: #EF4444;
       --shadow-card: 0 3px 12px rgba(15, 23, 42, 0.045);
       --shadow-hover: 0 14px 30px rgba(15, 23, 42, 0.11);
     }
@@ -85,7 +87,7 @@
     }
 
     header {
-      background-color: rgba(15, 38, 71, 0.97);
+      background-color: rgba(15, 38, 71, 0.98);
       backdrop-filter: blur(10px);
       color: #FFFFFF;
       position: sticky;
@@ -99,13 +101,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
-      gap: 16px;
+      min-height: 70px;
+      gap: 14px;
     }
 
     .logo {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.68rem;
+      font-size: 1.62rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       display: flex;
@@ -117,13 +119,32 @@
 
     .logo span { color: #38BDF8; }
 
-    nav {
+    /* Área deslizante das categorias + barra de rolagem */
+    .nav-scroll-wrap {
       flex: 1;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      padding-top: 4px;
+    }
+
+    nav {
+      width: 100%;
       overflow-x: auto;
       overflow-y: hidden;
       scrollbar-width: none;
-      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      padding: 3px 6px 3px 2px;
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 26px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 26px), transparent 100%);
+    }
+
+    nav.at-end {
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 100%);
     }
 
     nav::-webkit-scrollbar { display: none; }
@@ -131,41 +152,96 @@
     nav ul {
       display: flex;
       list-style: none;
-      gap: 16px;
+      gap: 6px;
       flex-wrap: nowrap;
       width: max-content;
       align-items: center;
+      padding-right: 28px;
     }
 
     nav a {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: #E2E8F0;
-      padding: 8px 2px;
-      transition: color 0.2s ease, border-color 0.2s ease;
-      border-bottom: 2px solid transparent;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
     }
 
-    nav a:hover,
+    nav a:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
     nav a.active {
-      color: #38BDF8;
-      border-bottom-color: #38BDF8;
+      background-color: #38BDF8;
+      border-color: #38BDF8;
+      color: var(--navy-dark);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(56, 189, 248, 0.26);
+    }
+
+    /* Trilha e polegar deslizante da barra de categorias */
+    .nav-scrollbar-track {
+      display: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .nav-scrollbar-track.has-overflow {
+      display: block;
+    }
+
+    .nav-scrollbar-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      min-width: 34px;
+      border-radius: 999px;
+      background: rgba(226, 232, 240, 0.68);
+      transition: background-color 0.15s ease;
+      cursor: grab;
+    }
+
+    .nav-scrollbar-thumb:hover,
+    .nav-scrollbar-thumb.dragging {
+      background: #38BDF8;
+      cursor: grabbing;
     }
 
     .live-pill-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: #FCA5A5;
+      color: #FECACA;
+      background-color: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.26);
     }
 
-    .live-pill-link:hover,
-    .live-pill-link.active {
+    .live-pill-link:hover {
+      background-color: rgba(239, 68, 68, 0.22);
+      border-color: rgba(239, 68, 68, 0.42);
       color: #FFFFFF;
-      border-bottom-color: #EF4444;
+    }
+
+    .live-pill-link.active {
+      background-color: #EF4444;
+      border-color: #EF4444;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.30);
     }
 
     .live-dot {
@@ -177,9 +253,17 @@
       flex-shrink: 0;
     }
 
+    .live-pill-link.active .live-dot {
+      background-color: #FFFFFF;
+    }
+
     .live-dot.is-on {
       background-color: #EF4444;
       animation: livePulse 1.35s infinite ease-in-out;
+    }
+
+    .live-pill-link.active .live-dot.is-on {
+      background-color: #FFFFFF;
     }
 
     @keyframes livePulse {
@@ -200,7 +284,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
@@ -208,9 +292,9 @@
       background: rgba(56, 189, 248, 0.16);
       color: #7DD3FC;
       border: 1px solid rgba(56, 189, 248, 0.34);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       white-space: nowrap;
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -226,7 +310,7 @@
       align-items: center;
       background: rgba(255, 255, 255, 0.09);
       border-radius: 999px;
-      padding: 6px 13px;
+      padding: 5px 12px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
@@ -241,13 +325,13 @@
       border: none;
       outline: none;
       color: #FFFFFF;
-      font-size: 0.82rem;
-      width: 120px;
+      font-size: 0.8rem;
+      width: 105px;
       transition: width 0.22s ease;
     }
 
     .search-box:focus-within input {
-      width: 155px;
+      width: 140px;
     }
 
     .search-box input::placeholder { color: #94A3B8; }
@@ -355,6 +439,139 @@
       grid-template-columns: 1fr 336px;
       gap: 34px;
       align-items: start;
+    }
+
+    /* Bloco de Notícia Exclusiva */
+    .exclusive-spotlight {
+      background: linear-gradient(135deg, #0B192C 0%, #172E52 60%, #1E1B4B 100%);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 28px;
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(11, 25, 44, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exclusive-spotlight::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #EF4444, #F59E0B, #EF4444);
+    }
+
+    .exclusive-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .exclusive-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(90deg, #DC2626 0%, #B91C1C 100%);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(220, 38, 38, 0.4);
+    }
+
+    .exclusive-cat-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7DD3FC;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .exclusive-card-link {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      align-items: center;
+      color: #FFFFFF;
+    }
+
+    .exclusive-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #020617;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .exclusive-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .exclusive-card-link:hover .exclusive-thumb img {
+      transform: scale(1.04);
+    }
+
+    .exclusive-body h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.42rem;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+      transition: color 0.2s ease;
+    }
+
+    .exclusive-card-link:hover .exclusive-body h2 {
+      color: #FCA5A5;
+    }
+
+    .exclusive-body p {
+      font-size: 0.9rem;
+      color: #CBD5E1;
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .exclusive-meta {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: #94A3B8;
+      font-weight: 500;
+    }
+
+    .exclusive-badge-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
     .spotlight-carousel {
@@ -616,6 +833,34 @@
       transform: scale(1.04);
     }
 
+    .category-item-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .category-item-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .category-item-tag {
+      display: inline-block;
+      width: fit-content;
+      background-color: var(--blue-light);
+      color: #1D4ED8;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
     .category-item-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.02rem;
@@ -875,6 +1120,13 @@
       font-weight: 800;
     }
 
+    .badge-exclusive {
+      background-color: #DC2626;
+      border-color: #F87171;
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
     .section-header {
       display: flex;
       align-items: center;
@@ -1001,6 +1253,13 @@
       gap: 8px;
       font-size: 0.74rem;
       margin-bottom: 10px;
+    }
+
+    .news-meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .news-cat {
@@ -1297,6 +1556,7 @@
 
     @media (max-width: 768px) {
       .menu-toggle { display: block; }
+      .nav-scroll-wrap { position: static; }
 
       nav {
         display: none;
@@ -1305,7 +1565,7 @@
         left: 0;
         right: 0;
         background-color: var(--navy-dark);
-        padding: 16px 20px;
+        padding: 14px 20px;
         border-top: 1px solid rgba(255, 255, 255, 0.1);
         overflow-x: auto;
       }
@@ -1313,10 +1573,12 @@
       nav.open { display: block; }
       nav ul {
         flex-direction: row;
-        gap: 16px;
+        gap: 6px;
         width: max-content;
       }
+      .nav-scrollbar-track { display: none !important; }
       .search-box, .admin-pill { display: none; }
+      .exclusive-card-link { grid-template-columns: 1fr; }
       .spotlight-carousel { grid-template-columns: 1fr; height: auto; }
       .spotlight-panel { height: auto; }
       .spotlight-media { height: 220px; }
@@ -1343,24 +1605,30 @@
     <div class="container header-main">
       <a href="index.html" class="logo"><span>Mika</span> News</a>
 
-      <nav id="main-nav" aria-label="Categorias">
-        <ul>
-          <li><a href="#" class="active" data-filter="todas">Últimas Notícias</a></li>
-          <li>
-            <a href="#" data-filter="Ao Vivo" class="live-pill-link">
-              <span class="live-dot" id="nav-live-dot"></span>
-              Ao Vivo
-            </a>
-          </li>
-          <li><a href="#" data-filter="Notícias">Notícias</a></li>
-          <li><a href="#" data-filter="Política">Política</a></li>
-          <li><a href="#" data-filter="Economia">Economia</a></li>
-          <li><a href="#" data-filter="Saúde">Saúde</a></li>
-          <li><a href="#" data-filter="Tecnologia">Tecnologia</a></li>
-          <li><a href="#" data-filter="Esportes">Esportes</a></li>
-          <li><a href="#" data-filter="Entretenimento">Entretenimento</a></li>
-        </ul>
-      </nav>
+      <div class="nav-scroll-wrap">
+        <nav id="main-nav" aria-label="Categorias">
+          <ul>
+            <li><a href="#" class="active" data-filter="todas">Últimas Notícias</a></li>
+            <li>
+              <a href="#" data-filter="Ao Vivo" class="live-pill-link">
+                <span class="live-dot" id="nav-live-dot"></span>
+                Ao Vivo
+              </a>
+            </li>
+            <li><a href="#" data-filter="Notícias">Notícias</a></li>
+            <li><a href="#" data-filter="Política">Política</a></li>
+            <li><a href="#" data-filter="Economia">Economia</a></li>
+            <li><a href="#" data-filter="Saúde">Saúde</a></li>
+            <li><a href="#" data-filter="Tecnologia">Tecnologia</a></li>
+            <li><a href="#" data-filter="Clima">Clima</a></li>
+            <li><a href="#" data-filter="Esportes">Esportes</a></li>
+            <li><a href="#" data-filter="Entretenimento">Entretenimento</a></li>
+          </ul>
+        </nav>
+        <div class="nav-scrollbar-track" id="nav-scrollbar-track" aria-hidden="true">
+          <div class="nav-scrollbar-thumb" id="nav-scrollbar-thumb"></div>
+        </div>
+      </div>
 
       <div class="header-actions">
         <div class="search-box">
@@ -1404,6 +1672,24 @@
             <strong id="live-stream-title">Transmissão ao vivo</strong>
             <span class="live-status-note">Assista diretamente no Mika News</span>
           </div>
+        </section>
+
+        <!-- Destaque Exclusivo: só aparece quando existe notícia marcada como exclusiva -->
+        <section class="exclusive-spotlight" id="exclusive-section" style="display: none;" aria-label="Notícia Exclusiva">
+          <div class="exclusive-header">
+            <span class="exclusive-ribbon">★ Exclusivo Mika News</span>
+            <span class="exclusive-cat-pill" id="exclusive-category">Notícias</span>
+          </div>
+          <a href="noticia.html" class="exclusive-card-link" id="exclusive-link">
+            <div class="exclusive-thumb">
+              <img src="" alt="" id="exclusive-img">
+            </div>
+            <div class="exclusive-body">
+              <h2 id="exclusive-title">Carregando notícia exclusiva...</h2>
+              <p id="exclusive-summary"></p>
+              <div class="exclusive-meta" id="exclusive-meta"></div>
+            </div>
+          </a>
         </section>
 
         <section class="hero-grid single-main" id="hero-grid">
@@ -1491,7 +1777,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="logo" style="color: #FFFFFF;"><span>Mika</span> News</a>
-          <p>Informação rápida, confiável e direta ao ponto. Cobertura completa de notícias, política, economia, saúde, tecnologia, esportes, entretenimento e transmissões ao vivo.</p>
+          <p>Informação rápida, confiável e direta ao ponto. Cobertura completa de notícias, política, economia, saúde, tecnologia, clima, esportes, entretenimento e transmissões ao vivo.</p>
         </div>
 
         <div class="footer-col">
@@ -1503,6 +1789,7 @@
             <li><a href="index.html?categoria=Economia" class="footer-cat-link" data-footer-category="Economia">Economia</a></li>
             <li><a href="index.html?categoria=Sa%C3%BAde" class="footer-cat-link" data-footer-category="Saúde">Saúde</a></li>
             <li><a href="index.html?categoria=Tecnologia" class="footer-cat-link" data-footer-category="Tecnologia">Tecnologia</a></li>
+            <li><a href="index.html?categoria=Clima" class="footer-cat-link" data-footer-category="Clima">Clima</a></li>
             <li><a href="index.html?categoria=Esportes" class="footer-cat-link" data-footer-category="Esportes">Esportes</a></li>
             <li><a href="index.html?categoria=Entretenimento" class="footer-cat-link" data-footer-category="Entretenimento">Entretenimento</a></li>
           </ul>
@@ -1543,6 +1830,9 @@
 
     const menuToggle = document.getElementById('menu-toggle');
     const mainNav = document.getElementById('main-nav');
+    const navScrollbarTrack = document.getElementById('nav-scrollbar-track');
+    const navScrollbarThumb = document.getElementById('nav-scrollbar-thumb');
+
     menuToggle.addEventListener('click', () => {
       mainNav.classList.toggle('open');
     });
@@ -1554,16 +1844,98 @@
       }
     }, { passive: false });
 
+    /* Barra de rolagem deslizante sincronizada com as categorias */
+    (function setupNavCustomScrollbar() {
+      if (!mainNav || !navScrollbarTrack || !navScrollbarThumb) return;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartScrollLeft = 0;
+
+      function syncThumb() {
+        if (window.innerWidth <= 768) {
+          navScrollbarTrack.classList.remove('has-overflow');
+          return;
+        }
+        const scrollWidth = mainNav.scrollWidth;
+        const clientWidth = mainNav.clientWidth;
+        const maxScroll = Math.max(0, scrollWidth - clientWidth);
+
+        mainNav.classList.toggle('at-end', maxScroll <= 4 || mainNav.scrollLeft >= maxScroll - 6);
+
+        if (maxScroll <= 4 || clientWidth <= 0) {
+          navScrollbarTrack.classList.remove('has-overflow');
+          return;
+        }
+
+        navScrollbarTrack.classList.add('has-overflow');
+        const trackWidth = navScrollbarTrack.clientWidth;
+        const minThumb = 36;
+        const thumbWidth = Math.max(minThumb, Math.min(trackWidth, (clientWidth / scrollWidth) * trackWidth));
+        const maxThumbLeft = Math.max(0, trackWidth - thumbWidth);
+        const ratio = maxScroll > 0 ? mainNav.scrollLeft / maxScroll : 0;
+        const thumbLeft = ratio * maxThumbLeft;
+
+        navScrollbarThumb.style.width = `${thumbWidth}px`;
+        navScrollbarThumb.style.transform = `translateX(${thumbLeft}px)`;
+      }
+
+      navScrollbarThumb.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartScrollLeft = mainNav.scrollLeft;
+        navScrollbarThumb.classList.add('dragging');
+        navScrollbarThumb.setPointerCapture?.(e.pointerId);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const trackWidth = navScrollbarTrack.clientWidth;
+        const thumbWidth = navScrollbarThumb.clientWidth;
+        const maxThumbLeft = Math.max(1, trackWidth - thumbWidth);
+        const maxScroll = Math.max(0, mainNav.scrollWidth - mainNav.clientWidth);
+        const deltaX = e.clientX - dragStartX;
+        mainNav.scrollLeft = dragStartScrollLeft + (deltaX / maxThumbLeft) * maxScroll;
+      });
+
+      function stopDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        navScrollbarThumb.classList.remove('dragging');
+      }
+
+      window.addEventListener('pointerup', stopDrag);
+      window.addEventListener('pointercancel', stopDrag);
+
+      navScrollbarTrack.addEventListener('click', (e) => {
+        if (e.target === navScrollbarThumb) return;
+        const rect = navScrollbarTrack.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const thumbWidth = navScrollbarThumb.clientWidth;
+        const maxThumbLeft = Math.max(1, rect.width - thumbWidth);
+        const maxScroll = Math.max(0, mainNav.scrollWidth - mainNav.clientWidth);
+        const targetRatio = Math.min(1, Math.max(0, (clickX - thumbWidth / 2) / maxThumbLeft));
+        mainNav.scrollLeft = targetRatio * maxScroll;
+      });
+
+      mainNav.addEventListener('scroll', syncThumb, { passive: true });
+      window.addEventListener('resize', syncThumb);
+      requestAnimationFrame(syncThumb);
+      window.__syncNavScrollbar = syncThumb;
+    })();
+
     const urlParams = new URLSearchParams(window.location.search);
     const initialCat = urlParams.get('categoria');
 
     let activeFilter = initialCat || 'todas';
     let cachedAllPosts = [];
     let heroExcludedIds = new Set();
+    let exclusiveExcludedIds = new Set();
     let carouselShownIds = new Set();
     const LATEST_HOME_LIMIT = 6;
     let homeVisibleLimit = LATEST_HOME_LIMIT;
-    const CATEGORY_SECTION_LIMIT = 4;
+    const MIXED_BOTTOM_LIMIT = 6;
     const CAROUSEL_STORAGE_KEY = 'mika_news_carousel_ids_v1';
     const PORTAL_CATEGORIES = [
       'Notícias',
@@ -1571,6 +1943,7 @@
       'Economia',
       'Saúde',
       'Tecnologia',
+      'Clima',
       'Esportes',
       'Entretenimento'
     ];
@@ -1606,7 +1979,11 @@
       activeFilter = filterName || 'todas';
       homeVisibleLimit = LATEST_HOME_LIMIT;
       navLinks.forEach(l => {
-        l.classList.toggle('active', l.getAttribute('data-filter') === activeFilter);
+        const isMatch = l.getAttribute('data-filter') === activeFilter;
+        l.classList.toggle('active', isMatch);
+        if (isMatch) {
+          l.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        }
       });
       feedTitle.textContent = activeFilter === 'todas' ? 'Últimas Notícias' : activeFilter;
       syncLiveSectionVisibility();
@@ -1659,7 +2036,7 @@
       const contents = {
         equipe: {
           title: 'Equipe Editorial — Mika News',
-          html: '<p>O <strong>Mika News</strong> reúne cobertura jornalística ágil e direta sobre notícias do dia a dia, política, economia, saúde, tecnologia, esportes, entretenimento e transmissões ao vivo.</p>'
+          html: '<p>O <strong>Mika News</strong> reúne cobertura jornalística ágil e direta sobre notícias do dia a dia, política, economia, saúde, tecnologia, clima, esportes, entretenimento e transmissões ao vivo.</p>'
         },
         anuncie: {
           title: 'Anuncie Conosco — Mika News',
@@ -1805,6 +2182,14 @@
       const breakingCounter = document.getElementById('breaking-counter');
       const mostReadList = document.getElementById('most-read-list');
 
+      const exclusiveSection = document.getElementById('exclusive-section');
+      const exclusiveCategory = document.getElementById('exclusive-category');
+      const exclusiveLink = document.getElementById('exclusive-link');
+      const exclusiveImg = document.getElementById('exclusive-img');
+      const exclusiveTitle = document.getElementById('exclusive-title');
+      const exclusiveSummary = document.getElementById('exclusive-summary');
+      const exclusiveMeta = document.getElementById('exclusive-meta');
+
       const spotlightEl = document.getElementById('spotlight-carousel');
       const spotlightSlideContent = document.getElementById('spotlight-slide-content');
       const spotlightCountPill = document.getElementById('spotlight-count-pill');
@@ -1826,6 +2211,7 @@
       const liveStreamTitle = document.getElementById('live-stream-title');
 
       applyImageFallback(spotlightImg);
+      applyImageFallback(exclusiveImg);
 
       const escapeHtml = (str) => String(str || '')
         .replace(/&/g, '&amp;')
@@ -1845,6 +2231,29 @@
         if (!url) return null;
         const match = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
         return match ? match[1] : null;
+      }
+
+      function setupExclusiveSpotlight(allPosts) {
+        exclusiveExcludedIds = new Set();
+        const exclusivePost = allPosts.find(p => Boolean(p.is_exclusive));
+        if (!exclusivePost || !exclusiveSection) {
+          if (exclusiveSection) exclusiveSection.style.display = 'none';
+          return;
+        }
+
+        exclusiveExcludedIds.add(String(exclusivePost.id));
+        exclusiveSection.style.display = 'block';
+        exclusiveCategory.textContent = exclusivePost.category || 'Notícias';
+        exclusiveLink.href = `noticia.html?id=${encodeURIComponent(exclusivePost.id)}`;
+        delete exclusiveImg.dataset.fallbackApplied;
+        exclusiveImg.src = exclusivePost.image || FALLBACK_IMAGE_SVG;
+        exclusiveImg.alt = exclusivePost.title || '';
+        exclusiveTitle.textContent = exclusivePost.title || '';
+        exclusiveSummary.textContent = exclusivePost.summary || '';
+        const dateStr = exclusivePost.created_at
+          ? new Date(exclusivePost.created_at).toLocaleDateString('pt-BR')
+          : 'Hoje';
+        exclusiveMeta.textContent = `Por ${exclusivePost.author || 'Redação Mika News'} • ${dateStr}`;
       }
 
       async function loadCarouselIds(allPosts = []) {
@@ -1998,7 +2407,7 @@
         startAutoplay();
       }
 
-      function renderAllCategorySections(visibleLatestIds, isHomeDefault) {
+      function renderMixedLatestSection(visibleLatestIds, isHomeDefault) {
         if (!categoriesStack) return;
 
         if (!isHomeDefault) {
@@ -2007,48 +2416,72 @@
         }
 
         const excludedIds = new Set([
+          ...exclusiveExcludedIds,
           ...heroExcludedIds,
-          ...visibleLatestIds
+          ...visibleLatestIds,
+          ...carouselShownIds
         ]);
 
-        const seenIds = new Set();
+        const pickedPosts = [];
+        const pickedIds = new Set();
 
-        const sectionsHtml = PORTAL_CATEGORIES.map(categoryLabel => {
+        for (const categoryLabel of PORTAL_CATEGORIES) {
+          if (pickedPosts.length >= MIXED_BOTTOM_LIMIT) break;
           const targetNorm = normalizeCategory(categoryLabel);
-          const categoryPosts = cachedAllPosts.filter(post => {
+          const match = cachedAllPosts.find(post => {
             const idStr = String(post.id);
-            if (seenIds.has(idStr) || excludedIds.has(idStr)) return false;
-            if (normalizeCategory(post.category) !== targetNorm) return false;
-            seenIds.add(idStr);
-            return true;
-          }).slice(0, CATEGORY_SECTION_LIMIT);
-
-          if (!categoryPosts.length) {
-            return '';
+            if (excludedIds.has(idStr) || pickedIds.has(idStr)) return false;
+            return normalizeCategory(post.category) === targetNorm;
+          });
+          if (match) {
+            pickedIds.add(String(match.id));
+            pickedPosts.push(match);
           }
+        }
 
-          const cardsHtml = categoryPosts.map(post => `
-            <a href="noticia.html?id=${encodeURIComponent(post.id)}" class="category-item">
-              <div class="category-thumb">
-                <img src="${escapeHtml(post.image || FALLBACK_IMAGE_SVG)}" alt="${escapeHtml(post.title)}" loading="lazy">
+        if (pickedPosts.length < MIXED_BOTTOM_LIMIT) {
+          for (const post of cachedAllPosts) {
+            if (pickedPosts.length >= MIXED_BOTTOM_LIMIT) break;
+            const idStr = String(post.id);
+            if (excludedIds.has(idStr) || pickedIds.has(idStr)) continue;
+            pickedIds.add(idStr);
+            pickedPosts.push(post);
+          }
+        }
+
+        if (!pickedPosts.length) {
+          categoriesStack.innerHTML = '';
+          return;
+        }
+
+        pickedPosts.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+
+        const cardsHtml = pickedPosts.map(post => `
+          <a href="noticia.html?id=${encodeURIComponent(post.id)}" class="category-item">
+            <div class="category-thumb">
+              <img src="${escapeHtml(post.image || FALLBACK_IMAGE_SVG)}" alt="${escapeHtml(post.title)}" loading="lazy">
+            </div>
+            <div class="category-item-body">
+              <div class="category-item-badges">
+                ${post.is_exclusive ? '<span class="exclusive-badge-inline">★ Exclusivo</span>' : ''}
+                <span class="category-item-tag">${escapeHtml(post.category || 'Notícias')}</span>
               </div>
               <h3 class="category-item-title">${escapeHtml(post.title)}</h3>
-            </a>
-          `).join('');
+            </div>
+          </a>
+        `).join('');
 
-          return `
-            <section class="category-block" data-category-block="${escapeHtml(categoryLabel)}">
-              <div class="section-header">
-                <h2 class="section-title">${escapeHtml(categoryLabel)}</h2>
-              </div>
-              <div class="category-grid">
-                ${cardsHtml}
-              </div>
-            </section>
-          `;
-        }).filter(Boolean).join('');
+        categoriesStack.innerHTML = `
+          <section class="category-block" aria-label="Últimas Notícias por editoria">
+            <div class="section-header">
+              <h2 class="section-title">Últimas Notícias</h2>
+            </div>
+            <div class="category-grid">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
 
-        categoriesStack.innerHTML = sectionsHtml;
         categoriesStack.querySelectorAll('img').forEach(applyImageFallback);
       }
 
@@ -2124,9 +2557,12 @@
           });
         }
 
-        if (isHomeDefault && heroExcludedIds.size > 0) {
-          const withoutHero = filtered.filter(post => !heroExcludedIds.has(String(post.id)));
-          if (withoutHero.length > 0) filtered = withoutHero;
+        if (isHomeDefault) {
+          const topExclude = new Set([...exclusiveExcludedIds, ...heroExcludedIds]);
+          if (topExclude.size > 0) {
+            const withoutTop = filtered.filter(post => !topExclude.has(String(post.id)));
+            if (withoutTop.length > 0) filtered = withoutTop;
+          }
         }
 
         const canPaginateHome = isHomeDefault && filtered.length > LATEST_HOME_LIMIT;
@@ -2160,7 +2596,7 @@
               ? 'Nenhuma notícia na aba Ao Vivo no momento. Confira o player de transmissão acima.'
               : 'Nenhuma notícia encontrada para este filtro.'
           }</div>`;
-          renderAllCategorySections(visibleLatestIds, isHomeDefault);
+          renderMixedLatestSection(visibleLatestIds, isHomeDefault);
           return;
         }
 
@@ -2173,7 +2609,10 @@
               </div>
               <div class="news-card-body">
                 <div class="news-meta-top">
-                  <span class="news-cat">${escapeHtml(post.category)}</span>
+                  <div class="news-meta-badges">
+                    ${post.is_exclusive ? '<span class="exclusive-badge-inline">★ Exclusivo</span>' : ''}
+                    <span class="news-cat">${escapeHtml(post.category)}</span>
+                  </div>
                   <span class="news-time">${escapeHtml(dateStr)}</span>
                 </div>
                 <h3>${escapeHtml(post.title)}</h3>
@@ -2185,7 +2624,7 @@
         }).join('');
 
         newsGrid.querySelectorAll('img').forEach(applyImageFallback);
-        renderAllCategorySections(visibleLatestIds, isHomeDefault);
+        renderMixedLatestSection(visibleLatestIds, isHomeDefault);
       }
 
       window.__renderMikaFeed = renderFeedCards;
@@ -2236,6 +2675,8 @@
         return;
       }
 
+      setupExclusiveSpotlight(posts);
+
       const carouselIds = await loadCarouselIds(posts);
       setupSpotlightCarousel(carouselIds, posts);
 
@@ -2282,8 +2723,10 @@
         }, 60000);
       }
 
-      const featuredMain = posts.find(p => Boolean(p.is_featured)) || posts[0];
-      const secondaryCandidates = posts.filter(p => String(p.id) !== String(featuredMain.id));
+      const heroPool = posts.filter(p => !exclusiveExcludedIds.has(String(p.id)));
+      const effectivePool = heroPool.length > 0 ? heroPool : posts;
+      const featuredMain = effectivePool.find(p => Boolean(p.is_featured)) || effectivePool[0];
+      const secondaryCandidates = effectivePool.filter(p => String(p.id) !== String(featuredMain.id));
       const sub1 = secondaryCandidates[0] || null;
       const sub2 = secondaryCandidates[1] || null;
 
@@ -2295,6 +2738,7 @@
 
       const mainBadgeHtml = `
         <div class="hero-badges">
+          ${featuredMain.is_exclusive ? '<span class="badge badge-exclusive">★ Exclusivo</span>' : ''}
           ${featuredMain.is_featured ? '<span class="badge badge-featured">★ Destaque</span>' : ''}
           <span class="badge">${escapeHtml(featuredMain.category)}</span>
         </div>
@@ -2319,14 +2763,20 @@
             <a href="noticia.html?id=${encodeURIComponent(sub1.id)}" class="hero-card hero-sub">
               <img src="${escapeHtml(sub1.image || FALLBACK_IMAGE_SVG)}" alt="${escapeHtml(sub1.title)}">
               <div class="hero-overlay">
-                <span class="badge">${escapeHtml(sub1.category)}</span>
+                <div class="hero-badges">
+                  ${sub1.is_exclusive ? '<span class="badge badge-exclusive">★ Exclusivo</span>' : ''}
+                  <span class="badge">${escapeHtml(sub1.category)}</span>
+                </div>
                 <h2>${escapeHtml(sub1.title)}</h2>
               </div>
             </a>
             <a href="noticia.html?id=${encodeURIComponent(sub2.id)}" class="hero-card hero-sub">
               <img src="${escapeHtml(sub2.image || FALLBACK_IMAGE_SVG)}" alt="${escapeHtml(sub2.title)}">
               <div class="hero-overlay">
-                <span class="badge">${escapeHtml(sub2.category)}</span>
+                <div class="hero-badges">
+                  ${sub2.is_exclusive ? '<span class="badge badge-exclusive">★ Exclusivo</span>' : ''}
+                  <span class="badge">${escapeHtml(sub2.category)}</span>
+                </div>
                 <h2>${escapeHtml(sub2.title)}</h2>
               </div>
             </a>
@@ -2340,7 +2790,10 @@
             <a href="noticia.html?id=${encodeURIComponent(sub1.id)}" class="hero-card hero-sub">
               <img src="${escapeHtml(sub1.image || FALLBACK_IMAGE_SVG)}" alt="${escapeHtml(sub1.title)}">
               <div class="hero-overlay">
-                <span class="badge">${escapeHtml(sub1.category)}</span>
+                <div class="hero-badges">
+                  ${sub1.is_exclusive ? '<span class="badge badge-exclusive">★ Exclusivo</span>' : ''}
+                  <span class="badge">${escapeHtml(sub1.category)}</span>
+                </div>
                 <h2>${escapeHtml(sub1.title)}</h2>
               </div>
             </a>
@@ -2358,6 +2811,8 @@
       } else {
         renderFeedCards();
       }
+
+      window.__syncNavScrollbar?.();
 
       const topMostRead = posts
         .slice()
