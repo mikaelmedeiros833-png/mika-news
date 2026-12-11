@@ -714,6 +714,72 @@
       word-break: break-word;
     }
 
+    .yt-videos-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .yt-video-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background-color: #FAFBFD;
+    }
+
+    .yt-video-row img {
+      width: 82px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+      background: #0F2647;
+    }
+
+    .yt-video-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .yt-video-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yt-video-link {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-video-del {
+      background-color: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      min-height: 34px;
+    }
+
+    .btn-video-del:hover {
+      background-color: #DC2626;
+      color: #FFFFFF;
+    }
+
     .posts-filter-bar {
       margin-bottom: 12px;
     }
@@ -851,18 +917,17 @@
       .user-badge { display: none !important; }
       .btn-back { padding: 7px 11px; font-size: 0.8rem; min-height: 36px; }
 
-      /* Evita zoom automático no iOS/Android ao tocar em campos */
       input, select, textarea { font-size: 16px; }
 
       .editor-shell textarea { min-height: 240px; }
 
-      /* Controle de visibilidade pelas abas no celular */
       .admin-grid[data-mobile-tab="editor"] .right-column {
         display: none;
       }
 
       .admin-grid[data-mobile-tab="posts"] #editor-card,
       .admin-grid[data-mobile-tab="posts"] #carousel-card,
+      .admin-grid[data-mobile-tab="posts"] #videos-card,
       .admin-grid[data-mobile-tab="posts"] #live-card {
         display: none;
       }
@@ -908,7 +973,7 @@
   <nav class="mobile-tabs-bar" id="mobile-tabs-bar" aria-label="Navegação rápida do painel">
     <button type="button" class="mobile-tab-btn active" data-tab="editor">✍️ Escrever</button>
     <button type="button" class="mobile-tab-btn" data-tab="posts">📰 Publicadas <span class="mobile-tab-count" id="mobile-posts-count">0</span></button>
-    <button type="button" class="mobile-tab-btn" data-tab="tools">⚙️ Carrossel & Live</button>
+    <button type="button" class="mobile-tab-btn" data-tab="tools">⚙️ Vídeos & Live</button>
   </nav>
 
   <main class="container">
@@ -1056,6 +1121,31 @@
       </section>
 
       <div class="right-column">
+        <!-- Seção de Vídeos do YouTube para a aba Vídeos -->
+        <section class="card" id="videos-card">
+          <h2>▶ Vídeos do YouTube (Aba Vídeos)</h2>
+          <p class="subtitle">Adicione o título e o link do vídeo do YouTube para exibir na aba <strong>Vídeos</strong> do portal.</p>
+
+          <form id="yt-video-form">
+            <div class="form-group">
+              <label for="yt-video-title">Título do Vídeo</label>
+              <input type="text" id="yt-video-title" placeholder="Ex: Resumo das notícias do dia — Mika News" required>
+            </div>
+
+            <div class="form-group">
+              <label for="yt-video-url">Link do YouTube</label>
+              <input type="url" id="yt-video-url" placeholder="https://www.youtube.com/watch?v=... ou https://youtu.be/..." required>
+            </div>
+
+            <button type="submit" class="btn-submit" id="yt-video-save-btn">+ Adicionar Vídeo</button>
+            <p class="carousel-status-msg" id="yt-video-status-msg"></p>
+          </form>
+
+          <div class="yt-videos-list" id="yt-videos-list">
+            <p class="empty-msg">Carregando vídeos...</p>
+          </div>
+        </section>
+
         <section class="card" id="carousel-card">
           <div class="carousel-header-row">
             <h2>Carrossel da Home (até 5)</h2>
@@ -1124,6 +1214,7 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_JBEwH6xcUJsb-4_QzpgzZA_g8fZB53I';
     const BUCKET_NAME = 'imagens-noticias';
     const CAROUSEL_STORAGE_KEY = 'mika_news_carousel_ids_v1';
+    const VIDEOS_STORAGE_KEY = 'mika_news_youtube_videos_v1';
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     const loginSection = document.getElementById('login-section');
@@ -1135,6 +1226,13 @@
     const loginError = document.getElementById('login-error');
     const userBadge = document.getElementById('user-badge');
     const logoutBtn = document.getElementById('logout-btn');
+
+    const ytVideoForm = document.getElementById('yt-video-form');
+    const ytVideoTitleInput = document.getElementById('yt-video-title');
+    const ytVideoUrlInput = document.getElementById('yt-video-url');
+    const ytVideoSaveBtn = document.getElementById('yt-video-save-btn');
+    const ytVideoStatusMsg = document.getElementById('yt-video-status-msg');
+    const ytVideosListEl = document.getElementById('yt-videos-list');
 
     const form = document.getElementById('news-form');
     const editingBanner = document.getElementById('editing-banner');
@@ -1193,7 +1291,153 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
 
-    /* Controle das abas rápidas no celular */
+    function getYouTubeId(url) {
+      if (!url) return null;
+      const match = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    function setYtVideoStatus(msg, isError = false) {
+      if (!ytVideoStatusMsg) return;
+      ytVideoStatusMsg.textContent = msg;
+      ytVideoStatusMsg.style.color = isError ? '#DC2626' : '#059669';
+    }
+
+    function saveLocalYtVideos(items) {
+      try {
+        localStorage.setItem(VIDEOS_STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function getLocalYtVideos() {
+      try {
+        const raw = localStorage.getItem(VIDEOS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function fetchYtVideos() {
+      try {
+        const { data, error } = await db
+          .from('config_videos')
+          .select('*')
+          .order('created_at', { ascending: false });
+        if (!error && Array.isArray(data)) {
+          saveLocalYtVideos(data);
+          return { items: data, fromDb: true };
+        }
+      } catch (e) {}
+      return { items: getLocalYtVideos(), fromDb: false };
+    }
+
+    async function renderYtVideosList() {
+      if (!ytVideosListEl) return;
+      const { items, fromDb } = await fetchYtVideos();
+
+      if (!items.length) {
+        ytVideosListEl.innerHTML = '<p class="empty-msg">Nenhum vídeo adicionado para a aba Vídeos.</p>';
+        return;
+      }
+
+      ytVideosListEl.innerHTML = items.map((vid, idx) => {
+        const ytId = getYouTubeId(vid.video_url || vid.url || '');
+        const thumb = ytId ? `https://img.youtube.com/vi/${encodeURIComponent(ytId)}/mqdefault.jpg` : '';
+        const itemId = vid.id !== undefined ? vid.id : idx;
+        return `
+          <div class="yt-video-row">
+            ${thumb ? `<img src="${escapeHtml(thumb)}" alt="${escapeHtml(vid.title)}">` : ''}
+            <div class="yt-video-meta">
+              <div class="yt-video-title">${escapeHtml(vid.title)}</div>
+              <div class="yt-video-link">${escapeHtml(vid.video_url || vid.url || '')}</div>
+            </div>
+            <button
+              type="button"
+              class="btn-video-del"
+              data-del-id="${escapeHtml(itemId)}"
+              data-del-idx="${idx}"
+              data-from-db="${fromDb ? '1' : '0'}">
+              Excluir
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      ytVideosListEl.querySelectorAll('.btn-video-del').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const idVal = btn.getAttribute('data-del-id');
+          const idxVal = Number(btn.getAttribute('data-del-idx'));
+          const isDb = btn.getAttribute('data-from-db') === '1';
+
+          if (isDb && idVal !== undefined && idVal !== '') {
+            const { error } = await db.from('config_videos').delete().eq('id', idVal);
+            if (error) {
+              setYtVideoStatus('Erro ao excluir vídeo: ' + error.message, true);
+              return;
+            }
+          } else {
+            const updated = getLocalYtVideos().filter((_, i) => i !== idxVal);
+            saveLocalYtVideos(updated);
+          }
+
+          setYtVideoStatus('Vídeo removido da aba Vídeos.');
+          renderYtVideosList();
+        });
+      });
+    }
+
+    ytVideoForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = ytVideoTitleInput.value.trim();
+      const videoUrl = ytVideoUrlInput.value.trim();
+      const ytId = getYouTubeId(videoUrl);
+
+      if (!title) {
+        setYtVideoStatus('Digite o título do vídeo.', true);
+        return;
+      }
+      if (!ytId) {
+        setYtVideoStatus('Insira um link válido do YouTube.', true);
+        return;
+      }
+
+      ytVideoSaveBtn.disabled = true;
+      ytVideoSaveBtn.textContent = 'Salvando...';
+      setYtVideoStatus('');
+
+      const payload = {
+        title,
+        video_url: videoUrl,
+        category: 'Vídeos'
+      };
+
+      try {
+        const { error } = await db.from('config_videos').insert([payload]);
+        if (error) {
+          const localList = getLocalYtVideos();
+          localList.unshift({ ...payload, id: Date.now() });
+          saveLocalYtVideos(localList);
+          setYtVideoStatus('Salvo localmente neste navegador.');
+        } else {
+          setYtVideoStatus('✔ Vídeo adicionado à aba Vídeos!');
+        }
+      } catch (err) {
+        const localList = getLocalYtVideos();
+        localList.unshift({ ...payload, id: Date.now() });
+        saveLocalYtVideos(localList);
+        setYtVideoStatus('Salvo localmente neste navegador.');
+      } finally {
+        ytVideoSaveBtn.disabled = false;
+        ytVideoSaveBtn.textContent = '+ Adicionar Vídeo';
+      }
+
+      ytVideoTitleInput.value = '';
+      ytVideoUrlInput.value = '';
+      renderYtVideosList();
+    });
+
     function switchMobileTab(tabName) {
       adminPanel.setAttribute('data-mobile-tab', tabName);
       mobileTabsBar.querySelectorAll('.mobile-tab-btn').forEach(btn => {
@@ -1208,7 +1452,6 @@
       });
     });
 
-    /* Contador de palavras e modo tela cheia do editor */
     function updateWordCounter() {
       const text = contentTextarea.value.trim();
       const words = text ? text.split(/\s+/).length : 0;
@@ -1700,6 +1943,7 @@
         logoutBtn.style.display = 'inline-block';
         renderPosts();
         loadLiveConfigs();
+        renderYtVideosList();
       } else {
         loginSection.style.display = 'block';
         adminPanel.style.display = 'none';
