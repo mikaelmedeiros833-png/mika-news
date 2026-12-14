@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mika News — Portal de Notícias</title>
-  <meta name="description" content="Mika News — Informação rápida, confiável e direta ao ponto. Cobertura completa de notícias, política, economia, saúde, tecnologia, clima, esportes, entretenimento, vídeos e transmissões ao vivo.">
+  <meta name="description" content="Mika News — Informação rápida, confiável e direta ao ponto. Cobertura completa de notícias, política, economia, saúde, tecnologia, clima, esportes, entretenimento e transmissões ao vivo.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://mikanews.netlify.app/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mika News">
   <meta property="og:title" content="Mika News — Portal de Notícias">
-  <meta property="og:description" content="Informação rápida, confiável e direta ao ponto. Acompanhe as últimas notícias, vídeos e transmissões ao vivo no Mika News.">
+  <meta property="og:description" content="Informação rápida, confiável e direta ao ponto. Acompanhe as últimas notícias e transmissões ao vivo no Mika News.">
   <meta property="og:url" content="https://mikanews.netlify.app/">
 
   <meta property="og:locale" content="pt_BR">
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mika News — Portal de Notícias">
-  <meta name="twitter:description" content="Informação rápida, confiável e direta ao ponto. Acompanhe as últimas notícias, vídeos e transmissões ao vivo no Mika News.">
+  <meta name="twitter:description" content="Informação rápida, confiável e direta ao ponto. Acompanhe as últimas notícias e transmissões ao vivo no Mika News.">
   <meta name="twitter:image" content="https://mikanews.netlify.app/mikanews.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -310,21 +310,6 @@
 
     .search-box input::placeholder { color: #94A3B8; }
 
-    .menu-toggle {
-      display: none;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 9px;
-      color: #FFFFFF;
-      width: 40px;
-      height: 40px;
-      font-size: 1.25rem;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
     .mobile-search-strip {
       display: none;
       padding: 10px 0 2px;
@@ -355,7 +340,7 @@
     .breaking-content {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 12px;
     }
 
@@ -390,37 +375,6 @@
 
     .breaking-text a:hover { text-decoration: underline; }
 
-    .breaking-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .breaking-step-btn {
-      background: rgba(11, 25, 44, 0.28);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .breaking-counter {
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(11, 25, 44, 0.34);
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
     main { padding: 28px 0 68px; }
 
     .layout-grid {
@@ -430,7 +384,6 @@
       align-items: start;
     }
 
-    /* 1) CLIMA COMPLETO (APENAS NA ABA CLIMA, LARGURA TOTAL DA COLUNA PRINCIPAL) */
     .clima-full-hub {
       display: none;
       flex-direction: column;
@@ -583,7 +536,6 @@
       gap: 4px;
     }
 
-    /* 2) CLIMA COMPACTO NA BARRA LATERAL (OUTRAS ABAS, ACIMA DO E-MAIL / MAIS LIDAS) */
     .clima-sidebar-compact {
       display: none;
       flex-direction: column;
@@ -807,7 +759,6 @@
 
     .clima-footer-link:hover { text-decoration: underline; }
 
-    /* Exclusivo */
     .exclusive-spotlight {
       background: linear-gradient(135deg, #0B192C 0%, #152C4E 100%);
       border: 1px solid rgba(239, 68, 68, 0.35);
@@ -908,147 +859,6 @@
       border-radius: 999px;
     }
 
-    /* Vídeos */
-    .videos-hub-section {
-      background: linear-gradient(160deg, #0B192C 0%, #0F2647 100%);
-      color: #FFFFFF;
-      border-radius: 14px;
-      padding: 20px;
-      margin-top: 32px;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-    }
-
-    .videos-hub-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .videos-hub-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.12rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .videos-yt-badge {
-      background-color: #EF4444;
-      color: #FFFFFF;
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
-    .videos-open-yt-btn {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #7DD3FC;
-      background: rgba(56, 189, 248, 0.14);
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-
-    .videos-featured-player {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 10px;
-      background-color: #020617;
-    }
-
-    .videos-featured-player iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .videos-now-playing {
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-    }
-
-    .videos-now-playing span { color: #94A3B8; font-size: 0.76rem; }
-
-    .videos-playlist-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .video-thumb-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      text-align: left;
-      color: #FFFFFF;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .video-thumb-card.active {
-      border-color: #38BDF8;
-      background: rgba(56, 189, 248, 0.14);
-    }
-
-    .video-thumb-img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #020617;
-      overflow: hidden;
-    }
-
-    .video-thumb-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .video-play-icon {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(2, 6, 23, 0.25);
-      font-size: 1.35rem;
-      color: #FFFFFF;
-    }
-
-    .video-thumb-body { padding: 9px 11px; }
-
-    .video-thumb-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      line-height: 1.32;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    /* Carrossel */
     .spotlight-carousel {
       display: grid;
       grid-template-columns: 320px 1fr;
@@ -1194,7 +1004,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Últimas por editoria */
     .categories-stack {
       display: flex;
       flex-direction: column;
@@ -1277,7 +1086,6 @@
       overflow: hidden;
     }
 
-    /* Ao Vivo */
     .live-section {
       background-color: var(--navy-dark);
       color: #FFFFFF;
@@ -1366,7 +1174,6 @@
 
     .live-status-note { font-size: 0.78rem; color: #94A3B8; }
 
-    /* Hero */
     .hero-grid {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
@@ -1854,49 +1661,85 @@
       .layout-grid { grid-template-columns: 1fr; }
       .news-grid { grid-template-columns: repeat(2, 1fr); }
       .spotlight-carousel { grid-template-columns: 280px 1fr; height: 290px; }
-      .videos-playlist-grid { grid-template-columns: repeat(2, 1fr); }
       .clima-hero-overview { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 768px) {
       main { padding: 20px 0 56px; }
       .container { padding: 0 16px; }
-      .menu-toggle { display: inline-flex; }
+      .header-main {
+        flex-wrap: wrap;
+        min-height: auto;
+        padding: 10px 0 0;
+        gap: 8px;
+      }
       .mobile-search-strip { display: block; }
-      .nav-scroll-wrap { position: static; }
 
-      nav {
-        display: none;
-        position: absolute;
-        top: 66px;
-        left: 0;
-        right: 0;
-        background-color: var(--navy-dark);
-        padding: 12px 16px 16px;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 12px 24px rgba(11, 25, 44, 0.35);
-        overflow-x: visible;
-        -webkit-mask-image: none;
-        mask-image: none;
+      /* Barra de categorias horizontal no celular (estilo antigo, sem dropdown gigante) */
+      .nav-scroll-wrap {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        padding-top: 2px;
+        padding-bottom: 6px;
       }
 
-      nav.open { display: block; }
+      nav {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 2px 2px 4px;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
+      }
 
       nav ul {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 6px;
-        width: 100%;
-        padding-right: 0;
+        flex-direction: row;
+        align-items: center;
+        gap: 18px;
+        width: max-content;
+        padding-right: 24px;
       }
 
       nav a {
-        width: 100%;
-        min-height: 42px;
-        padding: 9px 14px;
-        border-radius: 10px;
-        font-size: 0.88rem;
-        justify-content: flex-start;
+        width: auto;
+        min-height: 36px;
+        padding: 6px 2px 8px;
+        border-radius: 0;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid transparent;
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #E2E8F0;
+      }
+
+      nav a:hover {
+        background: transparent;
+        border-color: transparent;
+        color: #FFFFFF;
+      }
+
+      nav a.active {
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid #38BDF8;
+        color: #38BDF8;
+        font-weight: 700;
+      }
+
+      .live-pill-link {
+        background: transparent;
+        border: none;
+        color: #FCA5A5;
+      }
+
+      .live-pill-link.active {
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid #F87171;
+        color: #FCA5A5;
       }
 
       .nav-scrollbar-track { display: none !important; }
@@ -1906,7 +1749,6 @@
 
       .exclusive-card-link { grid-template-columns: 1fr; gap: 12px; }
       .exclusive-body h2 { font-size: 1.14rem; }
-      .videos-playlist-grid { grid-template-columns: 1fr; }
       .spotlight-carousel { grid-template-columns: 1fr; height: auto; }
       .spotlight-panel { height: auto; }
       .spotlight-media { height: 205px; }
@@ -1946,7 +1788,6 @@
                 Ao Vivo
               </a>
             </li>
-            <li><a href="#" data-filter="Vídeos">▶ Vídeos</a></li>
             <li><a href="#" data-filter="Notícias">Notícias</a></li>
             <li><a href="#" data-filter="Política">Política</a></li>
             <li><a href="#" data-filter="Economia">Economia</a></li>
@@ -1968,8 +1809,6 @@
         </div>
         <a href="admin.html" class="admin-pill">+ Publicar</a>
       </div>
-
-      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
     </div>
   </header>
 
@@ -1978,11 +1817,6 @@
       <div class="breaking-left">
         <span class="breaking-badge">Plantão</span>
         <p class="breaking-text" id="breaking-text">Aguardando novas publicações...</p>
-      </div>
-      <div class="breaking-controls" id="breaking-controls" style="display: none;">
-        <button type="button" class="breaking-step-btn" id="breaking-prev" aria-label="Notícia anterior">‹</button>
-        <span class="breaking-counter" id="breaking-counter">1/1</span>
-        <button type="button" class="breaking-step-btn" id="breaking-next" aria-label="Próxima notícia">›</button>
       </div>
     </div>
   </div>
@@ -1995,7 +1829,6 @@
     <div class="layout-grid" style="margin-top: 12px;">
 
       <div>
-        <!-- CLIMA COMPLETO (EXIBIDO APENAS NA ABA CLIMA, LARGURA TOTAL) -->
         <section class="clima-full-hub" id="clima-full-hub" aria-label="Previsão do Tempo Completa"></section>
 
         <section class="live-section" id="live-section" style="display: none;">
@@ -2052,27 +1885,6 @@
           </div>
         </section>
 
-        <section class="videos-hub-section" id="videos-hub-section" style="display: none;" aria-label="Vídeos do Mika News no YouTube">
-          <div class="videos-hub-header">
-            <div class="videos-hub-title">
-              <span class="videos-yt-badge">▶ Vídeos</span>
-              <span>Canal Mika News no YouTube</span>
-            </div>
-            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="videos-open-yt-btn" id="videos-open-yt-btn">
-              Assistir no YouTube ↗
-            </a>
-          </div>
-
-          <div class="videos-featured-player" id="videos-featured-player"></div>
-
-          <div class="videos-now-playing">
-            <strong id="videos-active-title">Selecione um vídeo</strong>
-            <span id="videos-count-label">0 vídeo(s)</span>
-          </div>
-
-          <div class="videos-playlist-grid" id="videos-playlist-grid"></div>
-        </section>
-
         <section class="spotlight-carousel" id="spotlight-carousel" style="display: none;" aria-label="Destaques em carrossel">
           <div class="spotlight-panel">
             <div class="spotlight-slide-content" id="spotlight-slide-content">
@@ -2107,7 +1919,6 @@
       </div>
 
       <aside id="main-sidebar">
-        <!-- CLIMA COMPACTO LATERAL (OUTRAS CATEGORIAS, ACIMA DO E-MAIL / MAIS LIDAS) -->
         <section class="clima-sidebar-compact" id="clima-sidebar-compact" aria-label="Clima rápido da cidade"></section>
 
         <div class="sidebar-widget newsletter-box">
@@ -2139,14 +1950,13 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="logo" style="color: #FFFFFF;"><span>Mika</span> News</a>
-          <p>Informação rápida, confiável e direta ao ponto. Cobertura completa de notícias, política, economia, saúde, tecnologia, clima, esportes, entretenimento, vídeos e transmissões ao vivo.</p>
+          <p>Informação rápida, confiável e direta ao ponto. Cobertura completa de notícias, política, economia, saúde, tecnologia, clima, esportes, entretenimento e transmissões ao vivo.</p>
         </div>
 
         <div class="footer-col">
           <h5>Editorias</h5>
           <ul>
             <li><a href="index.html?categoria=todas" class="footer-cat-link" data-footer-category="todas">Últimas Notícias</a></li>
-            <li><a href="index.html?categoria=V%C3%ADdeos" class="footer-cat-link" data-footer-category="Vídeos">Vídeos</a></li>
             <li><a href="index.html?categoria=Not%C3%ADcias" class="footer-cat-link" data-footer-category="Notícias">Notícias</a></li>
             <li><a href="index.html?categoria=Pol%C3%ADtica" class="footer-cat-link" data-footer-category="Política">Política</a></li>
             <li><a href="index.html?categoria=Economia" class="footer-cat-link" data-footer-category="Economia">Economia</a></li>
@@ -2191,16 +2001,9 @@
     const today = new Date().toLocaleDateString('pt-BR', options);
     dateEl.textContent = today.charAt(0).toUpperCase() + today.slice(1);
 
-    const menuToggle = document.getElementById('menu-toggle');
     const mainNav = document.getElementById('main-nav');
     const navScrollbarTrack = document.getElementById('nav-scrollbar-track');
     const navScrollbarThumb = document.getElementById('nav-scrollbar-thumb');
-
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.textContent = isOpen ? '✕' : '☰';
-    });
 
     mainNav.addEventListener('wheel', (e) => {
       if (window.innerWidth > 768 && mainNav.scrollWidth > mainNav.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -2298,8 +2101,6 @@
     let homeVisibleLimit = LATEST_HOME_LIMIT;
     const MIXED_BOTTOM_LIMIT = 6;
     const CAROUSEL_STORAGE_KEY = 'mika_news_carousel_ids_v1';
-    const VIDEOS_STORAGE_KEY = 'mika_news_youtube_videos_v1';
-    const DEFAULT_YOUTUBE_VIDEOS = [];
 
     const PORTAL_CATEGORIES = [
       'Notícias',
@@ -2336,7 +2137,6 @@
     const searchInput = document.getElementById('search-input');
     const mobileSearchInput = document.getElementById('mobile-search-input');
     const liveSection = document.getElementById('live-section');
-    const videosHubSection = document.getElementById('videos-hub-section');
     const categoriesStack = document.getElementById('categories-stack');
     const feedLoadMoreWrap = document.getElementById('feed-load-more-wrap');
     const feedLoadMoreBtn = document.getElementById('feed-load-more-btn');
@@ -2844,8 +2644,6 @@
       if (shouldScroll) {
         if (activeFilter === 'Ao Vivo') {
           liveSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } else if (activeFilter === 'Vídeos' && videosHubSection && videosHubSection.style.display !== 'none') {
-          videosHubSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else if (feedSection) {
           feedSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -2882,7 +2680,7 @@
       const closeBtn = document.getElementById('info-modal-close');
 
       const contents = {
-        equipe: { title: 'Equipe Editorial — Mika News', html: '<p>Cobertura jornalística direta sobre notícias, política, economia, saúde, tecnologia, clima, esportes, entretenimento, vídeos e transmissões ao vivo.</p>' },
+        equipe: { title: 'Equipe Editorial — Mika News', html: '<p>Cobertura jornalística direta sobre notícias, política, economia, saúde, tecnologia, clima, esportes, entretenimento e transmissões ao vivo.</p>' },
         anuncie: { title: 'Anuncie Conosco — Mika News', html: '<p>Divulgue sua marca em destaque no portal <strong>Mika News</strong>.</p>' },
         privacidade: { title: 'Política de Privacidade — Mika News', html: '<p>Suas preferências ficam salvas localmente no navegador para melhorar sua leitura.</p>' }
       };
@@ -2981,10 +2779,6 @@
       const heroGrid = document.getElementById('hero-grid');
       const breakingBar = document.getElementById('breaking-bar');
       const breakingText = document.getElementById('breaking-text');
-      const breakingControls = document.getElementById('breaking-controls');
-      const breakingPrev = document.getElementById('breaking-prev');
-      const breakingNext = document.getElementById('breaking-next');
-      const breakingCounter = document.getElementById('breaking-counter');
       const mostReadList = document.getElementById('most-read-list');
 
       const exclusiveSection = document.getElementById('exclusive-section');
@@ -2994,12 +2788,6 @@
       const exclusiveTitle = document.getElementById('exclusive-title');
       const exclusiveSummary = document.getElementById('exclusive-summary');
       const exclusiveMeta = document.getElementById('exclusive-meta');
-
-      const videosFeaturedPlayer = document.getElementById('videos-featured-player');
-      const videosActiveTitle = document.getElementById('videos-active-title');
-      const videosCountLabel = document.getElementById('videos-count-label');
-      const videosOpenYtBtn = document.getElementById('videos-open-yt-btn');
-      const videosPlaylistGrid = document.getElementById('videos-playlist-grid');
 
       const spotlightEl = document.getElementById('spotlight-carousel');
       const spotlightSlideContent = document.getElementById('spotlight-slide-content');
@@ -3043,86 +2831,6 @@
         const match = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
         return match ? match[1] : null;
       }
-
-      async function loadYouTubeVideos() {
-        let rows = [];
-        try {
-          const { data, error } = await db.from('config_videos').select('*').order('created_at', { ascending: false });
-          if (!error && Array.isArray(data) && data.length > 0) rows = data;
-        } catch (e) {}
-
-        if (!rows.length) {
-          try {
-            const rawLocal = localStorage.getItem(VIDEOS_STORAGE_KEY);
-            if (rawLocal) {
-              const parsed = JSON.parse(rawLocal);
-              if (Array.isArray(parsed) && parsed.length > 0) rows = parsed;
-            }
-          } catch (e) {}
-        }
-
-        if (!rows.length && Array.isArray(DEFAULT_YOUTUBE_VIDEOS)) rows = DEFAULT_YOUTUBE_VIDEOS;
-
-        return rows
-          .map((v, idx) => {
-            const ytId = getYouTubeId(v.video_url || v.url || '');
-            if (!ytId) return null;
-            return {
-              id: v.id || `vid-${idx}`,
-              ytId,
-              title: String(v.title || 'Vídeo Mika News').trim(),
-              url: String(v.video_url || v.url || `https://www.youtube.com/watch?v=${ytId}`).trim()
-            };
-          })
-          .filter(Boolean);
-      }
-
-      let youtubeVideosList = await loadYouTubeVideos();
-      let selectedVideoIndex = 0;
-
-      function renderVideosHub() {
-        if (!videosHubSection) return;
-        if (!youtubeVideosList.length) {
-          videosHubSection.style.display = 'none';
-          return;
-        }
-        videosHubSection.style.display = 'block';
-        selectedVideoIndex = Math.max(0, Math.min(selectedVideoIndex, youtubeVideosList.length - 1));
-        const activeVid = youtubeVideosList[selectedVideoIndex];
-
-        if (videosCountLabel) videosCountLabel.textContent = `${youtubeVideosList.length} vídeo(s)`;
-        if (videosActiveTitle) videosActiveTitle.textContent = activeVid.title;
-        if (videosOpenYtBtn) videosOpenYtBtn.href = activeVid.url;
-        if (videosFeaturedPlayer) {
-          videosFeaturedPlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(activeVid.ytId)}?rel=0" title="${escapeHtml(activeVid.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-        }
-        if (videosPlaylistGrid) {
-          videosPlaylistGrid.innerHTML = youtubeVideosList.map((vid, idx) => {
-            const thumbUrl = `https://img.youtube.com/vi/${encodeURIComponent(vid.ytId)}/mqdefault.jpg`;
-            return `
-              <button type="button" class="video-thumb-card ${idx === selectedVideoIndex ? 'active' : ''}" data-video-idx="${idx}">
-                <div class="video-thumb-img-wrap">
-                  <img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(vid.title)}" loading="lazy">
-                  <span class="video-play-icon">▶</span>
-                </div>
-                <div class="video-thumb-body">
-                  <div class="video-thumb-title">${escapeHtml(vid.title)}</div>
-                </div>
-              </button>
-            `;
-          }).join('');
-
-          videosPlaylistGrid.querySelectorAll('.video-thumb-card').forEach(cardBtn => {
-            cardBtn.addEventListener('click', () => {
-              selectedVideoIndex = Number(cardBtn.getAttribute('data-video-idx')) || 0;
-              renderVideosHub();
-              videosFeaturedPlayer?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            });
-          });
-        }
-      }
-
-      renderVideosHub();
 
       function setupExclusiveSpotlight(allPosts) {
         exclusiveExcludedIds = new Set();
@@ -3378,45 +3086,6 @@
         const term = getActiveSearchTerm();
         const isHomeDefault = activeFilter === 'todas' && !term;
 
-        if (activeFilter === 'Vídeos') {
-          if (feedLoadMoreWrap) feedLoadMoreWrap.style.display = 'none';
-          feedNote.textContent = `${youtubeVideosList.length} vídeo(s)`;
-          if (!youtubeVideosList.length) {
-            newsGrid.innerHTML = '<div class="empty-state">Nenhum vídeo cadastrado no momento.</div>';
-          } else {
-            newsGrid.innerHTML = youtubeVideosList.map((vid, idx) => {
-              const thumbUrl = `https://img.youtube.com/vi/${encodeURIComponent(vid.ytId)}/hqdefault.jpg`;
-              return `
-                <a href="#videos-hub-section" class="news-card" data-select-video="${idx}">
-                  <div class="news-card-img">
-                    <img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(vid.title)}" loading="lazy">
-                  </div>
-                  <div class="news-card-body">
-                    <div class="news-meta-top">
-                      <span class="news-cat">▶ Vídeo</span>
-                      <span class="news-time">Mika News</span>
-                    </div>
-                    <h3>${escapeHtml(vid.title)}</h3>
-                    <p>Assistir no player do Mika News.</p>
-                    <div class="news-author">Canal Mika News</div>
-                  </div>
-                </a>
-              `;
-            }).join('');
-
-            newsGrid.querySelectorAll('[data-select-video]').forEach(el => {
-              el.addEventListener('click', (ev) => {
-                ev.preventDefault();
-                selectedVideoIndex = Number(el.getAttribute('data-select-video')) || 0;
-                renderVideosHub();
-                videosHubSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              });
-            });
-          }
-          renderMixedLatestSection(new Set(), false);
-          return;
-        }
-
         let filtered = cachedAllPosts.slice();
         if (activeFilter !== 'todas') filtered = filtered.filter(post => post.category === activeFilter);
         if (term) {
@@ -3493,10 +3162,7 @@
         link.addEventListener('click', (e) => {
           e.preventDefault();
           const chosenFilter = link.getAttribute('data-filter');
-          setActiveCategoryFilter(chosenFilter, chosenFilter === 'Ao Vivo' || chosenFilter === 'Vídeos');
-          mainNav.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-          menuToggle.textContent = '☰';
+          setActiveCategoryFilter(chosenFilter, chosenFilter === 'Ao Vivo');
         });
       });
 
@@ -3546,17 +3212,8 @@
           breakingText.innerHTML = `<a href="noticia.html?id=${encodeURIComponent(item.id)}">${escapeHtml(item.title)}</a>`;
           breakingText.style.opacity = '1';
         }, 150);
-
-        if (plantaoPosts.length > 1) {
-          breakingControls.style.display = 'flex';
-          breakingCounter.textContent = `${plantaoIdx + 1}/${plantaoPosts.length}`;
-        } else {
-          breakingControls.style.display = 'none';
-        }
       }
 
-      breakingPrev?.addEventListener('click', () => { plantaoIdx = (plantaoIdx - 1 + plantaoPosts.length) % plantaoPosts.length; renderPlantaoItem(); });
-      breakingNext?.addEventListener('click', () => { plantaoIdx = (plantaoIdx + 1) % plantaoPosts.length; renderPlantaoItem(); });
       breakingBar?.addEventListener('mouseenter', () => { plantaoPaused = true; });
       breakingBar?.addEventListener('mouseleave', () => { plantaoPaused = false; });
 
@@ -3567,7 +3224,7 @@
             plantaoIdx = (plantaoIdx + 1) % plantaoPosts.length;
             renderPlantaoItem();
           }
-        }, 60000);
+        }, 10000);
       }
 
       const heroPool = posts.filter(p => !exclusiveExcludedIds.has(String(p.id)));
