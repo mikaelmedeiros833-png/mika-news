@@ -121,93 +121,27 @@
 
     .logo span { color: #38BDF8; }
 
-    /* Botão de menu no celular (oculto no desktop) */
+    /* Botão hambúrguer no canto superior direito no celular */
     .mobile-menu-toggle {
       display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.08);
       color: #FFFFFF;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
+      margin-left: auto;
     }
 
-    .mobile-menu-toggle:hover {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    /* Gaveta de opções ativada ao clicar no botão no celular */
-    .mobile-drawer {
-      display: none;
-      background-color: var(--navy-dark);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 14px 0 18px;
-    }
-
-    .mobile-drawer.open {
-      display: block;
-    }
-
-    .mobile-drawer-search {
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      font-size: 0.92rem;
-      outline: none;
-      margin-bottom: 12px;
-    }
-
-    .mobile-drawer-search::placeholder {
-      color: #94A3B8;
-    }
-
-    .mobile-drawer-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .mobile-drawer-link {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #E2E8F0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .mobile-drawer-link.active {
-      background: #38BDF8;
+    .mobile-menu-toggle:hover,
+    .mobile-menu-toggle.is-active {
+      background: rgba(56, 189, 248, 0.22);
       border-color: #38BDF8;
-      color: var(--navy-dark);
-      font-weight: 700;
-    }
-
-    .mobile-drawer-admin {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 9px;
-      background: rgba(56, 189, 248, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.36);
-      color: #7DD3FC;
-      font-size: 0.86rem;
-      font-weight: 700;
     }
 
     .nav-scroll-wrap {
@@ -409,7 +343,7 @@
     .breaking-content {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: space-between;
       gap: 12px;
     }
 
@@ -443,6 +377,41 @@
     }
 
     .breaking-text a:hover { text-decoration: underline; }
+
+    .breaking-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .breaking-nav-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(11, 25, 44, 0.35);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .breaking-nav-btn:hover {
+      background: rgba(11, 25, 44, 0.65);
+    }
+
+    .breaking-counter {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(11, 25, 44, 0.45);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
 
     main { padding: 28px 0 68px; }
 
@@ -1747,7 +1716,7 @@
         display: inline-flex;
       }
 
-      /* Barra de categorias horizontal no celular + gaveta ao clicar no botão */
+      /* Categorias sempre na barra horizontal rolável no celular */
       .nav-scroll-wrap {
         order: 3;
         flex: 0 0 100%;
@@ -1817,7 +1786,7 @@
       .nav-scrollbar-track { display: none !important; }
       .search-box, .admin-pill { display: none; }
 
-      .breaking-text { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+      .breaking-text { white-space: normal; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
 
       .exclusive-card-link { grid-template-columns: 1fr; gap: 12px; }
       .exclusive-body h2 { font-size: 1.14rem; }
@@ -1850,7 +1819,7 @@
     <div class="container header-main">
       <a href="index.html" class="logo"><span>Mika</span> News</a>
 
-      <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir ou fechar menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+      <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Alternar categorias" aria-expanded="false">☰</button>
 
       <div class="nav-scroll-wrap">
         <nav id="main-nav" aria-label="Categorias">
@@ -1884,25 +1853,6 @@
         <a href="admin.html" class="admin-pill">+ Publicar</a>
       </div>
     </div>
-
-    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-      <div class="container">
-        <input type="search" class="mobile-drawer-search" id="mobile-search-input" placeholder="Buscar notícias no Mika News...">
-        <div class="mobile-drawer-grid" id="mobile-drawer-grid">
-          <a href="#" class="mobile-drawer-link active" data-filter="todas">Últimas Notícias</a>
-          <a href="#" class="mobile-drawer-link" data-filter="Ao Vivo">Ao Vivo</a>
-          <a href="#" class="mobile-drawer-link" data-filter="Notícias">Notícias</a>
-          <a href="#" class="mobile-drawer-link" data-filter="Política">Política</a>
-          <a href="#" class="mobile-drawer-link" data-filter="Economia">Economia</a>
-          <a href="#" class="mobile-drawer-link" data-filter="Saúde">Saúde</a>
-          <a href="#" class="mobile-drawer-link" data-filter="Tecnologia">Tecnologia</a>
-          <a href="#" class="mobile-drawer-link" data-filter="Clima">Clima</a>
-          <a href="#" class="mobile-drawer-link" data-filter="Esportes">Esportes</a>
-          <a href="#" class="mobile-drawer-link" data-filter="Entretenimento">Entretenimento</a>
-        </div>
-        <a href="admin.html" class="mobile-drawer-admin">+ Painel Admin / Publicar</a>
-      </div>
-    </div>
   </header>
 
   <div class="breaking-bar" id="breaking-bar">
@@ -1910,6 +1860,11 @@
       <div class="breaking-left">
         <span class="breaking-badge">Plantão</span>
         <p class="breaking-text" id="breaking-text">Aguardando novas publicações...</p>
+      </div>
+      <div class="breaking-controls" id="breaking-controls" style="display: none;">
+        <button type="button" class="breaking-nav-btn" id="breaking-prev" aria-label="Plantão anterior">‹</button>
+        <span class="breaking-counter" id="breaking-counter">1/1</span>
+        <button type="button" class="breaking-nav-btn" id="breaking-next" aria-label="Próximo plantão">›</button>
       </div>
     </div>
   </div>
@@ -2091,31 +2046,23 @@
     dateEl.textContent = today.charAt(0).toUpperCase() + today.slice(1);
 
     const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-    const mobileDrawer = document.getElementById('mobile-drawer');
-
-    function setMobileDrawerOpen(isOpen) {
-      if (!mobileDrawer || !mobileMenuToggle) return;
-      mobileDrawer.classList.toggle('open', isOpen);
-      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
-      mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
-      mobileMenuToggle.textContent = isOpen ? '✕' : '☰';
-    }
-
-    mobileMenuToggle?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = mobileDrawer?.classList.contains('open');
-      setMobileDrawerOpen(!isOpen);
-    });
-
-    document.addEventListener('click', (e) => {
-      if (mobileDrawer?.classList.contains('open') && !mobileDrawer.contains(e.target) && e.target !== mobileMenuToggle) {
-        setMobileDrawerOpen(false);
-      }
-    });
-
     const mainNav = document.getElementById('main-nav');
     const navScrollbarTrack = document.getElementById('nav-scrollbar-track');
     const navScrollbarThumb = document.getElementById('nav-scrollbar-thumb');
+
+    let mobileMenuCycleIndex = 0;
+    mobileMenuToggle?.addEventListener('click', () => {
+      if (!mainNav) return;
+      mobileMenuToggle.classList.toggle('is-active');
+      const items = Array.from(mainNav.querySelectorAll('a'));
+      if (items.length > 0) {
+        const target = items[mobileMenuCycleIndex % items.length];
+        target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        mobileMenuCycleIndex += 2;
+      }
+      const isExpanded = mobileMenuToggle.classList.contains('is-active');
+      mobileMenuToggle.setAttribute('aria-expanded', String(isExpanded));
+    });
 
     mainNav.addEventListener('wheel', (e) => {
       if (window.innerWidth > 768 && mainNav.scrollWidth > mainNav.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -2243,12 +2190,10 @@
     }
 
     const navLinks = document.querySelectorAll('nav a[data-filter]');
-    const drawerLinks = document.querySelectorAll('#mobile-drawer-grid a[data-filter]');
     const feedSection = document.getElementById('feed-section');
     const feedTitle = document.getElementById('feed-title');
     const feedNote = document.getElementById('feed-note');
     const searchInput = document.getElementById('search-input');
-    const mobileSearchInput = document.getElementById('mobile-search-input');
     const liveSection = document.getElementById('live-section');
     const categoriesStack = document.getElementById('categories-stack');
     const feedLoadMoreWrap = document.getElementById('feed-load-more-wrap');
@@ -2256,20 +2201,10 @@
     const feedCollapseBtn = document.getElementById('feed-collapse-btn');
 
     function getActiveSearchTerm() {
-      return ((searchInput?.value || '') || (mobileSearchInput?.value || '')).toLowerCase().trim();
+      return (searchInput?.value || '').toLowerCase().trim();
     }
 
     searchInput?.addEventListener('input', () => {
-      if (mobileSearchInput && mobileSearchInput.value !== searchInput.value) {
-        mobileSearchInput.value = searchInput.value;
-      }
-      if (typeof window.__renderMikaFeed === 'function') window.__renderMikaFeed();
-    });
-
-    mobileSearchInput?.addEventListener('input', () => {
-      if (searchInput && searchInput.value !== mobileSearchInput.value) {
-        searchInput.value = mobileSearchInput.value;
-      }
       if (typeof window.__renderMikaFeed === 'function') window.__renderMikaFeed();
     });
 
@@ -2748,10 +2683,6 @@
         l.classList.toggle('active', isMatch);
         if (isMatch) l.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
       });
-      drawerLinks.forEach(l => {
-        l.classList.toggle('active', l.getAttribute('data-filter') === activeFilter);
-      });
-      setMobileDrawerOpen(false);
       feedTitle.textContent = activeFilter === 'todas' ? 'Últimas Notícias' : activeFilter;
       syncLiveSectionVisibility();
       window.__syncClimaByCategory?.(activeFilter);
@@ -2896,6 +2827,10 @@
       const heroGrid = document.getElementById('hero-grid');
       const breakingBar = document.getElementById('breaking-bar');
       const breakingText = document.getElementById('breaking-text');
+      const breakingControls = document.getElementById('breaking-controls');
+      const breakingPrev = document.getElementById('breaking-prev');
+      const breakingNext = document.getElementById('breaking-next');
+      const breakingCounter = document.getElementById('breaking-counter');
       const mostReadList = document.getElementById('most-read-list');
 
       const exclusiveSection = document.getElementById('exclusive-section');
@@ -3283,14 +3218,6 @@
         });
       });
 
-      drawerLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const chosenFilter = link.getAttribute('data-filter');
-          setActiveCategoryFilter(chosenFilter, true);
-        });
-      });
-
       let posts = null;
       try {
         const { data, error } = await db.from('noticias').select('*').order('created_at', { ascending: false });
@@ -3332,12 +3259,29 @@
 
       function renderPlantaoItem() {
         const item = plantaoPosts[plantaoIdx];
+        if (breakingCounter && plantaoPosts.length > 0) {
+          breakingCounter.textContent = `${plantaoIdx + 1}/${plantaoPosts.length}`;
+        }
         breakingText.style.opacity = '0';
         setTimeout(() => {
           breakingText.innerHTML = `<a href="noticia.html?id=${encodeURIComponent(item.id)}">${escapeHtml(item.title)}</a>`;
           breakingText.style.opacity = '1';
         }, 150);
       }
+
+      if (plantaoPosts.length > 1 && breakingControls) {
+        breakingControls.style.display = 'inline-flex';
+      }
+
+      breakingPrev?.addEventListener('click', () => {
+        plantaoIdx = (plantaoIdx - 1 + plantaoPosts.length) % plantaoPosts.length;
+        renderPlantaoItem();
+      });
+
+      breakingNext?.addEventListener('click', () => {
+        plantaoIdx = (plantaoIdx + 1) % plantaoPosts.length;
+        renderPlantaoItem();
+      });
 
       breakingBar?.addEventListener('mouseenter', () => { plantaoPaused = true; });
       breakingBar?.addEventListener('mouseleave', () => { plantaoPaused = false; });
