@@ -121,6 +121,95 @@
 
     .logo span { color: #38BDF8; }
 
+    /* Botão de menu no celular (oculto no desktop) */
+    .mobile-menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-toggle:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Gaveta de opções ativada ao clicar no botão no celular */
+    .mobile-drawer {
+      display: none;
+      background-color: var(--navy-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 0 18px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-search {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .mobile-drawer-search::placeholder {
+      color: #94A3B8;
+    }
+
+    .mobile-drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mobile-drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-drawer-link.active {
+      background: #38BDF8;
+      border-color: #38BDF8;
+      color: var(--navy-dark);
+      font-weight: 700;
+    }
+
+    .mobile-drawer-admin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: #7DD3FC;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
     .nav-scroll-wrap {
       flex: 1;
       min-width: 0;
@@ -309,26 +398,6 @@
     }
 
     .search-box input::placeholder { color: #94A3B8; }
-
-    .mobile-search-strip {
-      display: none;
-      padding: 10px 0 2px;
-    }
-
-    .mobile-search-input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .mobile-search-input:focus {
-      border-color: var(--blue-primary);
-    }
 
     .breaking-bar {
       background: linear-gradient(90deg, var(--blue-primary) 0%, #1652CC 100%);
@@ -1673,9 +1742,12 @@
         padding: 10px 0 0;
         gap: 8px;
       }
-      .mobile-search-strip { display: block; }
 
-      /* Barra de categorias horizontal no celular (estilo antigo, sem dropdown gigante) */
+      .mobile-menu-toggle {
+        display: inline-flex;
+      }
+
+      /* Barra de categorias horizontal no celular + gaveta ao clicar no botão */
       .nav-scroll-wrap {
         order: 3;
         flex: 0 0 100%;
@@ -1778,6 +1850,8 @@
     <div class="container header-main">
       <a href="index.html" class="logo"><span>Mika</span> News</a>
 
+      <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Abrir ou fechar menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+
       <div class="nav-scroll-wrap">
         <nav id="main-nav" aria-label="Categorias">
           <ul>
@@ -1810,6 +1884,25 @@
         <a href="admin.html" class="admin-pill">+ Publicar</a>
       </div>
     </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <div class="container">
+        <input type="search" class="mobile-drawer-search" id="mobile-search-input" placeholder="Buscar notícias no Mika News...">
+        <div class="mobile-drawer-grid" id="mobile-drawer-grid">
+          <a href="#" class="mobile-drawer-link active" data-filter="todas">Últimas Notícias</a>
+          <a href="#" class="mobile-drawer-link" data-filter="Ao Vivo">Ao Vivo</a>
+          <a href="#" class="mobile-drawer-link" data-filter="Notícias">Notícias</a>
+          <a href="#" class="mobile-drawer-link" data-filter="Política">Política</a>
+          <a href="#" class="mobile-drawer-link" data-filter="Economia">Economia</a>
+          <a href="#" class="mobile-drawer-link" data-filter="Saúde">Saúde</a>
+          <a href="#" class="mobile-drawer-link" data-filter="Tecnologia">Tecnologia</a>
+          <a href="#" class="mobile-drawer-link" data-filter="Clima">Clima</a>
+          <a href="#" class="mobile-drawer-link" data-filter="Esportes">Esportes</a>
+          <a href="#" class="mobile-drawer-link" data-filter="Entretenimento">Entretenimento</a>
+        </div>
+        <a href="admin.html" class="mobile-drawer-admin">+ Painel Admin / Publicar</a>
+      </div>
+    </div>
   </header>
 
   <div class="breaking-bar" id="breaking-bar">
@@ -1822,10 +1915,6 @@
   </div>
 
   <main class="container">
-    <div class="mobile-search-strip">
-      <input type="search" class="mobile-search-input" id="mobile-search-input" placeholder="Buscar notícias no Mika News...">
-    </div>
-
     <div class="layout-grid" style="margin-top: 12px;">
 
       <div>
@@ -2001,6 +2090,29 @@
     const today = new Date().toLocaleDateString('pt-BR', options);
     dateEl.textContent = today.charAt(0).toUpperCase() + today.slice(1);
 
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+
+    function setMobileDrawerOpen(isOpen) {
+      if (!mobileDrawer || !mobileMenuToggle) return;
+      mobileDrawer.classList.toggle('open', isOpen);
+      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+      mobileMenuToggle.textContent = isOpen ? '✕' : '☰';
+    }
+
+    mobileMenuToggle?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = mobileDrawer?.classList.contains('open');
+      setMobileDrawerOpen(!isOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (mobileDrawer?.classList.contains('open') && !mobileDrawer.contains(e.target) && e.target !== mobileMenuToggle) {
+        setMobileDrawerOpen(false);
+      }
+    });
+
     const mainNav = document.getElementById('main-nav');
     const navScrollbarTrack = document.getElementById('nav-scrollbar-track');
     const navScrollbarThumb = document.getElementById('nav-scrollbar-thumb');
@@ -2131,6 +2243,7 @@
     }
 
     const navLinks = document.querySelectorAll('nav a[data-filter]');
+    const drawerLinks = document.querySelectorAll('#mobile-drawer-grid a[data-filter]');
     const feedSection = document.getElementById('feed-section');
     const feedTitle = document.getElementById('feed-title');
     const feedNote = document.getElementById('feed-note');
@@ -2635,6 +2748,10 @@
         l.classList.toggle('active', isMatch);
         if (isMatch) l.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
       });
+      drawerLinks.forEach(l => {
+        l.classList.toggle('active', l.getAttribute('data-filter') === activeFilter);
+      });
+      setMobileDrawerOpen(false);
       feedTitle.textContent = activeFilter === 'todas' ? 'Últimas Notícias' : activeFilter;
       syncLiveSectionVisibility();
       window.__syncClimaByCategory?.(activeFilter);
@@ -3163,6 +3280,14 @@
           e.preventDefault();
           const chosenFilter = link.getAttribute('data-filter');
           setActiveCategoryFilter(chosenFilter, chosenFilter === 'Ao Vivo');
+        });
+      });
+
+      drawerLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const chosenFilter = link.getAttribute('data-filter');
+          setActiveCategoryFilter(chosenFilter, true);
         });
       });
 
