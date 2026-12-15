@@ -62,6 +62,8 @@
       overflow-x: hidden;
     }
 
+    body.drawer-open { overflow: hidden; }
+
     a { text-decoration: none; color: inherit; }
 
     img { max-width: 100%; }
@@ -107,6 +109,34 @@
       gap: 14px;
     }
 
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mobile-menu-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .mobile-menu-btn:active { transform: scale(0.95); }
+
     .logo {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.55rem;
@@ -120,29 +150,6 @@
     }
 
     .logo span { color: #38BDF8; }
-
-    /* Botão hambúrguer no canto superior direito no celular */
-    .mobile-menu-toggle {
-      display: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      font-size: 1.2rem;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      margin-left: auto;
-    }
-
-    .mobile-menu-toggle:hover,
-    .mobile-menu-toggle.is-active {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: #38BDF8;
-    }
 
     .nav-scroll-wrap {
       flex: 1;
@@ -284,6 +291,235 @@
       100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
+    /* Gaveta / Menu Animado de Categorias no Mobile */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 25, 44, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 240;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .mobile-category-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(88vw, 370px);
+      background: linear-gradient(180deg, #0F2647 0%, #0B192C 100%);
+      color: #FFFFFF;
+      z-index: 250;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 12px 0 36px rgba(2, 6, 23, 0.48);
+      border-right: 1px solid rgba(56, 189, 248, 0.2);
+      transform: translateX(-100%);
+      opacity: 0.7;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      will-change: transform;
+    }
+
+    .mobile-category-drawer.open {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(11, 25, 44, 0.55);
+    }
+
+    .drawer-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .drawer-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #38BDF8;
+    }
+
+    .drawer-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .drawer-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .drawer-close-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .drawer-close-btn:active { transform: scale(0.94); }
+
+    .drawer-scroll-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer-hero-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .drawer-tile-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 12px;
+      border-radius: 12px;
+      background: var(--blue-primary);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(29, 99, 237, 0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: transform 0.28s ease, opacity 0.28s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .drawer-tile-btn.is-live-tile {
+      background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
+    }
+
+    .drawer-tile-btn.active {
+      outline: 2px solid #38BDF8;
+      outline-offset: 1px;
+    }
+
+    .drawer-tile-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .drawer-section-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94A3B8;
+      margin-bottom: 8px;
+    }
+
+    .drawer-cat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-cat-item {
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    }
+
+    .mobile-category-drawer.open .drawer-tile-btn,
+    .mobile-category-drawer.open .drawer-cat-item {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    .drawer-cat-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #F1F5F9;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+    }
+
+    .drawer-cat-link:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #FFFFFF;
+      transform: translateX(3px);
+    }
+
+    .drawer-cat-link.active {
+      background: #38BDF8;
+      border-color: #38BDF8;
+      color: var(--navy-dark);
+      font-weight: 800;
+    }
+
+    .drawer-cat-arrow {
+      font-size: 0.95rem;
+      opacity: 0.75;
+    }
+
+    .drawer-footer-actions {
+      padding: 14px 18px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(11, 25, 44, 0.65);
+      display: flex;
+      gap: 10px;
+    }
+
+    .drawer-admin-link {
+      flex: 1;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7DD3FC;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
@@ -333,6 +569,26 @@
 
     .search-box input::placeholder { color: #94A3B8; }
 
+    .mobile-search-strip {
+      display: none;
+      padding: 10px 0 2px;
+    }
+
+    .mobile-search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .mobile-search-input:focus {
+      border-color: var(--blue-primary);
+    }
+
     .breaking-bar {
       background: linear-gradient(90deg, var(--blue-primary) 0%, #1652CC 100%);
       color: #FFFFFF;
@@ -343,7 +599,7 @@
     .breaking-content {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 12px;
     }
 
@@ -377,41 +633,6 @@
     }
 
     .breaking-text a:hover { text-decoration: underline; }
-
-    .breaking-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .breaking-nav-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(11, 25, 44, 0.35);
-      color: #FFFFFF;
-      font-size: 0.9rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .breaking-nav-btn:hover {
-      background: rgba(11, 25, 44, 0.65);
-    }
-
-    .breaking-counter {
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(11, 25, 44, 0.45);
-      padding: 2px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
 
     main { padding: 28px 0 68px; }
 
@@ -1703,90 +1924,54 @@
     }
 
     @media (max-width: 768px) {
-      main { padding: 20px 0 56px; }
+      main { padding: 18px 0 52px; }
       .container { padding: 0 16px; }
       .header-main {
-        flex-wrap: wrap;
-        min-height: auto;
-        padding: 10px 0 0;
-        gap: 8px;
+        flex-wrap: nowrap;
+        min-height: 58px;
+        padding: 8px 0;
+        gap: 10px;
       }
 
-      .mobile-menu-toggle {
-        display: inline-flex;
+      .mobile-menu-btn { display: inline-flex; }
+      .logo { font-size: 1.38rem; }
+
+      /* Oculta a faixa horizontal longa no celular e usa o menu animado de categorias */
+      .nav-scroll-wrap,
+      .nav-scrollbar-track,
+      .search-box,
+      .admin-pill { display: none !important; }
+
+      .mobile-search-strip { display: block; }
+
+      .breaking-text { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+      /* Widget de clima na aba Clima: versão mais compacta e resumida no celular */
+      .clima-full-hub { gap: 10px; margin-bottom: 20px; }
+      .clima-full-header { padding: 11px 13px; gap: 8px; }
+      .clima-full-title { font-size: 0.96rem; }
+      .clima-full-subtitle { display: none; }
+      .clima-full-body { padding: 12px 13px; }
+      .clima-hero-overview {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding-bottom: 11px;
+        margin-bottom: 11px;
       }
-
-      /* Categorias sempre na barra horizontal rolável no celular */
-      .nav-scroll-wrap {
-        order: 3;
-        flex: 0 0 100%;
-        width: 100%;
-        padding-top: 2px;
-        padding-bottom: 6px;
+      .clima-current-temp-big { font-size: 1.75rem; }
+      .clima-condition-label { font-size: 0.82rem; margin-top: 2px; }
+      .clima-metrics-grid,
+      .clima-full-5day-grid { display: none; }
+      .clima-full-periods {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        margin-bottom: 8px;
       }
-
-      nav {
-        display: block;
-        width: 100%;
-        overflow-x: auto;
-        overflow-y: hidden;
-        padding: 2px 2px 4px;
-        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
-        mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
-      }
-
-      nav ul {
-        flex-direction: row;
-        align-items: center;
-        gap: 18px;
-        width: max-content;
-        padding-right: 24px;
-      }
-
-      nav a {
-        width: auto;
-        min-height: 36px;
-        padding: 6px 2px 8px;
-        border-radius: 0;
-        background: transparent;
-        border: none;
-        border-bottom: 2px solid transparent;
-        font-size: 0.92rem;
-        font-weight: 700;
-        color: #E2E8F0;
-      }
-
-      nav a:hover {
-        background: transparent;
-        border-color: transparent;
-        color: #FFFFFF;
-      }
-
-      nav a.active {
-        background: transparent;
-        border: none;
-        border-bottom: 2px solid #38BDF8;
-        color: #38BDF8;
-        font-weight: 700;
-      }
-
-      .live-pill-link {
-        background: transparent;
-        border: none;
-        color: #FCA5A5;
-      }
-
-      .live-pill-link.active {
-        background: transparent;
-        border: none;
-        border-bottom: 2px solid #F87171;
-        color: #FCA5A5;
-      }
-
-      .nav-scrollbar-track { display: none !important; }
-      .search-box, .admin-pill { display: none; }
-
-      .breaking-text { white-space: normal; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+      .clima-full-period-card { padding: 8px 5px; gap: 3px; border-radius: 9px; }
+      .clima-full-period-title { font-size: 0.74rem; }
+      .clima-full-period-detail { display: none; }
+      .clima-source-note { margin-top: 6px; font-size: 0.68rem; }
+      .clima-widget-footer { padding: 8px 13px; }
 
       .exclusive-card-link { grid-template-columns: 1fr; gap: 12px; }
       .exclusive-body h2 { font-size: 1.14rem; }
@@ -1801,8 +1986,6 @@
       .hero-overlay { padding: 18px; }
       .news-grid { grid-template-columns: 1fr; gap: 14px; }
       .footer-grid { grid-template-columns: 1fr; gap: 22px; }
-      .clima-full-periods { grid-template-columns: 1fr; }
-      .clima-full-5day-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -1817,9 +2000,16 @@
 
   <header>
     <div class="container header-main">
-      <a href="index.html" class="logo"><span>Mika</span> News</a>
-
-      <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Alternar categorias" aria-expanded="false">☰</button>
+      <div class="header-left">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menu de categorias" aria-expanded="false" aria-controls="mobile-category-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="index.html" class="logo"><span>Mika</span> News</a>
+      </div>
 
       <div class="nav-scroll-wrap">
         <nav id="main-nav" aria-label="Categorias">
@@ -1855,21 +2045,106 @@
     </div>
   </header>
 
+  <!-- Menu Animado de Categorias (Mobile) -->
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-category-drawer" id="mobile-category-drawer" aria-label="Menu de categorias" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <span class="drawer-kicker">Navegação</span>
+        <span class="drawer-heading"><span>Mika</span> News</span>
+      </div>
+      <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="Fechar menu">✕</button>
+    </div>
+
+    <div class="drawer-scroll-body">
+      <div class="drawer-hero-tiles">
+        <button type="button" class="drawer-tile-btn active" data-drawer-filter="todas" style="transition-delay: 40ms;">
+          <span>Últimas Notícias</span>
+          <span class="drawer-tile-sub">Capa do portal</span>
+        </button>
+        <button type="button" class="drawer-tile-btn is-live-tile" data-drawer-filter="Ao Vivo" style="transition-delay: 80ms;">
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <span class="live-dot is-on" id="drawer-live-dot"></span>
+            Ao Vivo
+          </span>
+          <span class="drawer-tile-sub">Transmissões</span>
+        </button>
+      </div>
+
+      <div>
+        <div class="drawer-section-label">Categorias</div>
+        <ul class="drawer-cat-list" id="drawer-cat-list">
+          <li class="drawer-cat-item" style="transition-delay: 110ms;">
+            <button type="button" class="drawer-cat-link" data-drawer-filter="Notícias">
+              <span>Notícias</span>
+              <span class="drawer-cat-arrow">›</span>
+            </button>
+          </li>
+          <li class="drawer-cat-item" style="transition-delay: 145ms;">
+            <button type="button" class="drawer-cat-link" data-drawer-filter="Política">
+              <span>Política</span>
+              <span class="drawer-cat-arrow">›</span>
+            </button>
+          </li>
+          <li class="drawer-cat-item" style="transition-delay: 180ms;">
+            <button type="button" class="drawer-cat-link" data-drawer-filter="Economia">
+              <span>Economia</span>
+              <span class="drawer-cat-arrow">›</span>
+            </button>
+          </li>
+          <li class="drawer-cat-item" style="transition-delay: 215ms;">
+            <button type="button" class="drawer-cat-link" data-drawer-filter="Saúde">
+              <span>Saúde</span>
+              <span class="drawer-cat-arrow">›</span>
+            </button>
+          </li>
+          <li class="drawer-cat-item" style="transition-delay: 250ms;">
+            <button type="button" class="drawer-cat-link" data-drawer-filter="Tecnologia">
+              <span>Tecnologia</span>
+              <span class="drawer-cat-arrow">›</span>
+            </button>
+          </li>
+          <li class="drawer-cat-item" style="transition-delay: 285ms;">
+            <button type="button" class="drawer-cat-link" data-drawer-filter="Clima">
+              <span>Clima</span>
+              <span class="drawer-cat-arrow">›</span>
+            </button>
+          </li>
+          <li class="drawer-cat-item" style="transition-delay: 320ms;">
+            <button type="button" class="drawer-cat-link" data-drawer-filter="Esportes">
+              <span>Esportes</span>
+              <span class="drawer-cat-arrow">›</span>
+            </button>
+          </li>
+          <li class="drawer-cat-item" style="transition-delay: 355ms;">
+            <button type="button" class="drawer-cat-link" data-drawer-filter="Entretenimento">
+              <span>Entretenimento</span>
+              <span class="drawer-cat-arrow">›</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="drawer-footer-actions">
+      <a href="admin.html" class="drawer-admin-link">+ Painel Admin</a>
+    </div>
+  </aside>
+
   <div class="breaking-bar" id="breaking-bar">
     <div class="container breaking-content">
       <div class="breaking-left">
         <span class="breaking-badge">Plantão</span>
         <p class="breaking-text" id="breaking-text">Aguardando novas publicações...</p>
       </div>
-      <div class="breaking-controls" id="breaking-controls" style="display: none;">
-        <button type="button" class="breaking-nav-btn" id="breaking-prev" aria-label="Plantão anterior">‹</button>
-        <span class="breaking-counter" id="breaking-counter">1/1</span>
-        <button type="button" class="breaking-nav-btn" id="breaking-next" aria-label="Próximo plantão">›</button>
-      </div>
     </div>
   </div>
 
   <main class="container">
+    <div class="mobile-search-strip">
+      <input type="search" class="mobile-search-input" id="mobile-search-input" placeholder="Buscar notícias no Mika News...">
+    </div>
+
     <div class="layout-grid" style="margin-top: 12px;">
 
       <div>
@@ -2045,24 +2320,9 @@
     const today = new Date().toLocaleDateString('pt-BR', options);
     dateEl.textContent = today.charAt(0).toUpperCase() + today.slice(1);
 
-    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
     const mainNav = document.getElementById('main-nav');
     const navScrollbarTrack = document.getElementById('nav-scrollbar-track');
     const navScrollbarThumb = document.getElementById('nav-scrollbar-thumb');
-
-    let mobileMenuCycleIndex = 0;
-    mobileMenuToggle?.addEventListener('click', () => {
-      if (!mainNav) return;
-      mobileMenuToggle.classList.toggle('is-active');
-      const items = Array.from(mainNav.querySelectorAll('a'));
-      if (items.length > 0) {
-        const target = items[mobileMenuCycleIndex % items.length];
-        target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        mobileMenuCycleIndex += 2;
-      }
-      const isExpanded = mobileMenuToggle.classList.contains('is-active');
-      mobileMenuToggle.setAttribute('aria-expanded', String(isExpanded));
-    });
 
     mainNav.addEventListener('wheel', (e) => {
       if (window.innerWidth > 768 && mainNav.scrollWidth > mainNav.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -2148,6 +2408,63 @@
       window.__syncNavScrollbar = syncThumb;
     })();
 
+    // Controle do menu animado de categorias no celular
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-category-drawer');
+    const mobileDrawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+    const drawerCloseBtn = document.getElementById('drawer-close-btn');
+    const drawerFilterButtons = document.querySelectorAll('[data-drawer-filter]');
+
+    function openMobileDrawer() {
+      if (!mobileDrawer || !mobileDrawerBackdrop) return;
+      mobileDrawer.classList.add('open');
+      mobileDrawerBackdrop.classList.add('open');
+      mobileDrawer.setAttribute('aria-hidden', 'false');
+      mobileDrawerBackdrop.setAttribute('aria-hidden', 'false');
+      mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('drawer-open');
+    }
+
+    function closeMobileDrawer() {
+      if (!mobileDrawer || !mobileDrawerBackdrop) return;
+      mobileDrawer.classList.remove('open');
+      mobileDrawerBackdrop.classList.remove('open');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+      mobileDrawerBackdrop.setAttribute('aria-hidden', 'true');
+      mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('drawer-open');
+    }
+
+    function syncDrawerActiveState(currentFilter) {
+      drawerFilterButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-drawer-filter') === currentFilter);
+      });
+    }
+
+    mobileMenuBtn?.addEventListener('click', openMobileDrawer);
+    drawerCloseBtn?.addEventListener('click', closeMobileDrawer);
+    mobileDrawerBackdrop?.addEventListener('click', closeMobileDrawer);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer?.classList.contains('open')) {
+        closeMobileDrawer();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && mobileDrawer?.classList.contains('open')) {
+        closeMobileDrawer();
+      }
+    });
+
+    drawerFilterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosenFilter = btn.getAttribute('data-drawer-filter') || 'todas';
+        closeMobileDrawer();
+        setActiveCategoryFilter(chosenFilter, true);
+      });
+    });
+
     const urlParams = new URLSearchParams(window.location.search);
     const initialCat = urlParams.get('categoria');
 
@@ -2194,6 +2511,7 @@
     const feedTitle = document.getElementById('feed-title');
     const feedNote = document.getElementById('feed-note');
     const searchInput = document.getElementById('search-input');
+    const mobileSearchInput = document.getElementById('mobile-search-input');
     const liveSection = document.getElementById('live-section');
     const categoriesStack = document.getElementById('categories-stack');
     const feedLoadMoreWrap = document.getElementById('feed-load-more-wrap');
@@ -2201,10 +2519,20 @@
     const feedCollapseBtn = document.getElementById('feed-collapse-btn');
 
     function getActiveSearchTerm() {
-      return (searchInput?.value || '').toLowerCase().trim();
+      return ((searchInput?.value || '') || (mobileSearchInput?.value || '')).toLowerCase().trim();
     }
 
     searchInput?.addEventListener('input', () => {
+      if (mobileSearchInput && mobileSearchInput.value !== searchInput.value) {
+        mobileSearchInput.value = searchInput.value;
+      }
+      if (typeof window.__renderMikaFeed === 'function') window.__renderMikaFeed();
+    });
+
+    mobileSearchInput?.addEventListener('input', () => {
+      if (searchInput && searchInput.value !== mobileSearchInput.value) {
+        searchInput.value = mobileSearchInput.value;
+      }
       if (typeof window.__renderMikaFeed === 'function') window.__renderMikaFeed();
     });
 
@@ -2503,11 +2831,11 @@
                 <button type="submit">Buscar</button>
               </form>
               <div class="clima-hero-overview">
-                <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-                  <div class="clima-period-icon" style="width:48px;height:40px;">${getIconSvg(forecast.currentCode, false)}</div>
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <div class="clima-period-icon" style="width:44px;height:36px;">${getIconSvg(forecast.currentCode, false)}</div>
                   <div>
                     <div class="clima-current-temp-big">${esc(forecast.currentTemp)}°C</div>
-                    <div class="clima-condition-label">${esc(getWeatherDesc(forecast.currentCode))} • ${esc(forecast.maxTemp)}° máx / ${esc(forecast.minTemp)}° mín</div>
+                    <div class="clima-condition-label">${esc(getWeatherDesc(forecast.currentCode))} • ${esc(forecast.maxTemp)}° / ${esc(forecast.minTemp)}° • Chuva ${esc(forecast.rainProb)}%</div>
                   </div>
                 </div>
                 <div class="clima-metrics-grid">
@@ -2683,6 +3011,7 @@
         l.classList.toggle('active', isMatch);
         if (isMatch) l.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
       });
+      syncDrawerActiveState(activeFilter);
       feedTitle.textContent = activeFilter === 'todas' ? 'Últimas Notícias' : activeFilter;
       syncLiveSectionVisibility();
       window.__syncClimaByCategory?.(activeFilter);
@@ -2697,6 +3026,8 @@
         }
       }
     }
+
+    syncDrawerActiveState(activeFilter);
 
     feedLoadMoreBtn?.addEventListener('click', () => {
       homeVisibleLimit += LATEST_HOME_LIMIT;
@@ -2827,10 +3158,6 @@
       const heroGrid = document.getElementById('hero-grid');
       const breakingBar = document.getElementById('breaking-bar');
       const breakingText = document.getElementById('breaking-text');
-      const breakingControls = document.getElementById('breaking-controls');
-      const breakingPrev = document.getElementById('breaking-prev');
-      const breakingNext = document.getElementById('breaking-next');
-      const breakingCounter = document.getElementById('breaking-counter');
       const mostReadList = document.getElementById('most-read-list');
 
       const exclusiveSection = document.getElementById('exclusive-section');
@@ -2855,6 +3182,7 @@
       const spotlightDots = document.getElementById('spotlight-dots');
 
       const navLiveDot = document.getElementById('nav-live-dot');
+      const drawerLiveDot = document.getElementById('drawer-live-dot');
       const liveSection = document.getElementById('live-section');
       const liveChannelHeading = document.getElementById('live-channel-heading');
       const liveTabs = document.getElementById('live-tabs');
@@ -3108,7 +3436,8 @@
       window.__activeLiveChannels = activeLives;
 
       if (activeLives.length > 0) {
-        navLiveDot.classList.add('is-on');
+        navLiveDot?.classList.add('is-on');
+        drawerLiveDot?.classList.add('is-on');
         liveSection.style.display = 'block';
 
         function selectLiveChannel(idx) {
@@ -3124,7 +3453,8 @@
         liveTabs.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => selectLiveChannel(Number(btn.getAttribute('data-live-idx')))));
         selectLiveChannel(0);
       } else {
-        navLiveDot.classList.remove('is-on');
+        navLiveDot?.classList.remove('is-on');
+        drawerLiveDot?.classList.remove('is-on');
         if (activeFilter === 'Ao Vivo') {
           liveSection.style.display = 'block';
           liveChannelHeading.textContent = 'Mika News & Mika TV';
@@ -3259,29 +3589,12 @@
 
       function renderPlantaoItem() {
         const item = plantaoPosts[plantaoIdx];
-        if (breakingCounter && plantaoPosts.length > 0) {
-          breakingCounter.textContent = `${plantaoIdx + 1}/${plantaoPosts.length}`;
-        }
         breakingText.style.opacity = '0';
         setTimeout(() => {
           breakingText.innerHTML = `<a href="noticia.html?id=${encodeURIComponent(item.id)}">${escapeHtml(item.title)}</a>`;
           breakingText.style.opacity = '1';
         }, 150);
       }
-
-      if (plantaoPosts.length > 1 && breakingControls) {
-        breakingControls.style.display = 'inline-flex';
-      }
-
-      breakingPrev?.addEventListener('click', () => {
-        plantaoIdx = (plantaoIdx - 1 + plantaoPosts.length) % plantaoPosts.length;
-        renderPlantaoItem();
-      });
-
-      breakingNext?.addEventListener('click', () => {
-        plantaoIdx = (plantaoIdx + 1) % plantaoPosts.length;
-        renderPlantaoItem();
-      });
 
       breakingBar?.addEventListener('mouseenter', () => { plantaoPaused = true; });
       breakingBar?.addEventListener('mouseleave', () => { plantaoPaused = false; });
