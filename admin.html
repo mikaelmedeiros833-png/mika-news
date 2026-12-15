@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mika News — Painel Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,10 +22,9 @@
       --text-muted: #475569;
       --border-color: #E2E8F0;
       --exclusive-red: #DC2626;
-      --exclusive-dark: #991B1B;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -40,7 +39,7 @@
     header {
       background-color: var(--navy);
       color: #FFFFFF;
-      padding: 12px 0;
+      padding: 13px 0;
       box-shadow: 0 4px 12px rgba(11, 25, 44, 0.16);
       position: sticky;
       top: 0;
@@ -83,7 +82,7 @@
       padding: 6px 10px;
       background: rgba(255, 255, 255, 0.08);
       border-radius: 8px;
-      max-width: 180px;
+      max-width: 190px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -98,7 +97,6 @@
       font-weight: 600;
       border: 1px solid rgba(255, 255, 255, 0.2);
       cursor: pointer;
-      min-height: 38px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -107,57 +105,7 @@
 
     .btn-back:hover { background-color: rgba(255, 255, 255, 0.22); }
 
-    /* Abas de navegação rápida no celular */
-    .mobile-tabs-bar {
-      display: none;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 62px;
-      z-index: 55;
-      padding: 8px 12px;
-      gap: 6px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .mobile-tab-btn {
-      flex: 1;
-      background: #F1F5F9;
-      color: var(--text-muted);
-      border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 8px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      white-space: nowrap;
-      transition: all 0.18s ease;
-    }
-
-    .mobile-tab-btn.active {
-      background: var(--navy);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(15, 38, 71, 0.2);
-    }
-
-    .mobile-tab-count {
-      background: rgba(255, 255, 255, 0.2);
-      color: inherit;
-      font-size: 0.7rem;
-      padding: 1px 6px;
-      border-radius: 999px;
-    }
-
-    .mobile-tab-btn:not(.active) .mobile-tab-count {
-      background: #E2E8F0;
-      color: var(--navy);
-    }
-
-    main { padding: 24px 0 70px; }
+    main { padding: 24px 0 64px; }
 
     .login-wrapper {
       max-width: 430px;
@@ -216,11 +164,9 @@
       margin-bottom: 16px;
     }
 
-    .editing-banner.visible {
-      display: flex;
-    }
+    .editing-banner.visible { display: flex; }
 
-    .form-group { margin-bottom: 18px; }
+    .form-group { margin-bottom: 16px; }
 
     label {
       display: block;
@@ -238,9 +184,7 @@
       margin-bottom: 6px;
     }
 
-    .label-row label {
-      margin-bottom: 0;
-    }
+    .label-row label { margin-bottom: 0; }
 
     .word-counter-pill {
       font-size: 0.74rem;
@@ -249,13 +193,14 @@
       background: #F1F5F9;
       padding: 2px 8px;
       border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .toggles-stack {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .checkbox-row {
@@ -272,13 +217,12 @@
       padding: 12px 14px;
       border-radius: 12px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .toggle-card input[type="checkbox"],
     .checkbox-row input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       flex-shrink: 0;
       cursor: pointer;
     }
@@ -287,17 +231,18 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
     }
 
     .toggle-card-title {
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       font-weight: 700;
       line-height: 1.3;
     }
 
     .toggle-card-desc {
       font-size: 0.76rem;
-      opacity: 0.85;
+      opacity: 0.88;
       line-height: 1.35;
     }
 
@@ -307,9 +252,7 @@
       color: #92400E;
     }
 
-    .featured-box input[type="checkbox"] {
-      accent-color: #D97706;
-    }
+    .featured-box input[type="checkbox"] { accent-color: #D97706; }
 
     .exclusive-box {
       background-color: #FEF2F2;
@@ -317,9 +260,7 @@
       color: #991B1B;
     }
 
-    .exclusive-box input[type="checkbox"] {
-      accent-color: #DC2626;
-    }
+    .exclusive-box input[type="checkbox"] { accent-color: #DC2626; }
 
     .checkbox-row label {
       margin-bottom: 0;
@@ -338,46 +279,40 @@
       border-radius: 12px;
       background: #FFFFFF;
       overflow: hidden;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .editor-shell:focus-within {
       border-color: var(--blue-primary);
-      box-shadow: 0 0 0 3px rgba(29, 99, 237, 0.12);
+      box-shadow: 0 0 0 3px rgba(29, 99, 237, 0.10);
     }
 
     .editor-toolbar {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
       padding: 8px 10px;
       background-color: #F8FAFC;
       border-bottom: 1px solid #E2E8F0;
-      overflow-x: auto;
-      scrollbar-width: none;
     }
-
-    .editor-toolbar::-webkit-scrollbar { display: none; }
 
     .btn-tool {
       background-color: #FFFFFF;
       color: var(--navy);
       border: 1px solid #CBD5E1;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      min-height: 36px;
       white-space: nowrap;
-      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn-tool:hover, .btn-tool:active {
+    .btn-tool:hover {
       background-color: #EFF6FF;
       border-color: var(--blue-primary);
       color: var(--blue-primary);
@@ -393,16 +328,13 @@
     .editor-shell textarea {
       border: none;
       border-radius: 0;
-      min-height: 220px;
-      padding: 14px;
+      min-height: 210px;
+      padding: 13px;
       line-height: 1.65;
     }
 
-    .editor-shell textarea:focus {
-      box-shadow: none;
-    }
+    .editor-shell textarea:focus { box-shadow: none; }
 
-    /* Modo foco em tela cheia no celular/desktop para escrever textos longos */
     .editor-shell.is-fullscreen {
       position: fixed;
       inset: 0;
@@ -415,15 +347,14 @@
     }
 
     .editor-shell.is-fullscreen .editor-toolbar {
-      padding: 12px;
-      padding-top: max(12px, env(safe-area-inset-top));
+      padding: 10px 12px;
       background: var(--navy);
       border-bottom: none;
     }
 
     .editor-shell.is-fullscreen .btn-tool {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.24);
       color: #FFFFFF;
     }
 
@@ -443,14 +374,13 @@
 
     input, select, textarea {
       width: 100%;
-      padding: 12px 13px;
+      padding: 11px 12px;
       border: 1px solid #CBD5E1;
       border-radius: 10px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-main);
       background-color: #FFFFFF;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -459,63 +389,8 @@
       box-shadow: 0 0 0 3px rgba(29, 99, 237, 0.10);
     }
 
-    textarea { min-height: 180px; resize: vertical; }
-    textarea.short-area { min-height: 88px; }
-
-    /* Área de upload convidativa */
-    .file-drop-zone {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1.5px dashed #93C5FD;
-      border-radius: 11px;
-      background-color: #F8FAFC;
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .file-drop-zone:hover {
-      background-color: #EFF6FF;
-      border-color: var(--blue-primary);
-    }
-
-    .file-drop-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: #DBEAFE;
-      color: var(--blue-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      flex-shrink: 0;
-    }
-
-    .file-drop-text {
-      display: flex;
-      flex-direction: column;
-      font-size: 0.84rem;
-    }
-
-    .file-drop-text strong {
-      color: var(--navy);
-      font-weight: 700;
-    }
-
-    .file-drop-text span {
-      color: var(--text-muted);
-      font-size: 0.76rem;
-    }
-
-    .sr-file-input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
+    textarea { min-height: 170px; resize: vertical; }
+    textarea.short-area { min-height: 84px; }
 
     .preview-box {
       display: flex;
@@ -544,13 +419,13 @@
       position: absolute;
       top: 4px;
       right: 4px;
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 999px;
       border: none;
-      background-color: rgba(220, 38, 38, 0.94);
+      background-color: rgba(220, 38, 38, 0.92);
       color: #FFFFFF;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       line-height: 1;
       cursor: pointer;
@@ -565,12 +440,11 @@
       background-color: #FEF2F2;
       color: #DC2626;
       border: 1px solid #FECACA;
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      min-height: 36px;
     }
 
     .btn-clear-cover:hover { background-color: #FEE2E2; }
@@ -588,30 +462,26 @@
       background-color: var(--blue-primary);
       color: #FFFFFF;
       border: none;
-      padding: 14px 18px;
-      border-radius: 11px;
-      font-size: 0.96rem;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
-      min-height: 48px;
-      box-shadow: 0 4px 12px rgba(29, 99, 237, 0.22);
-      transition: background-color 0.2s, transform 0.15s ease;
+      transition: background-color 0.2s;
     }
 
     .btn-submit:hover { background-color: var(--blue-hover); }
-    .btn-submit:active { transform: scale(0.99); }
     .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-cancel {
       background-color: #F1F5F9;
       color: var(--text-main);
       border: 1px solid #CBD5E1;
-      padding: 13px 16px;
-      border-radius: 11px;
-      font-size: 0.9rem;
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      min-height: 48px;
     }
 
     .error-text {
@@ -628,7 +498,7 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .carousel-counter-badge {
@@ -645,7 +515,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 270px;
+      max-height: 260px;
       overflow-y: auto;
       padding-right: 4px;
       margin-bottom: 14px;
@@ -655,13 +525,12 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border: 1px solid var(--border-color);
       border-radius: 10px;
       background-color: #FAFBFD;
       cursor: pointer;
       margin-bottom: 0;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .carousel-option.selected {
@@ -670,8 +539,8 @@
     }
 
     .carousel-option input[type="checkbox"] {
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       margin-top: 1px;
       flex-shrink: 0;
       cursor: pointer;
@@ -688,7 +557,7 @@
     }
 
     .carousel-option-title {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-main);
       line-height: 1.35;
@@ -702,12 +571,10 @@
       word-break: break-word;
     }
 
-    .posts-filter-bar {
-      margin-bottom: 12px;
-    }
+    .posts-filter-bar { margin-bottom: 12px; }
 
     .posts-filter-bar input {
-      padding: 10px 12px;
+      padding: 9px 12px;
       font-size: 0.88rem;
       background-color: #F8FAFC;
     }
@@ -722,7 +589,7 @@
     .post-item {
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px 14px;
       background-color: #FAFBFD;
     }
 
@@ -797,13 +664,12 @@
     }
 
     .btn-sm {
-      padding: 8px 11px;
+      padding: 7px 11px;
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 700;
       border: none;
       cursor: pointer;
-      min-height: 36px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -827,54 +693,15 @@
       .admin-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 720px) {
-      .mobile-tabs-bar.is-authenticated {
-        display: flex;
-      }
-
-      .container { padding: 0 12px; }
-      main { padding: 14px 0 84px; }
+    @media (max-width: 600px) {
+      main { padding: 16px 0 48px; }
+      .container { padding: 0 14px; }
       .card { padding: 16px 14px; border-radius: 14px; }
       .logo { font-size: 1.18rem; }
       .user-badge { display: none !important; }
-      .btn-back { padding: 7px 11px; font-size: 0.8rem; min-height: 36px; }
-
-      input, select, textarea { font-size: 16px; }
-
-      .editor-shell textarea { min-height: 240px; }
-
-      .admin-grid[data-mobile-tab="editor"] .right-column {
-        display: none;
-      }
-
-      .admin-grid[data-mobile-tab="posts"] #editor-card,
-      .admin-grid[data-mobile-tab="posts"] #carousel-card,
-      .admin-grid[data-mobile-tab="posts"] #live-card {
-        display: none;
-      }
-
-      .admin-grid[data-mobile-tab="tools"] #editor-card,
-      .admin-grid[data-mobile-tab="tools"] #posts-card {
-        display: none;
-      }
-
+      .btn-back { padding: 7px 10px; font-size: 0.78rem; }
       .form-actions { flex-direction: column; }
       .btn-submit, .btn-cancel { width: 100%; }
-
-      .post-actions {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-      }
-
-      .btn-sm {
-        width: 100%;
-        min-height: 40px;
-      }
-
-      .btn-delete {
-        grid-column: 1 / -1;
-      }
     }
   </style>
 </head>
@@ -890,12 +717,6 @@
       </div>
     </div>
   </header>
-
-  <nav class="mobile-tabs-bar" id="mobile-tabs-bar" aria-label="Navegação rápida do painel">
-    <button type="button" class="mobile-tab-btn active" data-tab="editor">✍️ Escrever</button>
-    <button type="button" class="mobile-tab-btn" data-tab="posts">📰 Publicadas <span class="mobile-tab-count" id="mobile-posts-count">0</span></button>
-    <button type="button" class="mobile-tab-btn" data-tab="tools">⚙️ Live & Carrossel</button>
-  </nav>
 
   <main class="container">
     <section class="card login-wrapper" id="login-section">
@@ -918,7 +739,7 @@
       </form>
     </section>
 
-    <div class="admin-grid" id="admin-panel" data-mobile-tab="editor" style="display: none;">
+    <div class="admin-grid" id="admin-panel" style="display: none;">
       <section class="card" id="editor-card">
         <div class="editing-banner" id="editing-banner">
           <span>✏️ Editando matéria existente</span>
@@ -975,15 +796,8 @@
           </div>
 
           <div class="form-group">
-            <label for="cover-file">Foto de Capa</label>
-            <label class="file-drop-zone" for="cover-file">
-              <span class="file-drop-icon">📷</span>
-              <div class="file-drop-text">
-                <strong>Escolher foto da galeria ou câmera</strong>
-                <span>Toque para selecionar a imagem principal</span>
-              </div>
-            </label>
-            <input type="file" id="cover-file" class="sr-file-input" accept="image/*">
+            <label for="cover-file">Foto de Capa (do seu dispositivo)</label>
+            <input type="file" id="cover-file" accept="image/*">
             <span class="hint">Ou cole uma URL de imagem abaixo (obrigatório ter foto de capa):</span>
             <input type="url" id="image" placeholder="https://..." style="margin-top: 8px;">
             <input type="text" id="image_caption" placeholder="Legenda / crédito da foto (ex: Chuva no centro | Foto: Redação)" style="margin-top: 8px;">
@@ -991,15 +805,9 @@
           </div>
 
           <div class="form-group">
-            <label for="extra-files">Fotos Extras da Matéria (opcional)</label>
-            <label class="file-drop-zone" for="extra-files">
-              <span class="file-drop-icon">🖼️</span>
-              <div class="file-drop-text">
-                <strong>Adicionar várias fotos extras</strong>
-                <span>Você pode remover qualquer uma no × antes de publicar</span>
-              </div>
-            </label>
-            <input type="file" id="extra-files" class="sr-file-input" accept="image/*" multiple>
+            <label for="extra-files">Fotos Extras da Matéria (opcional — várias fotos)</label>
+            <input type="file" id="extra-files" accept="image/*" multiple>
+            <span class="hint">Selecione quantas fotos quiser do seu dispositivo e remova qualquer uma no × antes de publicar.</span>
             <div class="preview-box" id="extra-preview"></div>
           </div>
 
@@ -1025,7 +833,7 @@
               </div>
               <textarea id="content" placeholder="Escreva o conteúdo completo aqui. Separe os parágrafos com uma linha em branco..." required></textarea>
             </div>
-            <span class="hint">Dica no celular: toque em <strong>⛶ Tela cheia</strong> para escrever com mais espaço e conforto.</span>
+            <span class="hint">Use os botões acima para negrito, itálico, listas, falas ou subtítulos — ou toque em <strong>⛶ Tela cheia</strong> para escrever.</span>
           </div>
 
           <div class="form-actions">
@@ -1108,8 +916,6 @@
 
     const loginSection = document.getElementById('login-section');
     const adminPanel = document.getElementById('admin-panel');
-    const mobileTabsBar = document.getElementById('mobile-tabs-bar');
-    const mobilePostsCount = document.getElementById('mobile-posts-count');
     const loginForm = document.getElementById('login-form');
     const loginBtn = document.getElementById('login-btn');
     const loginError = document.getElementById('login-error');
@@ -1171,20 +977,6 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
 
-    function switchMobileTab(tabName) {
-      adminPanel.setAttribute('data-mobile-tab', tabName);
-      mobileTabsBar.querySelectorAll('.mobile-tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
-      });
-    }
-
-    mobileTabsBar.querySelectorAll('.mobile-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        switchMobileTab(btn.getAttribute('data-tab'));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-
     function updateWordCounter() {
       const text = contentTextarea.value.trim();
       const words = text ? text.split(/\s+/).length : 0;
@@ -1214,9 +1006,7 @@
 
     function revokeDraftUrl(draft) {
       if (draft && draft.file && typeof draft.previewUrl === 'string' && draft.previewUrl.startsWith('blob:')) {
-        try {
-          URL.revokeObjectURL(draft.previewUrl);
-        } catch (e) {}
+        try { URL.revokeObjectURL(draft.previewUrl); } catch (e) {}
       }
     }
 
@@ -1259,9 +1049,7 @@
               carouselStatusMsg.textContent = 'Você pode escolher no máximo 5 notícias para o carrossel.';
               return;
             }
-            if (!selectedCarouselIds.includes(val)) {
-              selectedCarouselIds.push(val);
-            }
+            if (!selectedCarouselIds.includes(val)) selectedCarouselIds.push(val);
           } else {
             selectedCarouselIds = selectedCarouselIds.filter(id => id !== val);
           }
@@ -1305,16 +1093,11 @@
       carouselStatusMsg.textContent = '';
 
       const idsToSave = selectedCarouselIds.slice(0, 5);
-      try {
-        localStorage.setItem(CAROUSEL_STORAGE_KEY, JSON.stringify(idsToSave));
-      } catch (e) {}
+      try { localStorage.setItem(CAROUSEL_STORAGE_KEY, JSON.stringify(idsToSave)); } catch (e) {}
 
       const { error } = await db
         .from('config_carrossel')
-        .upsert({
-          id: 'home',
-          post_ids: idsToSave
-        }, { onConflict: 'id' });
+        .upsert({ id: 'home', post_ids: idsToSave }, { onConflict: 'id' });
 
       carouselStatusMsg.style.color = '#059669';
       carouselStatusMsg.textContent = error
@@ -1369,32 +1152,17 @@
       updateWordCounter();
     }
 
-    insertBoldBtn.addEventListener('click', () => {
-      insertIntoTextarea('**', '**', 'texto em negrito');
-    });
-
-    insertItalicBtn.addEventListener('click', () => {
-      insertIntoTextarea('*', '*', 'texto em itálico');
-    });
-
+    insertBoldBtn.addEventListener('click', () => insertIntoTextarea('**', '**', 'texto em negrito'));
+    insertItalicBtn.addEventListener('click', () => insertIntoTextarea('*', '*', 'texto em itálico'));
     insertListBtn.addEventListener('click', insertBulletListIntoTextarea);
-
-    insertQuoteBtn.addEventListener('click', () => {
-      insertIntoTextarea('\n\n[fala]\n', '\n[/fala]\n\n', 'Digite aqui a fala completa da pessoa...');
-    });
-
-    insertSubtitleBtn.addEventListener('click', () => {
-      insertIntoTextarea('\n\n## ', '\n\n', 'Subtítulo da seção');
-    });
+    insertQuoteBtn.addEventListener('click', () => insertIntoTextarea('\n\n[fala]\n', '\n[/fala]\n\n', 'Digite aqui a fala completa da pessoa...'));
+    insertSubtitleBtn.addEventListener('click', () => insertIntoTextarea('\n\n## ', '\n\n', 'Subtítulo da seção'));
 
     function extractCaptionAndBody(rawContent) {
       const text = String(rawContent || '');
       const match = text.match(/^\[legenda:\s*([^\]]+)\]\s*\n\n?/i);
       if (match) {
-        return {
-          caption: match[1].trim(),
-          body: text.slice(match[0].length)
-        };
+        return { caption: match[1].trim(), body: text.slice(match[0].length) };
       }
       return { caption: '', body: text };
     }
@@ -1402,10 +1170,7 @@
     function composeContentWithCaption(captionText, bodyText) {
       const cleanCaption = String(captionText || '').replace(/\]/g, '').trim();
       const cleanBody = String(bodyText || '').trim();
-      if (cleanCaption) {
-        return `[legenda: ${cleanCaption}]\n\n${cleanBody}`;
-      }
-      return cleanBody;
+      return cleanCaption ? `[legenda: ${cleanCaption}]\n\n${cleanBody}` : cleanBody;
     }
 
     function renderCoverPreview() {
@@ -1462,11 +1227,7 @@
       const file = coverFileInput.files?.[0];
       if (file) {
         revokeDraftUrl(coverDraft);
-        coverDraft = {
-          previewUrl: URL.createObjectURL(file),
-          file,
-          url: ''
-        };
+        coverDraft = { previewUrl: URL.createObjectURL(file), file, url: '' };
         imageUrlInput.value = '';
         renderCoverPreview();
       }
@@ -1477,11 +1238,7 @@
       if (val) {
         coverFileInput.value = '';
         revokeDraftUrl(coverDraft);
-        coverDraft = {
-          previewUrl: val,
-          file: null,
-          url: val
-        };
+        coverDraft = { previewUrl: val, file: null, url: val };
       } else if (coverDraft && !coverDraft.file) {
         coverDraft = null;
       }
@@ -1491,7 +1248,6 @@
     extraFilesInput.addEventListener('change', () => {
       const files = Array.from(extraFilesInput.files || []);
       if (!files.length) return;
-
       files.forEach((file, idx) => {
         extraDrafts.push({
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${idx}`,
@@ -1500,7 +1256,6 @@
           url: ''
         });
       });
-
       extraFilesInput.value = '';
       renderExtraPreview();
     });
@@ -1519,17 +1274,13 @@
 
     async function clearOtherFeaturedPosts(exceptId) {
       let query = db.from('noticias').update({ is_featured: false }).eq('is_featured', true);
-      if (exceptId) {
-        query = query.neq('id', exceptId);
-      }
+      if (exceptId) query = query.neq('id', exceptId);
       await query;
     }
 
     async function clearOtherExclusivePosts(exceptId) {
       let query = db.from('noticias').update({ is_exclusive: false }).eq('is_exclusive', true);
-      if (exceptId) {
-        query = query.neq('id', exceptId);
-      }
+      if (exceptId) query = query.neq('id', exceptId);
       await query;
     }
 
@@ -1627,7 +1378,6 @@
       if (user) {
         loginSection.style.display = 'none';
         adminPanel.style.display = 'grid';
-        mobileTabsBar.classList.add('is-authenticated');
         userBadge.style.display = 'inline-block';
         userBadge.textContent = user.email || 'Autorizado';
         logoutBtn.style.display = 'inline-block';
@@ -1636,7 +1386,6 @@
       } else {
         loginSection.style.display = 'block';
         adminPanel.style.display = 'none';
-        mobileTabsBar.classList.remove('is-authenticated');
         userBadge.style.display = 'none';
         userBadge.textContent = '';
         logoutBtn.style.display = 'none';
@@ -1683,9 +1432,6 @@
         return [];
       }
       cachedPosts = data || [];
-      if (mobilePostsCount) {
-        mobilePostsCount.textContent = String(cachedPosts.length);
-      }
       if (!carouselLoadedOnce) {
         await loadCarouselSelection();
       } else {
@@ -1699,24 +1445,15 @@
       if (!post) return;
 
       const newState = !Boolean(post.is_exclusive);
-      if (newState) {
-        await clearOtherExclusivePosts(id);
-      }
+      if (newState) await clearOtherExclusivePosts(id);
 
-      const { error } = await db
-        .from('noticias')
-        .update({ is_exclusive: newState })
-        .eq('id', id);
-
+      const { error } = await db.from('noticias').update({ is_exclusive: newState }).eq('id', id);
       if (error) {
         alert('Erro ao atualizar exclusivo: ' + error.message);
         return;
       }
 
-      if (String(editingIdInput.value) === String(id)) {
-        isExclusiveInput.checked = newState;
-      }
-
+      if (String(editingIdInput.value) === String(id)) isExclusiveInput.checked = newState;
       renderPosts();
     };
 
@@ -1725,24 +1462,15 @@
       if (!post) return;
 
       const newState = !Boolean(post.is_featured);
-      if (newState) {
-        await clearOtherFeaturedPosts(id);
-      }
+      if (newState) await clearOtherFeaturedPosts(id);
 
-      const { error } = await db
-        .from('noticias')
-        .update({ is_featured: newState })
-        .eq('id', id);
-
+      const { error } = await db.from('noticias').update({ is_featured: newState }).eq('id', id);
       if (error) {
         alert('Erro ao atualizar destaque: ' + error.message);
         return;
       }
 
-      if (String(editingIdInput.value) === String(id)) {
-        isFeaturedInput.checked = newState;
-      }
-
+      if (String(editingIdInput.value) === String(id)) isFeaturedInput.checked = newState;
       renderPosts();
     };
 
@@ -1769,9 +1497,7 @@
       coverFileInput.value = '';
       extraFilesInput.value = '';
 
-      coverDraft = post.image
-        ? { previewUrl: post.image, file: null, url: post.image }
-        : null;
+      coverDraft = post.image ? { previewUrl: post.image, file: null, url: post.image } : null;
 
       const existingExtras = Array.isArray(post.extra_images) ? post.extra_images.filter(Boolean) : [];
       extraDrafts = existingExtras.map((url, idx) => ({
@@ -1791,7 +1517,6 @@
       submitBtn.textContent = 'Salvar Atualizações da Notícia';
       cancelEditBtn.style.display = 'inline-block';
 
-      switchMobileTab('editor');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -1807,7 +1532,6 @@
         const isFeat = Boolean(post.is_featured);
         const isExcl = Boolean(post.is_exclusive);
         const tags = extrasCount > 0 ? `+${extrasCount} foto(s)` : '';
-
         const cardStateClass = isExcl ? 'is-exclusive-item' : (isFeat ? 'is-featured-item' : '');
 
         return `
@@ -1870,9 +1594,7 @@
         alert('Erro ao excluir: ' + error.message);
         return;
       }
-      if (String(editingIdInput.value) === String(id)) {
-        resetFormMode();
-      }
+      if (String(editingIdInput.value) === String(id)) resetFormMode();
       renderPosts();
     };
 
@@ -1909,14 +1631,10 @@
         }
 
         const makeExclusive = Boolean(isExclusiveInput.checked);
-        if (makeExclusive) {
-          await clearOtherExclusivePosts(isEditing ? editingIdInput.value : null);
-        }
+        if (makeExclusive) await clearOtherExclusivePosts(isEditing ? editingIdInput.value : null);
 
         const makeFeatured = Boolean(isFeaturedInput.checked);
-        if (makeFeatured) {
-          await clearOtherFeaturedPosts(isEditing ? editingIdInput.value : null);
-        }
+        if (makeFeatured) await clearOtherFeaturedPosts(isEditing ? editingIdInput.value : null);
 
         const finalContent = composeContentWithCaption(
           imageCaptionInput.value,
@@ -1938,21 +1656,14 @@
 
         let dbError = null;
         if (isEditing) {
-          const { error } = await db
-            .from('noticias')
-            .update(payload)
-            .eq('id', editingIdInput.value);
+          const { error } = await db.from('noticias').update(payload).eq('id', editingIdInput.value);
           dbError = error;
         } else {
-          const { error } = await db
-            .from('noticias')
-            .insert([payload]);
+          const { error } = await db.from('noticias').insert([payload]);
           dbError = error;
         }
 
-        if (dbError) {
-          throw new Error(dbError.message);
-        }
+        if (dbError) throw new Error(dbError.message);
 
         if (editorShell.classList.contains('is-fullscreen')) {
           editorShell.classList.remove('is-fullscreen');
