@@ -4,148 +4,289 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Notícia — Mika News</title>
-  <meta name="description" content="Leia a matéria completa no portal Mika News.">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Mika News">
-  <meta property="og:title" content="Notícia — Mika News">
-  <meta property="og:description" content="Leia a matéria completa no portal Mika News.">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:image" content="[https://mikanews.netlify.app/mikanews.png](https://mikanews.netlify.app/mikanews.png)">
-  <meta property="og:image:secure_url" content="[https://mikanews.netlify.app/mikanews.png](https://mikanews.netlify.app/mikanews.png)">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Notícia — Mika News">
-  <meta name="twitter:description" content="Leia a matéria completa no portal Mika News.">
-  <meta name="twitter:image" content="[https://mikanews.netlify.app/mikanews.png](https://mikanews.netlify.app/mikanews.png)">
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap)" rel="stylesheet">
-  <script async src="[https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7012849514369843](https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7012849514369843)"
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7012849514369843"
        crossorigin="anonymous"></script>
   <style>
     :root {
       --navy-dark: #0B192C;
       --navy: #0F2647;
       --blue-primary: #1D63ED;
-      --blue-hover: #154EC2;
       --blue-light: #EFF6FF;
       --bg-page: #F1F5F9;
       --bg-card: #FFFFFF;
       --text-main: #0F172A;
       --text-muted: #475569;
-      --border-color: #CBD5E1;
+      --border-color: #E2E8F0;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background-color: var(--bg-page); color: var(--text-main); line-height: 1.65; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
     a { text-decoration: none; color: inherit; }
 
-    header { background-color: var(--navy); color: #FFFFFF; padding: 14px 0; position: sticky; top: 0; z-index: 100; }
-    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
-    .header-content { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .logo { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.45rem; font-weight: 800; }
+    header {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      padding: 14px 0;
+      box-shadow: 0 4px 12px rgba(11, 25, 44, 0.16);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
     .logo span { color: #38BDF8; }
-    .back-link { background: rgba(255,255,255,0.12); color: #FFFFFF; padding: 7px 13px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; }
-    .back-link:hover { background: rgba(255,255,255,0.22); }
 
-    main { padding: 28px 0 60px; }
+    .btn-back {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-    .article-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 28px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); }
+    .btn-back:hover { background-color: rgba(255, 255, 255, 0.24); }
 
-    .article-topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    main { padding: 28px 0 64px; }
 
-    .breadcrumb { font-size: 0.78rem; color: var(--text-muted); }
-    .breadcrumb a:hover { color: var(--blue-primary); text-decoration: underline; }
+    .article-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
 
-    .article-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .article-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
 
-    .category-pill { display: inline-block; background: var(--blue-light); color: var(--blue-primary); font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .category-badge {
+      display: inline-block;
+      background-color: var(--blue-light);
+      color: var(--blue-primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
 
-    .exclusive-pill { display: inline-block; background: #DC2626; color: #FFFFFF; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+    .exclusive-badge {
+      display: inline-block;
+      background-color: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
 
-    .article-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; line-height: 1.22; color: var(--navy-dark); margin-bottom: 12px; }
-    .article-summary { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 14px; }
-    .article-meta { font-size: 0.84rem; color: var(--text-muted); padding-bottom: 14px; border-bottom: 1px solid var(--border-color); margin-bottom: 16px; }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.95rem;
+      line-height: 1.22;
+      color: var(--navy-dark);
+      margin-bottom: 12px;
+    }
 
-    .share-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
-    .share-label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-right: 2px; }
-    .share-btn { border: 1px solid var(--border-color); background: #FFFFFF; color: var(--text-main); padding: 6px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
-    .share-btn:hover { background: #F8FAFC; border-color: #94A3B8; }
-    .share-btn.whatsapp { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
-    .share-btn.facebook { background: #EFF6FF; border-color: #BFDBFE; color: #1E40AF; }
+    .meta-line {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
 
-    .article-figure { margin-bottom: 24px; }
-    .article-cover { width: 100%; max-height: 460px; object-fit: cover; border-radius: 12px; display: block; }
-    .photo-caption { font-size: 0.8rem; color: var(--text-muted); margin-top: 7px; font-style: italic; }
+    .lead-summary {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #1E293B;
+      background-color: #F8FAFC;
+      border-left: 4px solid var(--blue-primary);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 22px;
+    }
 
-    .article-body { font-size: 1.04rem; color: var(--text-main); }
+    .cover-wrap { margin-bottom: 24px; }
+
+    .cover-img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background-color: #E2E8F0;
+    }
+
+    .img-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .article-body {
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+
     .article-body p { margin-bottom: 16px; }
 
-    .extra-photos-section { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border-color); }
-    .extra-photos-section h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 14px; }
-    .extra-photos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .extra-photo-card { border: 1px solid var(--border-color); border-radius: 10px; padding: 10px; background: #F8FAFC; }
-    .extra-photo-card img { width: 100%; height: 210px; object-fit: cover; border-radius: 8px; display: block; }
-    .extra-photo-card .photo-caption { margin-top: 8px; font-style: normal; }
+    .article-body h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin: 24px 0 10px;
+    }
 
-    .related-section { margin-top: 28px; }
-    .related-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 20px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
-    .related-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 14px; }
-    .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .related-item { border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column; }
-    .related-item img { width: 100%; height: 110px; object-fit: cover; display: block; }
-    .related-item-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .related-item-cat { font-size: 0.68rem; font-weight: 700; color: var(--blue-primary); text-transform: uppercase; }
-    .related-item-heading { font-size: 0.86rem; font-weight: 700; line-height: 1.32; color: var(--text-main); }
+    .article-body ul {
+      margin: 0 0 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
 
-    .not-found { text-align: center; padding: 40px 20px; }
-    .not-found h2 { font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 10px; color: var(--navy); }
-    .btn-home { display: inline-block; margin-top: 14px; background: var(--blue-primary); color: #FFFFFF; padding: 10px 18px; border-radius: 8px; font-weight: 700; }
+    .quote-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid var(--navy);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      color: #1E293B;
+      margin: 18px 0;
+    }
 
-    footer { background-color: var(--navy-dark); color: #94A3B8; padding: 28px 0; margin-top: 40px; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.82rem; }
-    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
-    .footer-links a { cursor: pointer; }
+    .extra-gallery {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .extra-gallery h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .extra-grid img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 10px;
+      background-color: #E2E8F0;
+    }
+
+    .status-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .status-box a {
+      display: inline-block;
+      margin-top: 14px;
+      background-color: var(--blue-primary);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      background-color: var(--navy-dark);
+      color: #94A3B8;
+      padding: 32px 0;
+      margin-top: 24px;
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
     .footer-links a:hover { color: #38BDF8; }
 
-    .info-modal-backdrop { position: fixed; inset: 0; background: rgba(11, 25, 44, 0.65); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 300; }
-    .info-modal-backdrop.open { display: flex; }
-    .info-modal-card { background: #FFFFFF; color: var(--text-main); max-width: 500px; width: 100%; border-radius: 14px; padding: 22px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); }
-    .info-modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .info-modal-top h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.1rem; color: var(--navy); }
-    .info-modal-close { background: #F1F5F9; border: none; width: 32px; height: 32px; border-radius: 8px; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
-    .info-modal-body { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
-
-    @media (max-width: 768px) {
-      .article-card { padding: 18px; }
-      .article-title { font-size: 1.5rem; }
-      .extra-photos-grid { grid-template-columns: 1fr; }
-      .related-grid { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .article-card { padding: 18px 15px; border-radius: 14px; }
+      h1 { font-size: 1.45rem; }
+      .extra-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="container header-content">
+    <div class="container header-flex">
       <a href="index.html" class="logo"><span>Mika</span> News</a>
-      <a href="index.html" class="back-link">← Voltar para a Home</a>
+      <a href="index.html" class="btn-back">← Voltar para a Home</a>
     </div>
   </header>
 
   <main class="container">
-    <article class="article-card" id="article-container">
-      <p>Carregando notícia...</p>
-    </article>
-
-    <section class="related-section" id="related-section" style="display:none;">
-      <div class="related-card">
-        <h3 class="related-title">Mais notícias relacionadas</h3>
-        <div class="related-grid" id="related-grid"></div>
-      </div>
-    </section>
+    <div class="status-box" id="status-box">Carregando notícia...</div>
+    <article class="article-card" id="article-card" style="display: none;"></article>
   </main>
 
   <footer>
@@ -154,138 +295,20 @@
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="admin.html">Painel Admin</a>
-        <a href="#" data-info-modal="equipe">Equipe Editorial</a>
-        <a href="#" data-info-modal="anuncie">Anuncie Conosco</a>
-        <a href="#" data-info-modal="privacidade">Política de Privacidade</a>
+        <a href="index.html?categoria=Not%C3%ADcias">Notícias</a>
+        <a href="index.html?categoria=Clima">Clima</a>
       </div>
     </div>
   </footer>
 
-  <div class="info-modal-backdrop" id="info-modal" aria-hidden="true">
-    <div class="info-modal-card">
-      <div class="info-modal-top">
-        <h3 id="info-modal-title">Mika News</h3>
-        <button type="button" class="info-modal-close" id="info-modal-close" aria-label="Fechar">×</button>
-      </div>
-      <div class="info-modal-body" id="info-modal-body"></div>
-    </div>
-  </div>
-
-  <script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2)"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    (function setupInstitutionalModal() {
-      const modal = document.getElementById('info-modal');
-      const titleEl = document.getElementById('info-modal-title');
-      const bodyEl = document.getElementById('info-modal-body');
-      const closeBtn = document.getElementById('info-modal-close');
-
-      const contents = {
-        equipe: {
-          title: 'Equipe Editorial — Mika News',
-          html: '<p>O <strong>Mika News</strong> reúne cobertura jornalística ágil e direta sobre notícias, política, economia, saúde, tecnologia, clima, esportes, entretenimento e transmissões ao vivo.</p>'
-        },
-        anuncie: {
-          title: 'Anuncie Conosco — Mika News',
-          html: '<p>Quer divulgar sua marca, produto ou serviço no portal <strong>Mika News</strong>? Entre em contato com nossa equipe comercial para formatos em destaque e patrocínio editorial.</p>'
-        },
-        privacidade: {
-          title: 'Política de Privacidade — Mika News',
-          html: '<p>Respeitamos a privacidade dos nossos leitores. Informações como preferências locais e métricas básicas de leitura são utilizadas apenas para melhorar a experiência de navegação no portal.</p>'
-        }
-      };
-
-      document.querySelectorAll('[data-info-modal]').forEach(link => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const key = link.getAttribute('data-info-modal');
-          const item = contents[key];
-          if (!item) return;
-          titleEl.textContent = item.title;
-          bodyEl.innerHTML = item.html;
-          modal.classList.add('open');
-          modal.setAttribute('aria-hidden', 'false');
-        });
-      });
-
-      function closeModal() {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-      }
-
-      closeBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-      });
-    })();
-
-    (async function loadSinglePost() {
-      const SUPABASE_URL = '[https://ggsskswbkssfgtkgpwjo.supabase.co](https://ggsskswbkssfgtkgpwjo.supabase.co)';
+    (async function loadSingleArticle() {
+      const SUPABASE_URL = 'https://ggsskswbkssfgtkgpwjo.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_JBEwH6xcUJsb-4_QzpgzZA_g8fZB53I';
-      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-      const container = document.getElementById('article-container');
-      const relatedSection = document.getElementById('related-section');
-      const relatedGrid = document.getElementById('related-grid');
-      const params = new URLSearchParams(window.location.search);
-      const id = params.get('id');
-
-      const FALLBACK_IMAGE_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
-        '<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="800" height="450" viewBox="0 0 800 450"><rect width="800" height="450" fill="#0F2647"/><text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#38BDF8" font-family="sans-serif" font-size="36" font-weight="800">Mika News</text><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="18">Portal de Notícias</text></svg>'
-      );
-
-      function applyImageFallback(imgEl) {
-        if (!imgEl) return;
-        imgEl.addEventListener('error', () => {
-          if (imgEl.dataset.fallbackApplied) return;
-          imgEl.dataset.fallbackApplied = '1';
-          imgEl.src = FALLBACK_IMAGE_SVG;
-        });
-      }
-
-      function setMetaTag(attr, key, content) {
-        if (!content) return;
-        let el = document.querySelector(`meta[${attr}="${key}"]`);
-        if (!el) {
-          el = document.createElement('meta');
-          el.setAttribute(attr, key);
-          document.head.appendChild(el);
-        }
-        el.setAttribute('content', content);
-      }
-
-      function updateSeoMeta(post) {
-        const title = `${post.title} — Mika News`;
-        const desc = (post.summary || post.content || 'Leia a matéria completa no Mika News.').replace(/\s+/g, ' ').trim().slice(0, 160);
-        const rawImg = post.image ? String(post.image).trim() : '';
-        const absImg = rawImg
-          ? (/^https?:\/\//i.test(rawImg) ? rawImg : new URL(rawImg, window.location.origin).href)
-          : new URL('mikanews.png', window.location.origin).href;
-
-        document.title = title;
-        setMetaTag('name', 'description', desc);
-        setMetaTag('property', 'og:title', title);
-        setMetaTag('property', 'og:description', desc);
-        setMetaTag('property', 'og:url', window.location.href);
-        setMetaTag('property', 'og:image', absImg);
-        setMetaTag('property', 'og:image:secure_url', absImg);
-        setMetaTag('name', 'twitter:title', title);
-        setMetaTag('name', 'twitter:description', desc);
-        setMetaTag('name', 'twitter:image', absImg);
-      }
-
-      if (!id) {
-        container.innerHTML = `
-          <div class="not-found">
-            <h2>Notícia não encontrada</h2>
-            <p>O link acessado não possui um identificador válido.</p>
-            <a href="index.html" class="btn-home">Ir para a Home</a>
-          </div>
-        `;
-        return;
-      }
+      const statusBox = document.getElementById('status-box');
+      const articleCard = document.getElementById('article-card');
 
       const escapeHtml = (str) => String(str || '')
         .replace(/&/g, '&amp;')
@@ -293,163 +316,128 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
 
-      let post = null;
-      try {
-        const { data, error } = await db.from('noticias').select('*').eq('id', id).maybeSingle();
-        if (!error && data) post = data;
-      } catch (e) {}
-
-      if (!post) {
-        try {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/noticias?id=eq.${encodeURIComponent(id)}&select=*`, {
-            headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
-          });
-          if (res.ok) {
-            const arr = await res.json();
-            if (Array.isArray(arr) && arr.length > 0) post = arr[0];
-          }
-        } catch (e) {}
+      function formatInline(text) {
+        let html = escapeHtml(text);
+        html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        return html;
       }
 
-      if (!post) {
-        container.innerHTML = `
-          <div class="not-found">
-            <h2>Notícia não encontrada</h2>
-            <p>Essa publicação pode ter sido removida ou não existe mais.</p>
-            <a href="index.html" class="btn-home">Voltar para a Home</a>
-          </div>
-        `;
+      function parseContentBlocks(rawContent) {
+        let text = String(rawContent || '').trim();
+        let caption = '';
+
+        const capMatch = text.match(/^\[legenda:\s*([^\]]+)\]\s*\n\n?/i);
+        if (capMatch) {
+          caption = capMatch[1].trim();
+          text = text.slice(capMatch[0].length).trim();
+        }
+
+        const blocks = text.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+        const bodyHtml = blocks.map(block => {
+          const quoteMatch = block.match(/^\[fala\]\s*([\s\S]*?)\s*\[\/fala\]$/i);
+          if (quoteMatch) {
+            return `<div class="quote-box">${formatInline(quoteMatch[1].trim()).replace(/\n/g, '<br>')}</div>`;
+          }
+
+          if (block.startsWith('## ')) {
+            return `<h2>${formatInline(block.slice(3).trim())}</h2>`;
+          }
+
+          const lines = block.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          if (lines.length > 0 && lines.every(l => /^[-•]\s+/.test(l))) {
+            const items = lines.map(l => `<li>${formatInline(l.replace(/^[-•]\s+/, ''))}</li>`).join('');
+            return `<ul>${items}</ul>`;
+          }
+
+          return `<p>${formatInline(block).replace(/\n/g, '<br>')}</p>`;
+        }).join('');
+
+        return { caption, bodyHtml };
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const postId = params.get('id');
+
+      if (!window.supabase) {
+        statusBox.innerHTML = 'Erro ao carregar biblioteca de dados.<br><a href="index.html">Voltar para a Home</a>';
         return;
       }
 
-      updateSeoMeta(post);
+      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-      let currentViews = Number(post.views) || 0;
-      const viewSessionKey = `mika_viewed_${post.id}`;
-      if (!sessionStorage.getItem(viewSessionKey)) {
-        sessionStorage.setItem(viewSessionKey, '1');
-        currentViews += 1;
-        try {
-          await db.from('noticias').update({ views: currentViews }).eq('id', post.id);
-        } catch (e) {}
-      }
-
-      const dateStr = post.created_at
-        ? new Date(post.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
-        : 'Hoje';
-
-      const plainText = String(post.content || post.summary || '').trim();
-      const wordCount = plainText ? plainText.split(/\s+/).filter(Boolean).length : 0;
-      const readMinutes = Math.max(1, Math.ceil(wordCount / 200));
-
-      const paragraphs = String(post.content || '')
-        .split(/\n+/)
-        .map(p => p.trim())
-        .filter(Boolean)
-        .map(p => `<p>${escapeHtml(p)}</p>`)
-        .join('');
-
-      const extraPhotos = Array.isArray(post.extra_photos)
-        ? post.extra_photos.filter(item => item && item.url)
-        : [];
-
-      const extraPhotosHtml = extraPhotos.length > 0
-        ? `
-          <div class="extra-photos-section">
-            <h3>Mais fotos da matéria</h3>
-            <div class="extra-photos-grid">
-              ${extraPhotos.map(photo => `
-                <figure class="extra-photo-card">
-                  <img src="${escapeHtml(photo.url)}" alt="${escapeHtml(photo.caption || post.title)}" loading="lazy">
-                  ${photo.caption ? `<figcaption class="photo-caption">${escapeHtml(photo.caption)}</figcaption>` : ''}
-                </figure>
-              `).join('')}
-            </div>
-          </div>
-        `
-        : '';
-
-      const shareUrl = window.location.href;
-      const shareText = `${post.title} — Mika News`;
-      const whatsappHref = `[https://api.whatsapp.com/send?text=$](https://api.whatsapp.com/send?text=$){encodeURIComponent(shareText + ' ' + shareUrl)}`;
-      const facebookHref = `[https://www.facebook.com/sharer/sharer.php?u=$](https://www.facebook.com/sharer/sharer.php?u=$){encodeURIComponent(shareUrl)}`;
-
-      container.innerHTML = `
-        <div class="article-topbar">
-          <nav class="breadcrumb" aria-label="Caminho de navegação">
-            <a href="index.html">Início</a> › <a href="index.html?categoria=${encodeURIComponent(post.category)}">${escapeHtml(post.category)}</a>
-          </nav>
-        </div>
-
-        <div class="article-badges">
-          ${post.is_exclusive ? '<span class="exclusive-pill">★ Exclusivo</span>' : ''}
-          <span class="category-pill">${escapeHtml(post.category)}</span>
-        </div>
-
-        <h1 class="article-title" style="margin-top: 8px;">${escapeHtml(post.title)}</h1>
-        <p class="article-summary">${escapeHtml(post.summary)}</p>
-        <div class="article-meta">Por <strong>${escapeHtml(post.author)}</strong> • ${escapeHtml(dateStr)} • ${readMinutes} min de leitura • ${currentViews} ${currentViews === 1 ? 'leitura' : 'leituras'}</div>
-
-        <div class="share-bar">
-          <span class="share-label">Compartilhar:</span>
-          <a href="${whatsappHref}" target="_blank" rel="noopener noreferrer" class="share-btn whatsapp">WhatsApp</a>
-          <a href="${facebookHref}" target="_blank" rel="noopener noreferrer" class="share-btn facebook">Facebook</a>
-          <button type="button" class="share-btn" id="btn-copy-link">Copiar link</button>
-        </div>
-
-        <figure class="article-figure">
-          <img src="${escapeHtml(post.image || FALLBACK_IMAGE_SVG)}" alt="${escapeHtml(post.title)}" class="article-cover" id="main-article-cover">
-          ${post.image_caption ? `<figcaption class="photo-caption">${escapeHtml(post.image_caption)}</figcaption>` : ''}
-        </figure>
-
-        <div class="article-body" id="article-body">
-          ${paragraphs || `<p>${escapeHtml(post.summary)}</p>`}
-        </div>
-
-        ${extraPhotosHtml}
-      `;
-
-      container.querySelectorAll('img').forEach(applyImageFallback);
-
-      const btnCopyLink = document.getElementById('btn-copy-link');
-      btnCopyLink?.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(shareUrl);
-          btnCopyLink.textContent = '✓ Link copiado';
-          setTimeout(() => { btnCopyLink.textContent = 'Copiar link'; }, 2000);
-        } catch (e) {
-          btnCopyLink.textContent = 'Link pronto';
-        }
-      });
+      let post = null;
 
       try {
-        const { data: allPosts } = await db
-          .from('noticias')
-          .select('id, title, category, image, created_at')
-          .order('created_at', { ascending: false })
-          .limit(12);
+        if (postId) {
+          const { data, error } = await db
+            .from('noticias')
+            .select('*')
+            .eq('id', postId)
+            .maybeSingle();
 
-        if (Array.isArray(allPosts) && allPosts.length > 0) {
-          const candidates = allPosts.filter(item => String(item.id) !== String(post.id));
-          const sameCat = candidates.filter(item => item.category === post.category);
-          const otherCat = candidates.filter(item => item.category !== post.category);
-          const related = [...sameCat, ...otherCat].slice(0, 3);
-
-          if (related.length > 0) {
-            relatedSection.style.display = 'block';
-            relatedGrid.innerHTML = related.map(rel => `
-              <a href="noticia.html?id=${encodeURIComponent(rel.id)}" class="related-item">
-                <img src="${escapeHtml(rel.image || FALLBACK_IMAGE_SVG)}" alt="${escapeHtml(rel.title)}" loading="lazy">
-                <div class="related-item-body">
-                  <span class="related-item-cat">${escapeHtml(rel.category)}</span>
-                  <h4 class="related-item-heading">${escapeHtml(rel.title)}</h4>
-                </div>
-              </a>
-            `).join('');
-            relatedGrid.querySelectorAll('img').forEach(applyImageFallback);
+          if (!error && data) {
+            post = data;
           }
         }
-      } catch (e) {}
+
+        if (!post) {
+          const { data: latestList } = await db
+            .from('noticias')
+            .select('*')
+            .order('created_at', { ascending: false })
+            .limit(1);
+
+          if (Array.isArray(latestList) && latestList.length > 0) {
+            post = latestList[0];
+          }
+        }
+      } catch (err) {
+        statusBox.innerHTML = `Não foi possível carregar a notícia no momento (${escapeHtml(err.message)}).<br><a href="index.html">Voltar para a Home</a>`;
+        return;
+      }
+
+      if (!post) {
+        statusBox.innerHTML = 'Notícia não encontrada ou indisponível.<br><a href="index.html">Voltar para a Home</a>';
+        return;
+      }
+
+      document.title = `${post.title || 'Notícia'} — Mika News`;
+
+      const dateStr = post.created_at
+        ? new Date(post.created_at).toLocaleString('pt-BR', { dateStyle: 'long', timeStyle: 'short' })
+        : 'Hoje';
+
+      const { caption, bodyHtml } = parseContentBlocks(post.content || '');
+      const extras = Array.isArray(post.extra_images) ? post.extra_images.filter(Boolean) : [];
+
+      articleCard.innerHTML = `
+        <div class="article-badges">
+          <span class="category-badge">${escapeHtml(post.category || 'Notícias')}</span>
+          ${post.is_exclusive ? '<span class="exclusive-badge">★ Exclusivo</span>' : ''}
+        </div>
+        <h1>${escapeHtml(post.title || '')}</h1>
+        <div class="meta-line">Por <strong>${escapeHtml(post.author || 'Redação Mika News')}</strong> • ${escapeHtml(dateStr)}</div>
+        ${post.summary ? `<div class="lead-summary">${escapeHtml(post.summary)}</div>` : ''}
+        ${post.image ? `
+          <div class="cover-wrap">
+            <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title || '')}" class="cover-img">
+            ${caption ? `<p class="img-caption">${escapeHtml(caption)}</p>` : ''}
+          </div>
+        ` : ''}
+        <div class="article-body">${bodyHtml}</div>
+        ${extras.length > 0 ? `
+          <div class="extra-gallery">
+            <h3>Mais fotos da matéria</h3>
+            <div class="extra-grid">
+              ${extras.map(url => `<img src="${escapeHtml(url)}" alt="Foto da matéria" loading="lazy">`).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      statusBox.style.display = 'none';
+      articleCard.style.display = 'block';
     })();
   </script>
 </body>
